@@ -83,7 +83,7 @@ async function paginaInicio(){
   ${titulo('Onde comprar skate','Lojas especializadas para montar seu skate')}
   <div class="grade grade-4">${d.lojas.slice(0,4).map(cardLoja).join('')}</div>
   <p class="centro"><a class="btn" href="#lojas">Todas as lojas de skate ›</a></p>
-  <section class="faixa"><img src="assets/mascote-new.jpg" alt="Mascote juiz da New Skateboards">
+  <section class="faixa"><img class="personagem-faixa" src="assets/personagem-videos.webp" alt="Juiz da New Skateboards espantado julgando uma queda">
   <div><h2>Vídeos de skate todo dia</h2><p>O juiz julga as quedas pela dor e as decisões mais questionáveis do skate, todos os dias nas redes da New.</p>
   <p class="faixa-botoes"><a class="btn btn-amarelo" href="#videos">▶ Assistir agora</a>
   <a class="btn btn-outline" href="#envie">🛹 Envie sua manobra</a>
@@ -133,7 +133,7 @@ async function paginaPistas(params){
   <p class="centro"><a class="btn btn-cadastrar" href="#pistas" data-rolar="cadastro-pista">+ Cadastrar a pista da sua cidade</a></p>
   ${filtradas.length?`<div class="grade grade-3">${filtradas.map(cardPista).join('')}</div>`:'<p class="centro">Nenhuma pista encontrada com esses filtros. Tenta outra cidade ou estado.</p>'}
   <section class="cadastro" id="cadastro-pista"><p class="categoria">+ Comunidade</p><h2>Cadastre a pista da sua cidade</h2><p class="resumo">Indica a pista que falta no mapa.</p>
-  <div class="cadastro-grid"><img class="cadastro-mascote" src="assets/mascote-new.jpg" alt="Mascote New Skateboards"><div>
+  <div class="cadastro-grid"><img class="cadastro-mascote" src="assets/personagem-cadastro-pista.webp" alt="Juiz da New Skateboards rindo e convidando a cadastrar sua pista"><div>
   <form class="form" id="form-cadastro-pista">
   <label>Nome da pista *<input name="nome" required></label>
   <label>Cidade *<input name="cidade" required></label>
@@ -165,7 +165,7 @@ function paginaGuia(){
   <div class="grade grade-2">${cards.map(c=>`<article class="card"><div class="card-corpo"><h3>${esc(c[0])}</h3><p class="resumo">${esc(c[1])}</p></div></article>`).join('')}</div>
   ${titulo('Tabela de tamanhos de shape')}
   <div class="tabela-wrap"><table><thead><tr><th>Largura</th><th>Para quem</th><th>Estilo</th></tr></thead><tbody>${tabela.map(l=>`<tr><td><strong>${esc(l[0])}</strong></td><td>${esc(l[1])}</td><td>${esc(l[2])}</td></tr>`).join('')}</tbody></table></div>
-  <section class="faixa"><img src="assets/mascote-new.jpg" alt="Juiz da New Skateboards"><div><h2>Veredito do juiz</h2>
+  <section class="faixa"><img class="personagem-faixa" src="assets/personagem-veredito.webp" alt="Juiz da New Skateboards comemorando o veredito"><div><h2>Veredito do juiz</h2>
   <p>Skate bom não é o mais caro: é o do seu tamanho, com truck na medida e rolamento girando livre. Monta certo, escolhe uma pista do guia e vai andar.</p>
   <p class="faixa-botoes"><a class="btn btn-amarelo" href="#lojas">Ver lojas recomendadas</a> <a class="btn btn-outline" href="#pistas">Achar uma pista de skate</a></p></div></section>
   ${titulo('Perguntas frequentes sobre skate')}${faq.map(f=>`<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join('')}`;
@@ -189,7 +189,7 @@ function paginaEnvie(){
   ['3 · A gente assiste','Nossa equipe assiste tudo e seleciona os melhores vídeos.'],
   ['4 · Você aparece','Os escolhidos entram nas páginas da New Skateboards marcando o seu @.']];
   return `${titulo('Envie sua manobra','Sua manobra — ou sua queda — pode aparecer nas páginas da New Skateboards.')}
-  <section class="faixa faixa-envie"><img src="assets/mascote-new.jpg" alt="Juiz da New Skateboards">
+  <section class="faixa faixa-envie"><img class="personagem-faixa" src="assets/personagem-envie.webp" alt="Juiz da New Skateboards apontando para você e convidando a enviar seu vídeo">
   <div><h2>Como funciona</h2><p>É simples: você manda o vídeo, a gente assiste e seleciona os melhores, e os escolhidos são postados nas redes da New marcando você. Sem custo nenhum.</p></div></section>
   <div class="grade grade-4 passos-envie">${passos.map(p=>`<article class="card"><div class="card-corpo"><h3>${esc(p[0])}</h3><p class="resumo">${esc(p[1])}</p></div></article>`).join('')}</div>
   <div class="caixa-fonte regras-envie"><h3>Regras rápidas</h3><ul>
@@ -243,7 +243,7 @@ async function paginaAnuncie(){
   ['💸 Grátis no lançamento','Quem entra agora garante o cadastro gratuito nesta fase. Destaque pago é plano futuro — e quem já estiver no guia sai na frente.']];
   const categorias=['Loja de skate','Pista / skatepark','Projeto social / escolinha','Professor / aulas de skate','Marca','Evento / campeonato','Outro'];
   return `${titulo('Anuncie no Portal','Cadastro gratuito nesta fase de lançamento: sua loja, pista, projeto, aula, marca ou evento no guia do Portal New Skateboards.')}
-  <section class="faixa faixa-anuncie"><img src="assets/mascote-new.jpg" alt="Juiz da New Skateboards">
+  <section class="faixa faixa-anuncie"><img class="personagem-faixa" src="assets/personagem-anuncie.webp" alt="Juiz da New Skateboards apresentando a área de anúncios do Portal">
   <div><h2>Seu negócio na frente de quem anda de skate</h2>
   <p>O Portal reúne notícia de skate todo dia, o mapa com 400 pistas em 241 cidades e o guia de lojas. Agora qualquer negócio da cena pode entrar no guia: cadastra grátis, a gente revisa e publica — e o skatista da sua cidade te encontra pelo Portal e pelo Google.</p>
   <p class="faixa-botoes"><a class="btn btn-amarelo" href="#anuncie" data-rolar="form-anuncio-card">Cadastrar grátis agora</a>
