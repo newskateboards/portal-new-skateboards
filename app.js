@@ -20,32 +20,31 @@ async function carregar(){
   DADOS={noticias,pistas,lojas,eventos}; return DADOS;
 }
 function titulo(t,sub){return `<div class="titulo-secao"><h2>${esc(t)}</h2><div class="regua"></div>${sub?`<p>${esc(sub)}</p>`:''}</div>`}
-function fotoNoticia(n){return n.imageUrl&&!n.imageUrl.startsWith('./blobs/')?n.imageUrl:'assets/mascote-new.jpg'}
-function creditoNoticia(n){const temFoto=n.imageUrl&&!n.imageUrl.startsWith('./blobs/');return `${temFoto?'Foto: '+esc(n.sourceName):'Foto ilustrativa'} · Fonte: ${esc(n.sourceName)}`}
+function fotoNoticia(n){return n.imageUrl&&!n.imageUrl.startsWith('./blobs/')?n.imageUrl:'assets/hero-skatepark.jpg'}
+function creditoNoticia(n){const cred=n.imageCredit||n.sourceName;return `${cred==='Foto ilustrativa'?'Foto ilustrativa':'Foto: '+esc(cred)} · Fonte: ${esc(n.sourceName)}`}
 function cardNoticia(n,destaque){
   return `<article class="card ${destaque?'destaque':''}"><a href="#noticia/${n.id}"><img class="foto" src="${esc(fotoNoticia(n))}" alt="${esc(n.title)}" loading="lazy"></a>
-  <div class="card-corpo">${destaque?'<span class="badge">Destaque</span>':''}<span class="categoria">${esc(n.category)}</span>
-  ${n.publishedLabel?`<span class="data">🕐 ${esc(n.publishedLabel)}</span>`:''}
+  <div class="card-corpo"><span class="linha-meta">${destaque?'<span class="badge">Destaque</span>':''}<span class="categoria">${esc(n.category)}</span><span class="data">🕐 ${esc(n.publishedLabel||'Arquivo do Portal')}</span></span>
   <h3><a href="#noticia/${n.id}">${esc(n.title)}</a></h3><p class="resumo">${esc(n.summary)}</p>
-  <p class="credito">${creditoNoticia(n)}</p><a class="btn" href="#noticia/${n.id}">Leia mais</a></div></article>`;
+  <p class="credito">${creditoNoticia(n)}</p><p class="btn-centro"><a class="btn" href="#noticia/${n.id}">Leia mais${destaque?' ›':''}</a></p></div></article>`;
 }
 function cardPista(p){
   const q=encodeURIComponent([p.name,p.address,p.city,p.uf,'Brasil'].filter(Boolean).join(', '));
-  return `<article class="card"><img class="foto" src="${esc(p.photo||'assets/mascote-new.jpg')}" alt="${esc(p.name)}" loading="lazy">
-  <div class="card-corpo"><span><span class="badge badge-tipo">${esc(p.type)}</span> <span class="data">${p.photo?'Foto da pista':'Foto ilustrativa'}</span></span>
-  <h3>${esc(p.name)}</h3><p class="resumo">${esc(p.city)} · ${esc(p.uf)}</p>
+  return `<article class="card"><div class="foto-wrap"><img class="foto" src="${esc(p.photo||'assets/hero-skatepark.jpg')}" alt="${esc(p.name)}" loading="lazy"><span class="badge badge-tipo selo-tipo-foto">${esc(p.type)}</span><span class="selo-foto selo-foto-canto">${p.photoIllustrative?'Foto ilustrativa':'Foto da pista'}</span></div>
+  <div class="card-corpo">
+  <h3>${esc(p.name)}</h3><p class="cidade">📍 ${esc(p.city)} · ${esc(p.uf)}</p>
   <p class="resumo">${esc(p.address||'Endereço a conferir no mapa')}</p>${p.note?`<p class="resumo">${esc(p.note)}</p>`:''}
-  ${p.photoCredit?`<p class="credito">Foto: ${p.photoCreditUrl?`<a href="${esc(p.photoCreditUrl)}" target="_blank" rel="noopener">${esc(p.photoCredit)}</a>`:esc(p.photoCredit)}</p>`:''}
-  <p><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${q}">Abrir no mapa</a>
-  <a class="btn btn-amarelo" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${q}">Como chegar</a></p></div></article>`;
+  ${p.photoCredit&&!p.photoIllustrative?`<p class="credito">Foto: ${p.photoCreditUrl?`<a href="${esc(p.photoCreditUrl)}" target="_blank" rel="noopener">${esc(p.photoCredit)}</a>`:esc(p.photoCredit)}</p>`:''}
+  <div class="botoes-pista"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${q}">Abrir no mapa</a>
+  <a class="btn btn-branco" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${q}">Como chegar</a></div></div></article>`;
 }
 function cardLoja(l){
   const accent=!l.accent||l.accent.toLowerCase()==='#fff'||l.accent.toLowerCase()==='#ffffff'?'var(--navy)':l.accent;
-  return `<article class="card"><div class="accent" style="background:${esc(accent)}"></div><div class="card-corpo">
-  <h3 class="loja-nome"><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.name)}</a></h3>
+  return `<article class="card card-loja"><div class="card-corpo">
+  <h3 class="loja-nome"><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.name)}</a></h3><div class="accent" style="background:${esc(accent)}"></div>
   ${l.tagline?`<p class="tagline">“${esc(l.tagline)}”</p>`:''}${l.specialty?`<p class="resumo">${esc(l.specialty)}</p>`:''}
   ${l.base?`<p class="data">📍 ${esc(l.base)}</p>`:''}
-  <a class="btn" href="${esc(l.url)}" target="_blank" rel="noopener">Ir para a loja</a></div></article>`;
+  <p class="btn-centro"><a class="btn" href="${esc(l.url)}" target="_blank" rel="noopener">🛍 Ir para a loja</a></p></div></article>`;
 }
 function listaEventos(eventos){return `<div class="lista">${eventos.map(e=>`<div class="lista-item"><span class="evento-data">📅 ${esc(e.date)}</span><div><strong>${esc(e.title)}</strong><div class="resumo">${esc(e.place)}</div>${e.note?`<div class="resumo">${esc(e.note)}</div>`:''}</div></div>`).join('')}</div>`}
 
@@ -57,30 +56,34 @@ async function paginaInicio(){
   <form class="busca" id="form-busca"><input name="q" placeholder="O que você está procurando?" aria-label="Buscar pista">
   <select name="uf" aria-label="Localização"><option value="">Localização</option>${UFS.map(u=>`<option>${u}</option>`).join('')}</select>
   <select name="tipo" aria-label="Categoria"><option value="">Todas categorias</option>${['Street','Bowl','Park','Vert','Indoor','DIY'].map(t=>`<option>${t}</option>`).join('')}</select>
-  <button class="btn btn-amarelo" type="submit">Pesquisar</button></form></div></section>
+  <button class="btn btn-pesquisar" type="submit">🔍 Pesquisar</button></form></div></section>
   ${titulo('Notícias de skate','As matérias mais recentes do arquivo do Portal')}
   ${d.noticias[0]?cardNoticia(d.noticias[0],true):''}
   <div class="grade grade-4">${d.noticias.slice(1,9).map(n=>cardNoticia(n)).join('')}</div>
-  <p class="centro"><a class="btn" href="#noticias">Ver todas as notícias de skate</a></p>
-  ${titulo('Pistas em destaque','Pistas de skate pelo Brasil inteiro')}
+  <p class="centro"><a class="btn btn-branco" href="#noticias">Ver todas as notícias de skate ›</a></p>
+  ${titulo('Pistas de skate em destaque','Pistas de skate pelo Brasil inteiro')}
   <div class="grade grade-3">${destaques.map(cardPista).join('')}</div>
-  <p class="centro"><a class="btn" href="#pistas">Ver o mapa das pistas</a></p>
+  <p class="centro"><a class="btn" href="#pistas">Mapa de pistas de skate do Brasil ›</a></p>
   <h3 class="centro">Pistas de skate por estado</h3>
-  <div class="chips">${UFS.map(u=>`<a class="chip" href="#pistas?uf=${u}">${NOMES_UF[u]} (${u})</a>`).join('')}</div>
-  ${titulo('Campeonatos e eventos','Só entram datas confirmadas pelas organizações')}
+  <div class="chips">${UFS.map(u=>`<a class="chip" href="#pistas?uf=${u}">${NOMES_UF[u]} <span class="uf">${u}</span></a>`).join('')}</div>
+  ${titulo('Campeonatos e eventos de skate','Só entram datas confirmadas pelas organizações')}
   ${listaEventos(d.eventos.slice(0,4))}
-  <p class="centro"><a class="btn" href="#eventos">Ver calendário completo</a></p>
+  <p class="centro"><a class="btn" href="#eventos">Calendário de campeonatos completo ›</a></p>
   ${titulo('Onde comprar skate','Lojas especializadas para montar seu skate')}
   <div class="grade grade-4">${d.lojas.slice(0,4).map(cardLoja).join('')}</div>
-  <p class="centro"><a class="btn" href="#lojas">Ver todas as lojas</a></p>
+  <p class="centro"><a class="btn" href="#lojas">Todas as lojas de skate ›</a></p>
   <section class="faixa"><img src="assets/mascote-new.jpg" alt="Mascote juiz da New Skateboards">
   <div><h2>Vídeos de skate todo dia</h2><p>O juiz julga as quedas pela dor e as decisões mais questionáveis do skate, todos os dias nas redes da New.</p>
-  <p><a class="btn btn-amarelo" href="#videos">Assistir agora</a></p></div></section>`;
+  <p class="faixa-botoes"><a class="btn btn-amarelo" href="#videos">▶ Assistir agora</a>
+  <a class="btn btn-outline" href="https://facebook.com/newskateboards" target="_blank" rel="noopener">Facebook</a>
+  <a class="btn btn-outline" href="https://www.instagram.com/newskateboards" target="_blank" rel="noopener">Instagram</a>
+  <a class="btn btn-outline" href="https://www.tiktok.com/@newskateboards" target="_blank" rel="noopener">TikTok</a>
+  <a class="btn btn-outline" href="https://www.youtube.com/@newskateboards" target="_blank" rel="noopener">YouTube</a></p></div></section>`;
 }
 async function paginaNoticias(){
   const d=await carregar(); const visiveis=d.noticias.slice(0,noticiasVisiveis);
   return `${titulo('Notícias de skate','Arquivo completo do Portal: as matérias novas entram no topo e as antigas continuam aqui')}
-  <p class="centro data">Atualizado de hora em hora · ${d.noticias.length} matérias no arquivo</p>
+  <p class="centro"><button class="btn" id="btn-atualizar">↻ Atualizar notícias</button> <span class="data">Atualizado de hora em hora · ${d.noticias.length} matérias no arquivo</span></p>
   ${visiveis[0]?cardNoticia(visiveis[0],true):''}
   <div class="grade grade-3">${visiveis.slice(1).map(n=>cardNoticia(n)).join('')}</div>
   ${noticiasVisiveis<d.noticias.length?`<p class="centro"><button class="btn" id="btn-mais-noticias">Ver notícias mais antigas (${d.noticias.length-noticiasVisiveis})</button></p>`
@@ -94,7 +97,7 @@ async function paginaMateria(id){
   const corpo=(n.body||n.summary).split(/\n\s*\n/).map(p=>`<p>${esc(p)}</p>`).join('');
   return `<article class="artigo"><p class="data"><a href="#inicio">Início</a> › <a href="#noticias">Notícias</a> › ${esc(n.category)}</p>
   <p><a href="#noticias">← Voltar</a></p><span class="badge">${esc(n.category)}</span>
-  ${n.publishedLabel?`<p class="data">🕐 ${esc(n.publishedLabel)}</p>`:''}<p class="data">Fonte: ${esc(n.sourceName)}</p>
+  <p class="data">🕐 ${esc(n.publishedLabel||'Arquivo do Portal')}</p><p class="data">Fonte: ${esc(n.sourceName)}</p>
   <h1>${esc(n.title)}</h1><p class="resumo"><strong>${esc(n.summary)}</strong></p>
   <img class="foto" src="${esc(fotoNoticia(n))}" alt="${esc(n.title)}"><p class="credito">${creditoNoticia(n)}</p>
   ${corpo}
@@ -109,15 +112,15 @@ async function paginaPistas(params){
   const tipos=[...new Set(d.pistas.map(p=>p.type))].sort();
   const filtradas=d.pistas.filter(p=>(!uf||p.uf===uf)&&(!tipo||p.type===tipo)&&(!q||norm([p.name,p.city,p.uf,p.address].join(' ')).includes(norm(q))));
   const contagem=u=>d.pistas.filter(p=>p.uf===u).length;
-  return `${titulo(uf?`Pistas de skate em ${NOMES_UF[uf]||uf} (${uf})`:'Mapa das pistas','96 pistas catalogadas em 60 cidades dos 27 estados')}
-  <div class="chips"><a class="chip ${!uf?'ativa':''}" href="#pistas">Brasil todo</a>${UFS.map(u=>`<a class="chip ${uf===u?'ativa':''}" href="#pistas?uf=${u}">${NOMES_UF[u]} (${u})</a>`).join('')}</div>
+  return `${titulo(uf?`Pistas de skate em ${NOMES_UF[uf]||uf} (${uf})`:'Mapa de pistas de skate do Brasil','96 pistas catalogadas em 60 cidades dos 27 estados')}
+  <div class="chips"><a class="chip ${!uf?'ativa':''}" href="#pistas">Brasil todo</a>${UFS.map(u=>`<a class="chip ${uf===u?'ativa':''}" href="#pistas?uf=${u}">${NOMES_UF[u]} <span class="uf">${u}</span></a>`).join('')}</div>
   <form class="filtros" id="form-pistas"><input name="q" value="${esc(q)}" placeholder="Buscar por pista, cidade ou endereço" aria-label="Buscar pista">
   <select name="uf" aria-label="Estado"><option value="">Todos os estados</option>${UFS.map(u=>`<option value="${u}" ${uf===u?'selected':''}>${NOMES_UF[u]} (${u}) — ${contagem(u)}</option>`).join('')}</select>
   <select name="tipo" aria-label="Tipo de pista"><option value="">Todos os tipos</option>${tipos.map(t=>`<option ${tipo===t?'selected':''}>${esc(t)}</option>`).join('')}</select></form>
-  <p class="data">${filtradas.length} pista(s) encontrada(s)</p>
+  <p class="centro contador">${filtradas.length} pistas de skate encontradas</p>
   ${filtradas.length?`<div class="grade grade-3">${filtradas.map(cardPista).join('')}</div>`:'<p class="centro">Nenhuma pista encontrada com esses filtros. Tenta outra cidade ou estado.</p>'}
-  ${titulo('Cadastre a pista da sua cidade','Comunidade: indica a pista que falta no mapa')}
-  <div class="faixa"><img src="assets/mascote-new.jpg" alt="Mascote New Skateboards"><div>
+  <section class="cadastro"><p class="categoria">+ Comunidade</p><h2>Cadastre a pista da sua cidade</h2><p class="resumo">Indica a pista que falta no mapa.</p>
+  <div class="cadastro-grid"><img class="cadastro-mascote" src="assets/mascote-new.jpg" alt="Mascote New Skateboards"><div>
   <form class="form" id="form-cadastro-pista">
   <label>Nome da pista *<input name="nome" required></label>
   <label>Cidade *<input name="cidade" required></label>
@@ -126,9 +129,9 @@ async function paginaPistas(params){
   <label>Tipo<select name="tipo">${['Street','Bowl','Park','Street+Bowl','Vert','Mini ramp','DIY-Street','Indoor'].map(t=>`<option>${t}</option>`).join('')}</select></label>
   <label>Seu nome (opcional)<input name="seunome"></label>
   <label>Descrição<textarea name="descricao" rows="3"></textarea></label>
-  <button class="btn btn-amarelo" type="submit">Enviar pista</button><p id="cadastro-msg" role="status"></p></form></div></div>`;
+  <button class="btn" type="submit">Cadastrar pista</button><p id="cadastro-msg" role="status"></p></form></div></div></section>`;
 }
-async function paginaEventos(){const d=await carregar();return `${titulo('Próximos eventos','Só entram datas confirmadas pelas organizações')}${listaEventos(d.eventos)}`}
+async function paginaEventos(){const d=await carregar();return `${titulo('Campeonatos e eventos de skate','Só entram datas confirmadas pelas organizações')}${listaEventos(d.eventos)}`}
 async function paginaLojas(){const d=await carregar();return `${titulo('Onde comprar skate','Lojas especializadas, com link direto para o site oficial de cada uma')}
 <div class="grade grade-3">${d.lojas.map(cardLoja).join('')}</div>
 <div class="caixa-fonte centro"><h3>Antes de comprar, monta certo</h3><p>Vê o guia de como montar seu skate antes de fechar o carrinho.</p><a class="btn" href="#guia">Ver o guia</a></div>`}
@@ -146,12 +149,12 @@ function paginaGuia(){
   ['Onde andar de skate na minha cidade?','O mapa de pistas do Portal New Skateboards cataloga 96 pistas de skate em 60 cidades dos 27 estados do Brasil, com busca por cidade, filtro por estado e tipo de pista (street, bowl, park, vert, indoor e DIY) e botão para abrir no mapa e traçar a rota. Se a pista da sua cidade não estiver no guia, você pode cadastrá-la pelo formulário do portal.'],
   ['Skate completo ou montado peça por peça: qual vale mais a pena?','Começando do zero e com orçamento apertado, o skate completo de loja especializada já vem equilibrado e sai mais barato. Quem já sabe seu tamanho e estilo ganha um skate muito superior pelo mesmo dinheiro montando peça por peça: shape, truck, rodas, rolamentos e lixa escolhidos na medida.']];
   return `${titulo('Como montar seu skate','Shape, truck, roda, rolamento e lixa explicados do jeito que a cena fala — para você comprar certo na primeira vez.')}
-  <div class="grade grade-3">${cards.map(c=>`<article class="card"><div class="card-corpo"><h3>${esc(c[0])}</h3><p class="resumo">${esc(c[1])}</p></div></article>`).join('')}</div>
+  <div class="grade grade-2">${cards.map(c=>`<article class="card"><div class="card-corpo"><h3>${esc(c[0])}</h3><p class="resumo">${esc(c[1])}</p></div></article>`).join('')}</div>
   ${titulo('Tabela de tamanhos de shape')}
-  <table><thead><tr><th>Largura</th><th>Para quem</th><th>Estilo</th></tr></thead><tbody>${tabela.map(l=>`<tr><td><strong>${esc(l[0])}</strong></td><td>${esc(l[1])}</td><td>${esc(l[2])}</td></tr>`).join('')}</tbody></table>
+  <div class="tabela-wrap"><table><thead><tr><th>Largura</th><th>Para quem</th><th>Estilo</th></tr></thead><tbody>${tabela.map(l=>`<tr><td><strong>${esc(l[0])}</strong></td><td>${esc(l[1])}</td><td>${esc(l[2])}</td></tr>`).join('')}</tbody></table></div>
   <section class="faixa"><img src="assets/mascote-new.jpg" alt="Juiz da New Skateboards"><div><h2>Veredito do juiz</h2>
   <p>Skate bom não é o mais caro: é o do seu tamanho, com truck na medida e rolamento girando livre. Monta certo, escolhe uma pista do guia e vai andar.</p>
-  <p><a class="btn btn-amarelo" href="#lojas">Ver lojas recomendadas</a> <a class="btn" href="#pistas">Achar uma pista de skate</a></p></div></section>
+  <p class="faixa-botoes"><a class="btn btn-amarelo" href="#lojas">Ver lojas recomendadas</a> <a class="btn btn-outline" href="#pistas">Achar uma pista de skate</a></p></div></section>
   ${titulo('Perguntas frequentes sobre skate')}${faq.map(f=>`<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join('')}`;
 }
 function paginaVideos(){
@@ -160,16 +163,16 @@ function paginaVideos(){
   ['YouTube','Shorts e vídeos longos','Shorts diários com o juiz da New e vídeos normais de ranking comentado em português, toda semana.','Inscrever-se no YouTube','https://www.youtube.com/@newskateboards'],
   ['Instagram','Bastidores e cena','Reels, fotos e o dia a dia da marca no Instagram da New Skateboards.','Seguir no Instagram','https://www.instagram.com/newskateboards']];
   return `${titulo('Vídeos de skate','A New Skateboards posta vídeo de skate todo dia: ranking de quedas e Decisões Questionáveis. Escolhe sua rede favorita — ou segue em todas.')}
-  <div class="grade grade-4">${canais.map(c=>`<article class="card"><div class="card-corpo"><span class="categoria">${esc(c[0])}</span>
+  <div class="grade grade-2">${canais.map(c=>`<article class="card"><div class="card-corpo"><span class="canal-icone">${esc(c[0][0])}</span><span class="categoria">${esc(c[0])}</span>
   <p class="data">@newskateboards</p><h3 style="color:var(--red)">${esc(c[1])}</h3><p class="resumo">${esc(c[2])}</p>
-  <a class="btn" href="${esc(c[4])}" target="_blank" rel="noopener">${esc(c[3])}</a></div></article>`).join('')}</div>
+  <p><a class="btn" href="${esc(c[4])}" target="_blank" rel="noopener">▶ ${esc(c[3])}</a></p></div></article>`).join('')}</div>
   <div class="caixa-fonte centro"><h3>🏆 Quer sua queda julgada pelo juiz?</h3>
   <p>Manda seu vídeo para a New pelas redes sociais ou pela aba Contato. Se a queda for pesada de verdade, ela entra no ranking — e o juiz dá a nota de dor.</p>
   <a class="btn" href="#contato">Falar com a New</a></div>`;
 }
 function paginaContato(){
   return `${titulo('Contato','Parceria, divulgação de pista ou campeonato, envio de vídeo, imprensa ou só trocar ideia de skate: manda a mensagem.')}
-  <div class="grade"><article class="card"><div class="card-corpo"><img src="assets/logo-new.jpg" alt="New Skateboards" style="height:120px;object-fit:cover;border-radius:8px">
+  <div class="grade grade-contato"><article class="card"><div class="card-corpo"><img src="assets/logo-new.jpg" alt="New Skateboards" class="contato-logo">
   <h3>Redes sociais</h3><p class="resumo">Resposta mais rápida costuma ser pelas redes:</p>
   <p><a href="https://facebook.com/newskateboards" target="_blank" rel="noopener">Facebook · @newskateboards</a></p>
   <p><a href="https://www.instagram.com/newskateboards" target="_blank" rel="noopener">Instagram · @newskateboards</a></p>
@@ -185,8 +188,9 @@ function paginaContato(){
 }
 function montarNav(ativa){
   const links=ABAS.map(([id,nome])=>`<a href="#${id}" class="${id===ativa?'ativa':''}">${nome}</a>`).join('');
-  document.getElementById('nav').innerHTML=`<div class="nav-inner">${links}</div>`;
-  document.getElementById('nav-rodape').innerHTML=links;
+  const atual=(ABAS.find(a=>a[0]===ativa)||ABAS[0])[1];
+  document.getElementById('nav').innerHTML=`<div class="nav-mobile"><span>${atual}</span><span class="nav-sociais"><a href="https://facebook.com/newskateboards" target="_blank" rel="noopener" aria-label="Facebook">f</a><a href="https://www.instagram.com/newskateboards" target="_blank" rel="noopener" aria-label="Instagram">◎</a><a href="https://www.tiktok.com/@newskateboards" target="_blank" rel="noopener" aria-label="TikTok">♪</a><a href="https://www.youtube.com/@newskateboards" target="_blank" rel="noopener" aria-label="YouTube">▶</a></span></div><div class="nav-inner">${links}</div>`;
+  document.getElementById('nav-rodape').innerHTML=ABAS.map(([id,nome])=>`<a href="#${id}">› ${nome}</a>`).join('');
 }
 async function render(){
   const hash=location.hash.replace(/^#/,'')||'inicio';
@@ -216,6 +220,8 @@ function ligarFormularios(){
     location.hash='#pistas'+(p.toString()?'?'+p:'');});
   const mais=document.getElementById('btn-mais-noticias');
   if(mais) mais.addEventListener('click',async()=>{noticiasVisiveis+=12;document.getElementById('app').innerHTML=await paginaNoticias();ligarFormularios();});
+  const atu=document.getElementById('btn-atualizar');
+  if(atu) atu.addEventListener('click',async()=>{atu.textContent='↻ Atualizando…';DADOS=null;document.getElementById('app').innerHTML=await paginaNoticias();ligarFormularios();});
   const contato=document.getElementById('form-contato');
   if(contato) contato.addEventListener('submit',e=>{e.preventDefault();const f=new FormData(contato);
     const corpo=encodeURIComponent(`Nome: ${f.get('nome')}\nE-mail: ${f.get('email')}\n\n${f.get('mensagem')}`);
