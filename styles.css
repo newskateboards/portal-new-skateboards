@@ -266,3 +266,14 @@ details{max-width:48rem;margin:.6rem auto}
 
 .btn-cadastrar{background:var(--yellow);color:#0f1e3f;font-weight:900}
 .cadastro{scroll-margin-top:1rem}
+
+/* Envie sua manobra */
+.faixa-envie{margin-bottom:1.2rem}
+.passos-envie{margin-bottom:1.2rem}
+.regras-envie{text-align:left;margin-bottom:1.2rem}
+.regras-envie ul{margin:.4rem 0 .2rem;padding-left:1.2rem}
+.regras-envie li{margin:.35rem 0}
+.campo-oculto{display:none!important}
+.check-autorizacao{display:flex;gap:.6rem;align-items:flex-start;font-weight:400}
+.check-autorizacao input{width:auto;margin-top:.25rem;flex:0 0 auto}
+#form-envie input[type=file]{padding:.6rem}

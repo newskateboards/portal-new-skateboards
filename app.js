@@ -1,5 +1,5 @@
 'use strict';
-const ABAS=[['inicio','Início'],['pistas','Mapa das pistas'],['noticias','Notícias'],['eventos','Próximos eventos'],['lojas','Lojas'],['guia','Guia'],['videos','Vídeos'],['contato','Contato']];
+const ABAS=[['inicio','Início'],['pistas','Mapa das pistas'],['noticias','Notícias'],['eventos','Próximos eventos'],['lojas','Lojas'],['guia','Guia'],['videos','Vídeos'],['envie','Envie sua manobra'],['contato','Contato']];
 const SEO={inicio:['Portal New Skateboards | Notícias de skate, pistas de skate e onde comprar','Notícias de skate todo dia e 400 pistas catalogadas em 241 cidades dos 27 estados.'],
 pistas:['Pistas de skate no Brasil | Mapa das pistas — Portal New Skateboards','Encontre pistas de skate na sua cidade: 400 pistas catalogadas em 241 cidades dos 27 estados.'],
 noticias:['Notícias de skate | Portal New Skateboards','Arquivo de notícias de skate brasileiro, das mais novas para as mais antigas.'],
@@ -7,6 +7,7 @@ eventos:['Campeonatos e eventos de skate | Portal New Skateboards','Calendário 
 lojas:['Onde comprar skate | Lojas de skate — Portal New Skateboards','As melhores lojas de skate do Brasil para montar seu skate, com link direto para o site oficial.'],
 guia:['Como montar seu skate | Guia — Portal New Skateboards','Guia completo: shape, truck, rodas, rolamentos, lixa e tabela de tamanhos de shape.'],
 videos:['Vídeos de skate todo dia | New Skateboards','Quedas julgadas pela dor, decisões questionáveis e skate raiz todos os dias nas redes da New.'],
+envie:['Envie sua manobra | Portal New Skateboards','Manda o vídeo da sua manobra ou queda para a New Skateboards: os melhores entram nas páginas da New marcando você.'],
 contato:['Contato | Portal New Skateboards','Fale com a equipe do Portal New Skateboards e siga @newskateboards nas redes sociais.']};
 const UFS=['AC','AL','AP','AM','BA','CE','DF','ES','GO','MA','MT','MS','MG','PA','PB','PR','PE','PI','RJ','RN','RS','RO','RR','SC','SP','SE','TO'];
 const NOMES_UF={AC:'Acre',AL:'Alagoas',AP:'Amapá',AM:'Amazonas',BA:'Bahia',CE:'Ceará',DF:'Distrito Federal',ES:'Espírito Santo',GO:'Goiás',MA:'Maranhão',MT:'Mato Grosso',MS:'Mato Grosso do Sul',MG:'Minas Gerais',PA:'Pará',PB:'Paraíba',PR:'Paraná',PE:'Pernambuco',PI:'Piauí',RJ:'Rio de Janeiro',RN:'Rio Grande do Norte',RS:'Rio Grande do Sul',RO:'Rondônia',RR:'Roraima',SC:'Santa Catarina',SP:'São Paulo',SE:'Sergipe',TO:'Tocantins'};
@@ -75,6 +76,7 @@ async function paginaInicio(){
   <section class="faixa"><img src="assets/mascote-new.jpg" alt="Mascote juiz da New Skateboards">
   <div><h2>Vídeos de skate todo dia</h2><p>O juiz julga as quedas pela dor e as decisões mais questionáveis do skate, todos os dias nas redes da New.</p>
   <p class="faixa-botoes"><a class="btn btn-amarelo" href="#videos">▶ Assistir agora</a>
+  <a class="btn btn-outline" href="#envie">🛹 Envie sua manobra</a>
   <a class="btn btn-outline" href="https://facebook.com/newskateboards" target="_blank" rel="noopener">Facebook</a>
   <a class="btn btn-outline" href="https://www.instagram.com/newskateboards" target="_blank" rel="noopener">Instagram</a>
   <a class="btn btn-outline" href="https://www.tiktok.com/@newskateboards" target="_blank" rel="noopener">TikTok</a>
@@ -168,8 +170,50 @@ function paginaVideos(){
   <p class="data">@newskateboards</p><h3 style="color:var(--red)">${esc(c[1])}</h3><p class="resumo">${esc(c[2])}</p>
   <p><a class="btn" href="${esc(c[4])}" target="_blank" rel="noopener">▶ ${esc(c[3])}</a></p></div></article>`).join('')}</div>
   <div class="caixa-fonte centro"><h3>🏆 Quer sua queda julgada pelo juiz?</h3>
-  <p>Manda seu vídeo para a New pelas redes sociais ou pela aba Contato. Se a queda for pesada de verdade, ela entra no ranking — e o juiz dá a nota de dor.</p>
-  <a class="btn" href="#contato">Falar com a New</a></div>`;
+  <p>Manda seu vídeo pela área Envie sua manobra. Se a queda for pesada de verdade, ela entra no ranking — e o juiz dá a nota de dor.</p>
+  <a class="btn" href="#envie">Enviar meu vídeo</a></div>`;
+}
+function paginaEnvie(){
+  const passos=[['1 · Grave','Filma sua manobra ou sua queda do celular mesmo, de preferência na vertical e com a cena inteira.'],
+  ['2 · Envie aqui','Manda o vídeo pelo formulário abaixo com seu nome, cidade e Instagram.'],
+  ['3 · A gente assiste','Nossa equipe assiste tudo e seleciona os melhores vídeos.'],
+  ['4 · Você aparece','Os escolhidos entram nas páginas da New Skateboards marcando o seu @.']];
+  return `${titulo('Envie sua manobra','Sua manobra — ou sua queda — pode aparecer nas páginas da New Skateboards.')}
+  <section class="faixa faixa-envie"><img src="assets/mascote-new.jpg" alt="Juiz da New Skateboards">
+  <div><h2>Como funciona</h2><p>É simples: você manda o vídeo, a gente assiste e seleciona os melhores, e os escolhidos são postados nas redes da New marcando você. Sem custo nenhum.</p></div></section>
+  <div class="grade grade-4 passos-envie">${passos.map(p=>`<article class="card"><div class="card-corpo"><h3>${esc(p[0])}</h3><p class="resumo">${esc(p[1])}</p></div></article>`).join('')}</div>
+  <div class="caixa-fonte regras-envie"><h3>Regras rápidas</h3><ul>
+  <li>O vídeo tem que ser seu ou você precisa ter autorização de quem filmou.</li>
+  <li>Ao enviar, você autoriza a New Skateboards a editar e publicar o vídeo nas redes dela, marcando o seu @.</li>
+  <li>Nem todo vídeo enviado é postado — a seleção é da equipe da New.</li>
+  <li>Menor de idade só envia com autorização dos responsáveis.</li>
+  <li>Nada de conteúdo ofensivo nem de se machucar de propósito pra aparecer: skate de verdade, com segurança.</li></ul></div>
+  <article class="card"><div class="card-corpo"><h3>Manda seu vídeo</h3>
+  <form class="form" id="form-envie" action="https://formsubmit.co/newskateboards@muse.ai" method="POST" enctype="multipart/form-data">
+  <input type="hidden" name="_subject" value="[Portal] Envie sua manobra — vídeo novo">
+  <input type="hidden" name="_template" value="table">
+  <input type="hidden" name="_captcha" value="false">
+  <input type="hidden" name="_next" value="https://newskateboards.github.io/portal-new-skateboards/#envie-enviado">
+  <input type="text" name="_honey" class="campo-oculto" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <label>Seu nome *<input name="nome" required minlength="2" placeholder="Como você se chama"></label>
+  <label>Cidade *<input name="cidade" required minlength="2" placeholder="Sua cidade"></label>
+  <label>Estado (UF) *<select name="uf" required><option value="">Selecione</option>${UFS.map(u=>`<option>${u}</option>`).join('')}</select></label>
+  <label>Seu Instagram (@) *<input name="instagram" required minlength="2" placeholder="@seuusuario"></label>
+  <label>Qual foi a manobra (ou a queda)? *<input name="manobra" required minlength="2" placeholder="Ex.: kickflip na escada, tombo no corrimão…"></label>
+  <label>Vídeo (até 10 MB)<input type="file" name="attachment" id="envie-arquivo" accept="video/*"></label>
+  <p class="resumo">Vídeo de celular maior que 10 MB? Sem problema: sobe ele no YouTube, TikTok, Instagram ou Google Drive e cola o link aqui embaixo. Vale um dos dois: arquivo ou link.</p>
+  <label>Link do vídeo (se for maior que 10 MB)<input type="url" name="link_do_video" id="envie-link" placeholder="https://…"></label>
+  <label>Conta mais (opcional)<textarea name="descricao" rows="3" placeholder="Onde foi, quantas tentativas, o que aconteceu…"></textarea></label>
+  <label class="check-autorizacao"><input type="checkbox" name="autorizacao" value="Autorizo a New Skateboards a editar e publicar meu vídeo marcando meu @" required>
+  <span>Confirmo que o vídeo é meu (ou tenho autorização de quem filmou) e autorizo a New Skateboards a editar e publicar o vídeo nas redes dela, marcando o meu @. Se eu for menor de idade, tenho autorização dos meus responsáveis. *</span></label>
+  <button class="btn btn-amarelo" type="submit">Enviar meu vídeo 🛹</button>
+  <p id="envie-msg" role="status"></p></form></div></article>`;
+}
+function paginaEnvieEnviado(){
+  return `${titulo('Vídeo enviado! 🛹','Recebemos seu vídeo.')}
+  <div class="caixa-fonte centro"><h3>Agora é com a gente</h3>
+  <p>Nossa equipe vai assistir e selecionar os melhores. Se o seu for escolhido, ele entra nas páginas da New Skateboards marcando o seu @. Fica de olho nas redes!</p>
+  <p><a class="btn" href="#videos">Ver os vídeos da New</a> <a class="btn btn-branco" href="#envie">Enviar outro vídeo</a></p></div>`;
 }
 function paginaContato(){
   return `${titulo('Contato','Parceria, divulgação de pista ou campeonato, envio de vídeo, imprensa ou só trocar ideia de skate: manda a mensagem.')}
@@ -201,8 +245,8 @@ async function render(){
   try{
     if(rota.startsWith('noticia/')){montarNav('noticias');app.innerHTML=await paginaMateria(rota.split('/')[1]);}
     else{
-      const pagina={inicio:paginaInicio,pistas:()=>paginaPistas(params),noticias:paginaNoticias,eventos:paginaEventos,lojas:paginaLojas,guia:paginaGuia,videos:paginaVideos,contato:paginaContato}[rota]||paginaInicio;
-      montarNav(ABAS.some(a=>a[0]===rota)?rota:'inicio');
+      const pagina={inicio:paginaInicio,pistas:()=>paginaPistas(params),noticias:paginaNoticias,eventos:paginaEventos,lojas:paginaLojas,guia:paginaGuia,videos:paginaVideos,envie:paginaEnvie,'envie-enviado':paginaEnvieEnviado,contato:paginaContato}[rota]||paginaInicio;
+      montarNav(rota==='envie-enviado'?'envie':ABAS.some(a=>a[0]===rota)?rota:'inicio');
       const seo=SEO[rota]||SEO.inicio; document.title=seo[0];
       document.querySelector('meta[name=description]').content=seo[1];
       app.innerHTML=await pagina();
@@ -228,6 +272,16 @@ function ligarFormularios(){
     const corpo=encodeURIComponent(`Nome: ${f.get('nome')}\nE-mail: ${f.get('email')}\n\n${f.get('mensagem')}`);
     document.getElementById('contato-msg').innerHTML='Abrindo seu e-mail para enviar a mensagem… Se não abrir, chama a New nas redes sociais @newskateboards.';
     location.href=`mailto:bonuscriativo@gmail.com?subject=${encodeURIComponent('[Portal New Skateboards] '+f.get('assunto'))}&body=${corpo}`;});
+  const envie=document.getElementById('form-envie');
+  if(envie) envie.addEventListener('submit',e=>{
+    const arquivo=document.getElementById('envie-arquivo').files[0];
+    const link=document.getElementById('envie-link').value.trim();
+    const msg=document.getElementById('envie-msg');
+    if(arquivo&&arquivo.size>10*1024*1024){e.preventDefault();
+      msg.textContent='Esse vídeo passa de 10 MB. Cola o link dele no campo de link (YouTube, TikTok, Instagram ou Drive) que a gente recebe do mesmo jeito.';return;}
+    if(!arquivo&&!link){e.preventDefault();
+      msg.textContent='Falta o vídeo: anexa o arquivo (até 10 MB) ou cola o link dele.';return;}
+    msg.textContent='Enviando seu vídeo… não fecha a página.';});
   document.querySelectorAll('[data-rolar]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.getElementById(a.dataset.rolar)?.scrollIntoView({behavior:'smooth'});}));
   const cadastro=document.getElementById('form-cadastro-pista');
   if(cadastro) cadastro.addEventListener('submit',e=>{e.preventDefault();const f=new FormData(cadastro);

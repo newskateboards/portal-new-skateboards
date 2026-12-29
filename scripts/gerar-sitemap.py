@@ -7,7 +7,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 base = (sys.argv[1] if len(sys.argv) > 1 else "https://tinyurl.com/portalnewskate").rstrip("/")
 noticias = json.loads((RAIZ / "data/noticias.json").read_text(encoding="utf-8"))
-urls = [f"{base}/#{s}" for s in ("inicio", "pistas", "noticias", "eventos", "lojas", "guia", "videos", "contato")]
+urls = [f"{base}/#{s}" for s in ("inicio", "pistas", "noticias", "eventos", "lojas", "guia", "videos", "envie", "contato")]
 urls += [f"{base}/#noticia/{n['id']}" for n in noticias]
 xml = ['<?xml version="1.0" encoding="UTF-8"?>',
        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
