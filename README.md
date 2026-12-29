@@ -114,14 +114,22 @@ página própria indexável, gerada estaticamente de `data/pistas.json`:
 - `/pistas/` índice · `/pistas/<uf>/` estado · `/pistas/<uf>/<cidade>/` cidade
 - `/pistas/<uf>/<cidade>/<pista>/` pista (ficha, bairro, mapa, como chegar,
   pistas próximas, breadcrumbs + schema SportsActivityLocation/BreadcrumbList)
-- Só dado existente entra; campo ausente é omitido (sem coordenadas no cadastro
-  atual — mapa busca por nome/endereço/cidade). Foto ilustrativa é identificada.
+- Só dado existente entra; campo ausente é omitido. Foto ilustrativa é identificada.
+- Enriquecimento OSM (29/12/2026, pedido do Marcos — página pobre não pode
+  parecer vazia): `scripts/enriquecer-pistas-osm.py` casa cada pista com o
+  OpenStreetMap (Overpass, casamento conservador por nome/proximidade; match
+  duvidoso não entra) e grava em `data/pistas.json` coordenadas, bairro,
+  superfície, iluminação, cobertura, acesso, entrada, horário, operador e
+  ano quando a fonte tem (dados © OpenStreetMap, ODbL, crédito na página).
+  Página com coordenada mostra mapa no ponto exato, schema com geo e pistas
+  próximas com distância real em km; sem coordenada, mapa busca por nome.
 - Cards da seção `#pistas` linkam para a página da pista (slug no `app.js`
   espelha o do gerador; sem colisão de slug dentro da mesma cidade).
 
 Quando pista nova entrar em `data/pistas.json`, regenerar tudo:
 
 ```
+python3 scripts/enriquecer-pistas-osm.py  # opcional: atualiza dados OSM (cache /tmp/osm-pistas)
 python3 scripts/gerar-paginas-pistas.py   # recria pistas/ por completo (idempotente)
 python3 scripts/gerar-sitemap.py          # home + todas as páginas de pistas
 git add -A && git commit -m "Pistas: regenera páginas SEO" && git push

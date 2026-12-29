@@ -11,6 +11,7 @@ Só usa dados existentes em pistas.json; campo ausente é omitido, nunca inventa
 Depois de rodar: python3 scripts/gerar-sitemap.py
 """
 import hashlib
+import math
 import html
 import json
 import re
@@ -77,6 +78,20 @@ def plural(n, sing, plur):
     return f"{n} {sing if n == 1 else plur}"
 
 
+def hav_km(a, b):
+    p = math.radians
+    x = (math.sin(p(b["lat"] - a["lat"]) / 2) ** 2
+         + math.cos(p(a["lat"])) * math.cos(p(b["lat"]))
+         * math.sin(p(b["lon"] - a["lon"]) / 2) ** 2)
+    return 2 * 6371 * math.atan2(math.sqrt(x), math.sqrt(1 - x))
+
+
+SUPERFICIE = {"concrete": "concreto", "asphalt": "asfalto", "paved": "pavimentada",
+              "wood": "madeira", "metal": "metal", "unpaved": "terra batida",
+              "ground": "terra", "grass": "grama", "sand": "areia",
+              "paving_stones": "blocos de concreto", "fine_gravel": "pedrisco"}
+
+
 PREP_UF = {"AC": "No", "AL": "Em", "AP": "No", "AM": "No", "BA": "Na", "CE": "No",
            "DF": "No", "ES": "No", "GO": "Em", "MA": "No", "MT": "Em", "MS": "Em",
            "MG": "Em", "PA": "No", "PB": "Na", "PR": "No", "PE": "Em", "PI": "No",
@@ -112,7 +127,7 @@ def cabecalho(titulo, descricao, canonical, og_image, schema):
 <link rel="icon" href="/assets/logo-new.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&amp;family=Archivo+Black&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=12">
+<link rel="stylesheet" href="/styles.css?v=13">
 <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
 </head>
 <body>
@@ -170,7 +185,8 @@ def breadcrumbs(itens):
 def card(p):
     foto = "/" + p["photo"] if p.get("photo") else "/assets/hero-skatepark.jpg"
     selo = "Foto ilustrativa" if p.get("photoIllustrative") else "Foto da pista"
-    endereco = p.get("address") or "Endereço a conferir no mapa"
+    endereco = p.get("address") or (f"Bairro {p['neighborhood']} — endereço a conferir no mapa"
+                                    if p.get("neighborhood") else "Endereço a conferir no mapa")
     return f"""<article class="card"><a href="{esc(p['url'])}"><span class="foto-wrap"><img class="foto" src="{esc(foto)}" alt="{esc(p['name'])} — pista de skate em {esc(p['city'])}/{esc(p['uf'])}" loading="lazy"><span class="badge badge-tipo selo-tipo-foto">{esc(p['type'])}</span><span class="selo-foto selo-foto-canto">{selo}</span></span></a>
 <div class="card-corpo"><h3><a href="{esc(p['url'])}">{esc(p['name'])}</a></h3>
 <p class="cidade">📍 {esc(p['city'])} · {esc(p['uf'])}</p>
@@ -322,7 +338,8 @@ def main():
                             '<div class="chips">' + "".join(
                                 f'<a class="chip" href="{esc(o["url"])}">{esc(o["city"])} · {len(o["pistas"])}</a>'
                                 for o in outras_cidades[:12]) + "</div>")
-        bairros = sorted({b for p in lista if p.get("address") and "—" in p["address"]
+        bairros = sorted({p["neighborhood"] for p in lista if p.get("neighborhood")} |
+                         {b for p in lista if p.get("address") and "—" in p["address"]
                           for b in [p["address"].split("—")[-1].strip()]
                           if b and not b.lower().startswith(("portão", "portao", "s/n", "km "))})
         resumo_tipos = " · ".join(f"{t}: {n}" for t, n in tipos.most_common())
@@ -372,14 +389,27 @@ def main():
                             "description": desc_base, "url": BASE + p["url"],
                             "image": BASE + foto, "address": endereco_schema,
                             "sport": "Skateboarding"}
+            if p.get("lat") is not None:
+                local_schema["geo"] = {"@type": "GeoCoordinates",
+                                       "latitude": p["lat"], "longitude": p["lon"]}
+            if p.get("openingHours"):
+                local_schema["openingHours"] = p["openingHours"]
+            if p.get("fee") == "no":
+                local_schema["isAccessibleForFree"] = True
+            if p.get("website"):
+                local_schema["sameAs"] = p["website"]
             schema = {"@context": "https://schema.org", "@graph": [mig_schema, local_schema]}
-            consulta = quote_plus(", ".join(x for x in [nome, p.get("address"), cidade, uf, "Brasil"] if x))
+            if p.get("lat") is not None:
+                consulta = f"{p['lat']},{p['lon']}"
+            else:
+                consulta = quote_plus(", ".join(x for x in [nome, p.get("address"), cidade, uf, "Brasil"] if x))
             intro = variante(p["url"], [
                 f"A {nome} é uma pista de skate do tipo {p['type'].lower()} em {cidade}" + ("." if cidade == nome_uf else f", {nome_uf}."),
                 f"Em {cidade}/{uf}, quem procura pista de skate encontra a {nome}, do tipo {p['type'].lower()}.",
                 f"A {nome}, em {cidade} ({uf}), entra no mapa do Portal como pista do tipo {p['type'].lower()}.",
             ])
-            bairro = p["address"].split("—")[-1].strip() if p.get("address") and "—" in p["address"] else ""
+            bairro = (p["address"].split("—")[-1].strip()
+                      if p.get("address") and "—" in p["address"] else "") or p.get("neighborhood") or ""
             if bairro.lower().startswith(("portão", "portao", "s/n", "km ")):
                 bairro = ""
             ficha_itens = [("Tipo de pista", p["type"]), ("Cidade", f"{cidade} · {uf}")]
@@ -387,6 +417,22 @@ def main():
                 ficha_itens.append(("Bairro", bairro))
             if p.get("address"):
                 ficha_itens.append(("Endereço", p["address"]))
+            if p.get("surface"):
+                ficha_itens.append(("Superfície", SUPERFICIE.get(p["surface"].lower(), p["surface"])))
+            if p.get("lit") in ("yes", "no"):
+                ficha_itens.append(("Iluminação", "tem iluminação" if p["lit"] == "yes" else "sem iluminação"))
+            if p.get("covered") == "yes":
+                ficha_itens.append(("Cobertura", "pista coberta"))
+            if p.get("fee") in ("yes", "no"):
+                ficha_itens.append(("Entrada", "gratuita" if p["fee"] == "no" else "paga"))
+            if p.get("openingHours"):
+                ficha_itens.append(("Horário", p["openingHours"]))
+            if p.get("operator"):
+                ficha_itens.append(("Quem mantém", p["operator"]))
+            if p.get("startDate"):
+                ficha_itens.append(("Desde", str(p["startDate"])[:4]))
+            if p.get("lat") is not None:
+                ficha_itens.append(("Localização no mapa", "ponto exato confirmado"))
             ficha_itens.append(("Foto", "Foto real da pista" if not p.get("photoIllustrative") else "Foto ilustrativa"))
             ficha = ('<table class="ficha-pista"><caption>Ficha da pista</caption>'
                      + "".join(f"<tr><th scope=\"row\">{esc(k)}</th><td>{esc(v)}</td></tr>" for k, v in ficha_itens)
@@ -396,9 +442,33 @@ def main():
             paragrafos = [f"<p>{esc(intro)} {esc(tipo_texto(p['type']))}</p>"]
             if nota and not nota_osm:
                 paragrafos.append(f"<p>{esc(nota)}</p>")
+            estrutura = []
+            if p.get("surface"):
+                estrutura.append(f"piso de {SUPERFICIE.get(p['surface'].lower(), p['surface'])}")
+            if p.get("lit") == "yes":
+                estrutura.append("iluminação para o rolê noturno")
+            elif p.get("lit") == "no":
+                estrutura.append("sem iluminação — o rolê é de dia")
+            if p.get("covered") == "yes":
+                estrutura.append("cobertura contra chuva e sol")
+            if p.get("fee") == "no":
+                estrutura.append("entrada gratuita")
+            elif p.get("fee") == "yes":
+                estrutura.append("entrada paga")
+            if estrutura:
+                paragrafos.append(f"<p>Na ficha da {esc(nome)} consta: {esc(', '.join(estrutura))}."
+                                  + (f" Quem mantém o espaço é {esc(p['operator'])}." if p.get("operator") else "")
+                                  + (f" Horário registrado: {esc(p['openingHours'])}." if p.get("openingHours") else "")
+                                  + "</p>")
             if p.get("address"):
                 paragrafos.append(f"<p><strong>Endereço:</strong> {esc(p['address'])} — {esc(cidade)}/{uf}. "
                                   "Usa os botões abaixo para abrir no mapa ou traçar a rota de onde você estiver.</p>")
+            elif p.get("lat") is not None:
+                paragrafos.append(f"<p>O ponto exato da {esc(nome)} está marcado no mapa abaixo"
+                                  + (f", no bairro {esc(bairro)}" if bairro else "")
+                                  + f", em {esc(cidade)}/{uf} — usa o botão de rota para chegar. "
+                                  "Se você conhece o endereço completo, ajuda a cena: "
+                                  "<a href=\"/#pistas\">completa pelo formulário do mapa</a>.</p>")
             else:
                 paragrafos.append(f"<p>O endereço exato da {esc(nome)} ainda não está confirmado no nosso cadastro. "
                                   "O botão de mapa abaixo busca a pista pelo nome em "
@@ -420,17 +490,52 @@ def main():
                     f"{PREP_UF.get(uf, 'Em')} {esc(nome_uf)} são {plural(sum(len(cc['pistas']) for cc in estados[uf]), 'pista', 'pistas')} "
                     f"em {plural(len(estados[uf]), 'cidade', 'cidades')} — se você conhece outra pista em {esc(cidade)}, "
                     f'<a href="/#pistas">cadastra no mapa</a> e completa a cena local.</p>')
-            proximas = [o for o in lista if o is not p][:6]
+            todas_uf = [o for oc in estados[uf] for o in oc["pistas"] if o is not p]
+            if p.get("lat") is not None:
+                com_coord = sorted((o for o in todas_uf if o.get("lat") is not None),
+                                   key=lambda o: hav_km(p, o))
+                proximas = com_coord[:6]
+                titulo_prox = "Pistas mais próximas"
+                if proximas:
+                    itens_km = "".join(
+                        f'<li><a href="{esc(o["url"])}">{esc(o["name"])}</a> — {esc(o["city"])}/{uf}, '
+                        f'a {f"{hav_km(p, o):.1f}".replace(".", ",")} km daqui</li>'
+                        for o in proximas)
+                    paragrafos.append(f"<p><strong>Perto da {esc(nome)}:</strong></p>"
+                                      f'<ul class="lista-proximas">{itens_km}</ul>')
+            else:
+                proximas = []
+            if not proximas:
+                proximas = [o for o in lista if o is not p][:6]
+                titulo_prox = f"Outras pistas de skate em {cidade}"
             if not proximas:
                 vizinhas = [o for oc in outras_cidades[:4] for o in oc["pistas"]][:6]
                 proximas = vizinhas
                 titulo_prox = f"Outras pistas em {nome_uf}"
-            else:
-                titulo_prox = f"Outras pistas de skate em {cidade}"
             bloco_prox = ""
             if proximas:
                 bloco_prox = (f"<h2>{esc(titulo_prox)}</h2>"
                               f'<div class="grade grade-3">{"".join(card(o) for o in proximas)}</div>')
+            faq_pista = [(f"Onde fica a {nome}?",
+                          (f"Fica em {p['address']}, {cidade}/{uf}." if p.get("address")
+                           else f"Fica em {cidade}/{uf}" + (f", no bairro {bairro}." if bairro else ".")
+                           + (" O ponto exato está no mapa desta página." if p.get("lat") is not None
+                              else " Confere o ponto no mapa desta página antes de ir.")))]
+            if p.get("fee") in ("yes", "no"):
+                faq_pista.append((f"A {nome} é gratuita?",
+                                  "Sim, a entrada é gratuita." if p["fee"] == "no"
+                                  else "Não, a entrada é paga — confere o valor no local."))
+            if p.get("openingHours"):
+                faq_pista.append((f"Qual o horário da {nome}?",
+                                  f"Horário registrado: {p['openingHours']}."))
+            faq_pista.append((f"Que tipo de pista é a {nome}?",
+                              f"É uma pista do tipo {p['type'].lower()}. {tipo_texto(p['type'])}"))
+            bloco_faq = (f"<h2>Perguntas frequentes</h2>"
+                         + "".join(f"<h3>{esc(q)}</h3><p>{esc(a)}</p>" for q, a in faq_pista))
+            credito_osm = ('<p class="credito">Localização e ficha: dados © '
+                           '<a href="https://www.openstreetmap.org/copyright" target="_blank" '
+                           'rel="noopener">OpenStreetMap</a> (ODbL), conferidos no cadastro do Portal.</p>'
+                           if p.get("osmId") else "")
             corpo = f"""{mig}
 <article>
 <div class="titulo-secao"><h1>{esc(nome)}</h1><div class="regua"></div>
@@ -445,6 +550,8 @@ def main():
 </p>
 <div class="mapa-pista"><iframe title="Mapa: {esc(nome)}, {esc(cidade)}/{uf}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q={consulta}&amp;output=embed"></iframe></div>
 <p class="centro">Informação errada ou pista nova na cidade? <a href="/#pistas">Corrige ou cadastra pelo mapa de pistas</a>.</p>
+{bloco_faq}
+{credito_osm}
 </article>
 {bloco_prox}
 {faixa_chamada()}"""

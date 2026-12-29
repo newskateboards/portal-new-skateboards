@@ -335,3 +335,5 @@ details{max-width:48rem;margin:.6rem auto}
 .ficha-pista th{width:11rem;color:var(--dim);font-weight:800}
 @media(max-width:639px){.ficha-pista th{width:8.5rem}}
 .resumo-cidade{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:.8rem 1rem}
+.lista-proximas{line-height:1.9;padding-left:1.1rem;margin:.2rem 0 1.2rem}
+.lista-proximas a{font-weight:700;text-decoration:underline}
