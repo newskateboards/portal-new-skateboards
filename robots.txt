@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://newskateboards.github.io/portal-new-skateboards/sitemap.xml
+Sitemap: https://portalnewskate.com.br/sitemap.xml

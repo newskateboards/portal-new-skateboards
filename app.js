@@ -193,7 +193,7 @@ function paginaEnvie(){
   <input type="hidden" name="_subject" value="[Portal] Envie sua manobra — vídeo novo">
   <input type="hidden" name="_template" value="table">
   <input type="hidden" name="_captcha" value="false">
-  <input type="hidden" name="_next" value="https://newskateboards.github.io/portal-new-skateboards/#envie-enviado">
+  <input type="hidden" name="_next" value="https://portalnewskate.com.br/#envie-enviado">
   <input type="text" name="_honey" class="campo-oculto" tabindex="-1" autocomplete="off" aria-hidden="true">
   <label>Seu nome *<input name="nome" required minlength="2" placeholder="Como você se chama"></label>
   <label>Cidade *<input name="cidade" required minlength="2" placeholder="Sua cidade"></label>
