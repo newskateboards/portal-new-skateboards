@@ -1,0 +1,235 @@
+'use strict';
+const ABAS=[['inicio','Início'],['pistas','Mapa das pistas'],['noticias','Notícias'],['eventos','Próximos eventos'],['lojas','Lojas'],['guia','Guia'],['videos','Vídeos'],['contato','Contato']];
+const SEO={inicio:['Portal New Skateboards | Notícias de skate, pistas de skate e onde comprar','Notícias de skate todo dia e 96 pistas catalogadas em 60 cidades dos 27 estados.'],
+pistas:['Pistas de skate no Brasil | Mapa das pistas — Portal New Skateboards','Encontre pistas de skate na sua cidade: 96 pistas catalogadas em 60 cidades dos 27 estados.'],
+noticias:['Notícias de skate | Portal New Skateboards','Arquivo de notícias de skate brasileiro, das mais novas para as mais antigas.'],
+eventos:['Campeonatos e eventos de skate | Portal New Skateboards','Calendário de campeonatos e eventos de skate com datas confirmadas pelas organizações.'],
+lojas:['Onde comprar skate | Lojas de skate — Portal New Skateboards','As melhores lojas de skate do Brasil para montar seu skate, com link direto para o site oficial.'],
+guia:['Como montar seu skate | Guia — Portal New Skateboards','Guia completo: shape, truck, rodas, rolamentos, lixa e tabela de tamanhos de shape.'],
+videos:['Vídeos de skate todo dia | New Skateboards','Quedas julgadas pela dor, decisões questionáveis e skate raiz todos os dias nas redes da New.'],
+contato:['Contato | Portal New Skateboards','Fale com a equipe do Portal New Skateboards e siga @newskateboards nas redes sociais.']};
+const UFS=['AC','AL','AP','AM','BA','CE','DF','ES','GO','MA','MT','MS','MG','PA','PB','PR','PE','PI','RJ','RN','RS','RO','RR','SC','SP','SE','TO'];
+const NOMES_UF={AC:'Acre',AL:'Alagoas',AP:'Amapá',AM:'Amazonas',BA:'Bahia',CE:'Ceará',DF:'Distrito Federal',ES:'Espírito Santo',GO:'Goiás',MA:'Maranhão',MT:'Mato Grosso',MS:'Mato Grosso do Sul',MG:'Minas Gerais',PA:'Pará',PB:'Paraíba',PR:'Paraná',PE:'Pernambuco',PI:'Piauí',RJ:'Rio de Janeiro',RN:'Rio Grande do Norte',RS:'Rio Grande do Sul',RO:'Rondônia',RR:'Roraima',SC:'Santa Catarina',SP:'São Paulo',SE:'Sergipe',TO:'Tocantins'};
+let DADOS=null, noticiasVisiveis=13;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+async function carregar(){
+  if(DADOS) return DADOS;
+  const [noticias,pistas,lojas,eventos]=await Promise.all(['data/noticias.json','data/pistas.json','data/lojas.json','data/eventos.json'].map(u=>fetch(u).then(r=>r.json())));
+  noticias.sort((a,b)=>b.id-a.id);
+  DADOS={noticias,pistas,lojas,eventos}; return DADOS;
+}
+function titulo(t,sub){return `<div class="titulo-secao"><h2>${esc(t)}</h2><div class="regua"></div>${sub?`<p>${esc(sub)}</p>`:''}</div>`}
+function fotoNoticia(n){return n.imageUrl&&!n.imageUrl.startsWith('./blobs/')?n.imageUrl:'assets/mascote-new.jpg'}
+function creditoNoticia(n){const temFoto=n.imageUrl&&!n.imageUrl.startsWith('./blobs/');return `${temFoto?'Foto: '+esc(n.sourceName):'Foto ilustrativa'} · Fonte: ${esc(n.sourceName)}`}
+function cardNoticia(n,destaque){
+  return `<article class="card ${destaque?'destaque':''}"><a href="#noticia/${n.id}"><img class="foto" src="${esc(fotoNoticia(n))}" alt="${esc(n.title)}" loading="lazy"></a>
+  <div class="card-corpo">${destaque?'<span class="badge">Destaque</span>':''}<span class="categoria">${esc(n.category)}</span>
+  ${n.publishedLabel?`<span class="data">🕐 ${esc(n.publishedLabel)}</span>`:''}
+  <h3><a href="#noticia/${n.id}">${esc(n.title)}</a></h3><p class="resumo">${esc(n.summary)}</p>
+  <p class="credito">${creditoNoticia(n)}</p><a class="btn" href="#noticia/${n.id}">Leia mais</a></div></article>`;
+}
+function cardPista(p){
+  const q=encodeURIComponent([p.name,p.address,p.city,p.uf,'Brasil'].filter(Boolean).join(', '));
+  return `<article class="card"><img class="foto" src="${esc(p.photo||'assets/mascote-new.jpg')}" alt="${esc(p.name)}" loading="lazy">
+  <div class="card-corpo"><span><span class="badge badge-tipo">${esc(p.type)}</span> <span class="data">${p.photo?'Foto da pista':'Foto ilustrativa'}</span></span>
+  <h3>${esc(p.name)}</h3><p class="resumo">${esc(p.city)} · ${esc(p.uf)}</p>
+  <p class="resumo">${esc(p.address||'Endereço a conferir no mapa')}</p>${p.note?`<p class="resumo">${esc(p.note)}</p>`:''}
+  ${p.photoCredit?`<p class="credito">Foto: ${p.photoCreditUrl?`<a href="${esc(p.photoCreditUrl)}" target="_blank" rel="noopener">${esc(p.photoCredit)}</a>`:esc(p.photoCredit)}</p>`:''}
+  <p><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${q}">Abrir no mapa</a>
+  <a class="btn btn-amarelo" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${q}">Como chegar</a></p></div></article>`;
+}
+function cardLoja(l){
+  const accent=!l.accent||l.accent.toLowerCase()==='#fff'||l.accent.toLowerCase()==='#ffffff'?'var(--navy)':l.accent;
+  return `<article class="card"><div class="accent" style="background:${esc(accent)}"></div><div class="card-corpo">
+  <h3 class="loja-nome"><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.name)}</a></h3>
+  ${l.tagline?`<p class="tagline">“${esc(l.tagline)}”</p>`:''}${l.specialty?`<p class="resumo">${esc(l.specialty)}</p>`:''}
+  ${l.base?`<p class="data">📍 ${esc(l.base)}</p>`:''}
+  <a class="btn" href="${esc(l.url)}" target="_blank" rel="noopener">Ir para a loja</a></div></article>`;
+}
+function listaEventos(eventos){return `<div class="lista">${eventos.map(e=>`<div class="lista-item"><span class="evento-data">📅 ${esc(e.date)}</span><div><strong>${esc(e.title)}</strong><div class="resumo">${esc(e.place)}</div>${e.note?`<div class="resumo">${esc(e.note)}</div>`:''}</div></div>`).join('')}</div>`}
+
+async function paginaInicio(){
+  const d=await carregar();
+  const destaques=d.pistas.filter(p=>p.highlight).slice(0,6);
+  return `<section class="hero"><div class="hero-inner"><h1>Pistas de skate em todo o Brasil</h1>
+  <p>Notícias de skate todo dia e 96 pistas catalogadas em 60 cidades dos 27 estados. Acha a pista da sua cidade e vai andar.</p>
+  <form class="busca" id="form-busca"><input name="q" placeholder="O que você está procurando?" aria-label="Buscar pista">
+  <select name="uf" aria-label="Localização"><option value="">Localização</option>${UFS.map(u=>`<option>${u}</option>`).join('')}</select>
+  <select name="tipo" aria-label="Categoria"><option value="">Todas categorias</option>${['Street','Bowl','Park','Vert','Indoor','DIY'].map(t=>`<option>${t}</option>`).join('')}</select>
+  <button class="btn btn-amarelo" type="submit">Pesquisar</button></form></div></section>
+  ${titulo('Notícias de skate','As matérias mais recentes do arquivo do Portal')}
+  ${d.noticias[0]?cardNoticia(d.noticias[0],true):''}
+  <div class="grade grade-4">${d.noticias.slice(1,9).map(n=>cardNoticia(n)).join('')}</div>
+  <p class="centro"><a class="btn" href="#noticias">Ver todas as notícias de skate</a></p>
+  ${titulo('Pistas em destaque','Pistas de skate pelo Brasil inteiro')}
+  <div class="grade grade-3">${destaques.map(cardPista).join('')}</div>
+  <p class="centro"><a class="btn" href="#pistas">Ver o mapa das pistas</a></p>
+  <h3 class="centro">Pistas de skate por estado</h3>
+  <div class="chips">${UFS.map(u=>`<a class="chip" href="#pistas?uf=${u}">${NOMES_UF[u]} (${u})</a>`).join('')}</div>
+  ${titulo('Campeonatos e eventos','Só entram datas confirmadas pelas organizações')}
+  ${listaEventos(d.eventos.slice(0,4))}
+  <p class="centro"><a class="btn" href="#eventos">Ver calendário completo</a></p>
+  ${titulo('Onde comprar skate','Lojas especializadas para montar seu skate')}
+  <div class="grade grade-4">${d.lojas.slice(0,4).map(cardLoja).join('')}</div>
+  <p class="centro"><a class="btn" href="#lojas">Ver todas as lojas</a></p>
+  <section class="faixa"><img src="assets/mascote-new.jpg" alt="Mascote juiz da New Skateboards">
+  <div><h2>Vídeos de skate todo dia</h2><p>O juiz julga as quedas pela dor e as decisões mais questionáveis do skate, todos os dias nas redes da New.</p>
+  <p><a class="btn btn-amarelo" href="#videos">Assistir agora</a></p></div></section>`;
+}
+async function paginaNoticias(){
+  const d=await carregar(); const visiveis=d.noticias.slice(0,noticiasVisiveis);
+  return `${titulo('Notícias de skate','Arquivo completo do Portal: as matérias novas entram no topo e as antigas continuam aqui')}
+  <p class="centro data">Atualizado de hora em hora · ${d.noticias.length} matérias no arquivo</p>
+  ${visiveis[0]?cardNoticia(visiveis[0],true):''}
+  <div class="grade grade-3">${visiveis.slice(1).map(n=>cardNoticia(n)).join('')}</div>
+  ${noticiasVisiveis<d.noticias.length?`<p class="centro"><button class="btn" id="btn-mais-noticias">Ver notícias mais antigas (${d.noticias.length-noticiasVisiveis})</button></p>`
+  :`<p class="centro data">Você viu o arquivo inteiro: ${d.noticias.length} matérias</p>`}`;
+}
+async function paginaMateria(id){
+  const d=await carregar(); const n=d.noticias.find(x=>x.id===Number(id));
+  if(!n) return `${titulo('Matéria não encontrada')}<p class="centro"><a class="btn" href="#noticias">Voltar para as notícias</a></p>`;
+  document.title=n.title+' | Portal New Skateboards';
+  const rel=d.noticias.filter(x=>x.id!==n.id).slice(0,3);
+  const corpo=(n.body||n.summary).split(/\n\s*\n/).map(p=>`<p>${esc(p)}</p>`).join('');
+  return `<article class="artigo"><p class="data"><a href="#inicio">Início</a> › <a href="#noticias">Notícias</a> › ${esc(n.category)}</p>
+  <p><a href="#noticias">← Voltar</a></p><span class="badge">${esc(n.category)}</span>
+  ${n.publishedLabel?`<p class="data">🕐 ${esc(n.publishedLabel)}</p>`:''}<p class="data">Fonte: ${esc(n.sourceName)}</p>
+  <h1>${esc(n.title)}</h1><p class="resumo"><strong>${esc(n.summary)}</strong></p>
+  <img class="foto" src="${esc(fotoNoticia(n))}" alt="${esc(n.title)}"><p class="credito">${creditoNoticia(n)}</p>
+  ${corpo}
+  <div class="caixa-fonte"><p>Matéria do Portal New Skateboards, apurada a partir de ${esc(n.sourceName)}.</p>
+  <a class="btn" href="${esc(n.sourceUrl)}" target="_blank" rel="noopener">Ver na fonte</a></div>
+  <p><a href="#noticias">← Voltar para as notícias</a></p></article>
+  ${titulo('Mais notícias de skate')}<div class="grade grade-3">${rel.map(x=>cardNoticia(x)).join('')}</div>`;
+}
+async function paginaPistas(params){
+  const d=await carregar();
+  const q=params.get('q')||'', uf=params.get('uf')||'', tipo=params.get('tipo')||'';
+  const tipos=[...new Set(d.pistas.map(p=>p.type))].sort();
+  const filtradas=d.pistas.filter(p=>(!uf||p.uf===uf)&&(!tipo||p.type===tipo)&&(!q||norm([p.name,p.city,p.uf,p.address].join(' ')).includes(norm(q))));
+  const contagem=u=>d.pistas.filter(p=>p.uf===u).length;
+  return `${titulo(uf?`Pistas de skate em ${NOMES_UF[uf]||uf} (${uf})`:'Mapa das pistas','96 pistas catalogadas em 60 cidades dos 27 estados')}
+  <div class="chips"><a class="chip ${!uf?'ativa':''}" href="#pistas">Brasil todo</a>${UFS.map(u=>`<a class="chip ${uf===u?'ativa':''}" href="#pistas?uf=${u}">${NOMES_UF[u]} (${u})</a>`).join('')}</div>
+  <form class="filtros" id="form-pistas"><input name="q" value="${esc(q)}" placeholder="Buscar por pista, cidade ou endereço" aria-label="Buscar pista">
+  <select name="uf" aria-label="Estado"><option value="">Todos os estados</option>${UFS.map(u=>`<option value="${u}" ${uf===u?'selected':''}>${NOMES_UF[u]} (${u}) — ${contagem(u)}</option>`).join('')}</select>
+  <select name="tipo" aria-label="Tipo de pista"><option value="">Todos os tipos</option>${tipos.map(t=>`<option ${tipo===t?'selected':''}>${esc(t)}</option>`).join('')}</select></form>
+  <p class="data">${filtradas.length} pista(s) encontrada(s)</p>
+  ${filtradas.length?`<div class="grade grade-3">${filtradas.map(cardPista).join('')}</div>`:'<p class="centro">Nenhuma pista encontrada com esses filtros. Tenta outra cidade ou estado.</p>'}
+  ${titulo('Cadastre a pista da sua cidade','Comunidade: indica a pista que falta no mapa')}
+  <div class="faixa"><img src="assets/mascote-new.jpg" alt="Mascote New Skateboards"><div>
+  <form class="form" id="form-cadastro-pista">
+  <label>Nome da pista *<input name="nome" required></label>
+  <label>Cidade *<input name="cidade" required></label>
+  <label>Estado (UF) *<select name="uf" required><option value="">Selecione</option>${UFS.map(u=>`<option>${u}</option>`).join('')}</select></label>
+  <label>Endereço / bairro<input name="endereco"></label>
+  <label>Tipo<select name="tipo">${['Street','Bowl','Park','Street+Bowl','Vert','Mini ramp','DIY-Street','Indoor'].map(t=>`<option>${t}</option>`).join('')}</select></label>
+  <label>Seu nome (opcional)<input name="seunome"></label>
+  <label>Descrição<textarea name="descricao" rows="3"></textarea></label>
+  <button class="btn btn-amarelo" type="submit">Enviar pista</button><p id="cadastro-msg" role="status"></p></form></div></div>`;
+}
+async function paginaEventos(){const d=await carregar();return `${titulo('Próximos eventos','Só entram datas confirmadas pelas organizações')}${listaEventos(d.eventos)}`}
+async function paginaLojas(){const d=await carregar();return `${titulo('Onde comprar skate','Lojas especializadas, com link direto para o site oficial de cada uma')}
+<div class="grade grade-3">${d.lojas.map(cardLoja).join('')}</div>
+<div class="caixa-fonte centro"><h3>Antes de comprar, monta certo</h3><p>Vê o guia de como montar seu skate antes de fechar o carrinho.</p><a class="btn" href="#guia">Ver o guia</a></div>`}
+function paginaGuia(){
+  const cards=[['1 · Shape — a alma do skate','É a tábua onde você pisa. Para street, os tamanhos mais usados vão de 8.0" a 8.5": shape menor gira mais fácil nas manobras técnicas; maior dá mais estabilidade para corrimão, gap e bowl. Maple canadense é o mais resistente e com melhor pop; marfim nacional é o custo-benefício de quem está começando. Criança e iniciante de pé pequeno: 7.5" a 7.75" facilita muito o aprendizado.'],
+  ['2 · Truck — o eixo que vira','O truck precisa ter a mesma largura do shape: shape 8.0" pede truck 139mm (5.25"); 8.25" pede 144–149mm; 8.5" pede 149–159mm. Truck low deixa o skate mais perto do chão e o pop mais rápido; high dá espaço para roda maior sem travar (wheel bite). Não economize aqui: truck bom dura anos e atravessa vários shapes.'],
+  ['3 · Rodas — tamanho e dureza','Street: 52–54mm e dureza 99A–101A (dura, desliza no slide e não gruda). Bowl e park: 54–58mm. Para rolê na rua esburacada e cruiser: 56mm+ e dureza 78A–90A (macia, absorve o asfalto). Roda maior anda mais rápido e passa por cima de pedra; menor acelera o pop e o giro.'],
+  ['4 · Rolamento — o que faz andar','São 8 rolamentos (2 por roda). ABEC 5 já resolve para começar; ABEC 7 e 9 giram mais livres. Mais importante que o número: rolamento limpo e com espaçador dura o dobro. Se o skate não anda, quase nunca é a roda — é rolamento sujo ou truck apertado demais.'],
+  ['5 · Lixa, parafusos e montagem','Lixa emborrachada dá mais grip para manobra; lixa comum é mais barata e dura bem. Parafuso de base: 7/8" para montar sem pad, 1" se usar pad elevador. Aperte o truck até a roda girar livre sem folga lateral, e a porca central (kingpin) no seu gosto: truck solto vira fácil, apertado dá estabilidade em velocidade.'],
+  ['Completo ou montado peça por peça?','Começando do zero e com orçamento apertado: skate completo de loja especializada já vem equilibrado e sai mais barato. Já sabe seu tamanho e estilo: montar peça por peça entrega um skate muito superior pelo mesmo dinheiro. Fuja de skate de supermercado e loja de brinquedo — shape sem pop e roda de plástico ensinam o corpo errado e desanimam qualquer iniciante.']];
+  const tabela=[['7.5" – 7.75"','Crianças e iniciantes de pé pequeno','Aprendizado e manobras técnicas'],['8.0"','O tamanho mais popular do street','Street técnico, flip tricks'],['8.25"','Equilíbrio entre giro e estabilidade','Street completo, corrimão e gap'],['8.5"','Skatistas maiores ou de park/bowl','Bowl, transição e velocidade'],['8.75"+','Old school e pool riders','Pool, bowl grande e cruiser']];
+  const faq=[['Onde comprar skate no Brasil?','Nas lojas especializadas indicadas no Portal New Skateboards — Virtual Skate Shop, Skate dos Sonhos, Blunt, Maze, Your ID, Drop Dead, Retta, Urban Sports, QIX, CB Skate Shop e Wood — todas com site oficial verificado e envio para todo o Brasil. Fuja de skate de supermercado e loja de brinquedo: shape sem pop e roda de plástico ensinam o corpo errado.'],
+  ['Como montar um skate para iniciante?','Para começar no street: shape 8.0" a 8.25", truck da mesma largura do shape (139mm para shape 8.0"), rodas 52–54mm com dureza 99A–101A, rolamentos ABEC 5 ou superior e lixa emborrachada. O guia completo do portal explica cada peça e a tabela de tamanhos de shape.'],
+  ['Qual o tamanho de shape ideal para mim?','Crianças e iniciantes de pé pequeno: 7.5" a 7.75". Street técnico, o mais popular: 8.0". Equilíbrio entre giro e estabilidade: 8.25". Bowl, park e skatistas maiores: 8.5" ou mais. Shape menor gira mais fácil nas manobras; maior dá mais estabilidade em corrimão, gap e bowl.'],
+  ['Onde andar de skate na minha cidade?','O mapa de pistas do Portal New Skateboards cataloga 96 pistas de skate em 60 cidades dos 27 estados do Brasil, com busca por cidade, filtro por estado e tipo de pista (street, bowl, park, vert, indoor e DIY) e botão para abrir no mapa e traçar a rota. Se a pista da sua cidade não estiver no guia, você pode cadastrá-la pelo formulário do portal.'],
+  ['Skate completo ou montado peça por peça: qual vale mais a pena?','Começando do zero e com orçamento apertado, o skate completo de loja especializada já vem equilibrado e sai mais barato. Quem já sabe seu tamanho e estilo ganha um skate muito superior pelo mesmo dinheiro montando peça por peça: shape, truck, rodas, rolamentos e lixa escolhidos na medida.']];
+  return `${titulo('Como montar seu skate','Shape, truck, roda, rolamento e lixa explicados do jeito que a cena fala — para você comprar certo na primeira vez.')}
+  <div class="grade grade-3">${cards.map(c=>`<article class="card"><div class="card-corpo"><h3>${esc(c[0])}</h3><p class="resumo">${esc(c[1])}</p></div></article>`).join('')}</div>
+  ${titulo('Tabela de tamanhos de shape')}
+  <table><thead><tr><th>Largura</th><th>Para quem</th><th>Estilo</th></tr></thead><tbody>${tabela.map(l=>`<tr><td><strong>${esc(l[0])}</strong></td><td>${esc(l[1])}</td><td>${esc(l[2])}</td></tr>`).join('')}</tbody></table>
+  <section class="faixa"><img src="assets/mascote-new.jpg" alt="Juiz da New Skateboards"><div><h2>Veredito do juiz</h2>
+  <p>Skate bom não é o mais caro: é o do seu tamanho, com truck na medida e rolamento girando livre. Monta certo, escolhe uma pista do guia e vai andar.</p>
+  <p><a class="btn btn-amarelo" href="#lojas">Ver lojas recomendadas</a> <a class="btn" href="#pistas">Achar uma pista de skate</a></p></div></section>
+  ${titulo('Perguntas frequentes sobre skate')}${faq.map(f=>`<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join('')}`;
+}
+function paginaVideos(){
+  const canais=[['Facebook','Grade diária de vídeos','Ranking de quedas julgadas pela dor e Decisões Questionáveis, todo dia na página da New.','Seguir no Facebook','https://facebook.com/newskateboards'],
+  ['TikTok','A maior audiência da New','Mais de 100 mil seguidores acompanhando rankings de quedas e o personagem julgando cada cena.','Seguir no TikTok','https://www.tiktok.com/@newskateboards'],
+  ['YouTube','Shorts e vídeos longos','Shorts diários com o juiz da New e vídeos normais de ranking comentado em português, toda semana.','Inscrever-se no YouTube','https://www.youtube.com/@newskateboards'],
+  ['Instagram','Bastidores e cena','Reels, fotos e o dia a dia da marca no Instagram da New Skateboards.','Seguir no Instagram','https://www.instagram.com/newskateboards']];
+  return `${titulo('Vídeos de skate','A New Skateboards posta vídeo de skate todo dia: ranking de quedas e Decisões Questionáveis. Escolhe sua rede favorita — ou segue em todas.')}
+  <div class="grade grade-4">${canais.map(c=>`<article class="card"><div class="card-corpo"><span class="categoria">${esc(c[0])}</span>
+  <p class="data">@newskateboards</p><h3 style="color:var(--red)">${esc(c[1])}</h3><p class="resumo">${esc(c[2])}</p>
+  <a class="btn" href="${esc(c[4])}" target="_blank" rel="noopener">${esc(c[3])}</a></div></article>`).join('')}</div>
+  <div class="caixa-fonte centro"><h3>🏆 Quer sua queda julgada pelo juiz?</h3>
+  <p>Manda seu vídeo para a New pelas redes sociais ou pela aba Contato. Se a queda for pesada de verdade, ela entra no ranking — e o juiz dá a nota de dor.</p>
+  <a class="btn" href="#contato">Falar com a New</a></div>`;
+}
+function paginaContato(){
+  return `${titulo('Contato','Parceria, divulgação de pista ou campeonato, envio de vídeo, imprensa ou só trocar ideia de skate: manda a mensagem.')}
+  <div class="grade"><article class="card"><div class="card-corpo"><img src="assets/logo-new.jpg" alt="New Skateboards" style="height:120px;object-fit:cover;border-radius:8px">
+  <h3>Redes sociais</h3><p class="resumo">Resposta mais rápida costuma ser pelas redes:</p>
+  <p><a href="https://facebook.com/newskateboards" target="_blank" rel="noopener">Facebook · @newskateboards</a></p>
+  <p><a href="https://www.instagram.com/newskateboards" target="_blank" rel="noopener">Instagram · @newskateboards</a></p>
+  <p><a href="https://www.tiktok.com/@newskateboards" target="_blank" rel="noopener">TikTok · @newskateboards</a></p>
+  <p><a href="https://www.youtube.com/@newskateboards" target="_blank" rel="noopener">YouTube · @newskateboards</a></p>
+  <p class="resumo">✉️ Para parceria comercial e mídia, use o formulário com o assunto “Parceria” e conte a proposta.</p></div></article>
+  <article class="card"><div class="card-corpo"><form class="form" id="form-contato">
+  <label>Seu nome *<input name="nome" required minlength="2" placeholder="Como você se chama"></label>
+  <label>Seu e-mail *<input name="email" type="email" required placeholder="voce@email.com"></label>
+  <label>Assunto *<input name="assunto" required minlength="3" placeholder="Ex.: Parceria, pista nova, campeonato, vídeo…"></label>
+  <label>Mensagem *<textarea name="mensagem" required minlength="10" rows="6" placeholder="Conta pra gente…"></textarea></label>
+  <button class="btn" type="submit">Enviar mensagem</button><p id="contato-msg" role="status"></p></form></div></article></div>`;
+}
+function montarNav(ativa){
+  const links=ABAS.map(([id,nome])=>`<a href="#${id}" class="${id===ativa?'ativa':''}">${nome}</a>`).join('');
+  document.getElementById('nav').innerHTML=`<div class="nav-inner">${links}</div>`;
+  document.getElementById('nav-rodape').innerHTML=links;
+}
+async function render(){
+  const hash=location.hash.replace(/^#/,'')||'inicio';
+  const [rota,query]=hash.split('?'); const params=new URLSearchParams(query||'');
+  const app=document.getElementById('app');
+  document.getElementById('nav').classList.remove('aberta');
+  try{
+    if(rota.startsWith('noticia/')){montarNav('noticias');app.innerHTML=await paginaMateria(rota.split('/')[1]);}
+    else{
+      const pagina={inicio:paginaInicio,pistas:()=>paginaPistas(params),noticias:paginaNoticias,eventos:paginaEventos,lojas:paginaLojas,guia:paginaGuia,videos:paginaVideos,contato:paginaContato}[rota]||paginaInicio;
+      montarNav(ABAS.some(a=>a[0]===rota)?rota:'inicio');
+      const seo=SEO[rota]||SEO.inicio; document.title=seo[0];
+      document.querySelector('meta[name=description]').content=seo[1];
+      app.innerHTML=await pagina();
+    }
+  }catch(e){app.innerHTML='<div class="aviso">Não consegui carregar os dados do Portal agora. Recarrega a página.</div>';}
+  window.scrollTo(0,0); ligarFormularios();
+}
+function ligarFormularios(){
+  const busca=document.getElementById('form-busca');
+  if(busca) busca.addEventListener('submit',e=>{e.preventDefault();const f=new FormData(busca);
+    const p=new URLSearchParams();['q','uf','tipo'].forEach(k=>{if(f.get(k))p.set(k,f.get(k))});
+    location.hash='#pistas'+(p.toString()?'?'+p:'');});
+  const fp=document.getElementById('form-pistas');
+  if(fp) fp.addEventListener('change',()=>{const f=new FormData(fp);const p=new URLSearchParams();
+    ['q','uf','tipo'].forEach(k=>{if(f.get(k))p.set(k,f.get(k))});
+    location.hash='#pistas'+(p.toString()?'?'+p:'');});
+  const mais=document.getElementById('btn-mais-noticias');
+  if(mais) mais.addEventListener('click',async()=>{noticiasVisiveis+=12;document.getElementById('app').innerHTML=await paginaNoticias();ligarFormularios();});
+  const contato=document.getElementById('form-contato');
+  if(contato) contato.addEventListener('submit',e=>{e.preventDefault();const f=new FormData(contato);
+    const corpo=encodeURIComponent(`Nome: ${f.get('nome')}\nE-mail: ${f.get('email')}\n\n${f.get('mensagem')}`);
+    document.getElementById('contato-msg').innerHTML='Abrindo seu e-mail para enviar a mensagem… Se não abrir, chama a New nas redes sociais @newskateboards.';
+    location.href=`mailto:?subject=${encodeURIComponent('[Portal New Skateboards] '+f.get('assunto'))}&body=${corpo}`;});
+  const cadastro=document.getElementById('form-cadastro-pista');
+  if(cadastro) cadastro.addEventListener('submit',e=>{e.preventDefault();const f=new FormData(cadastro);
+    const corpo=encodeURIComponent(`Pista: ${f.get('nome')}\nCidade/UF: ${f.get('cidade')}/${f.get('uf')}\nEndereço: ${f.get('endereco')}\nTipo: ${f.get('tipo')}\nEnviado por: ${f.get('seunome')}\nDescrição: ${f.get('descricao')}`);
+    document.getElementById('cadastro-msg').textContent='Abrindo seu e-mail para enviar o cadastro… A pista entra no guia depois da conferência.';
+    location.href=`mailto:?subject=${encodeURIComponent('[Portal] Cadastro de pista: '+f.get('nome'))}&body=${corpo}`;});
+}
+document.getElementById('btn-menu').addEventListener('click',e=>{
+  const nav=document.getElementById('nav');const aberta=nav.classList.toggle('aberta');
+  e.currentTarget.setAttribute('aria-expanded',aberta);});
+document.getElementById('data-hoje').textContent=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+document.getElementById('ano').textContent=new Date().getFullYear();
+window.addEventListener('hashchange',render); render();

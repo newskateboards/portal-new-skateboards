@@ -1,0 +1,88 @@
+# Portal New Skateboards — versão GitHub Pages
+
+Migração aprovada pelo Marcos em 29/12/2026: mesma estrutura/visual/conteúdo do
+Portal atual, mas hospedado no GitHub Pages (grátis) para o Jarvis publicar
+atualizações sozinho, sem o Marcos precisar sincronizar nada.
+
+Site estático puro (HTML/CSS/JS, sem build). Rotas por hash, iguais às atuais:
+`#inicio #pistas #noticias #eventos #lojas #guia #videos #contato #noticia/<id>`
+e busca `#pistas?q=&uf=SP&tipo=Bowl`.
+
+## Estrutura
+
+- `index.html` — SEO (title/description/OG/JSON-LD Organization+WebSite+FAQPage), conteúdo sem-JS
+- `styles.css` / `app.js` — visual navy `#0f1e3f`, amarelo `#f5c400`, Archivo/Archivo Black
+- `data/noticias.json` — arquivo de notícias (acumula, mais nova primeiro, antigas nunca apagadas)
+- `data/pistas.json` — 96 pistas / 60 cidades / 27 estados
+- `data/lojas.json` — 11 lojas com link oficial
+- `data/eventos.json` — calendário confirmado
+- `assets/` — logo real, mascote, fotos
+- `scripts/adicionar-noticia.py` — acrescenta notícia nova com dedupe
+- `scripts/gerar-sitemap.py` — regenera `sitemap.xml`
+- `robots.txt`, `sitemap.xml`, `.nojekyll`
+
+## Publicação no GitHub Pages (passo único, depende do Marcos)
+
+1. Marcos cria/autoriza uma conta gratuita no GitHub (ele digita a senha; nunca no chat).
+2. Criar repositório público, ex.: `portal-new-skateboards`.
+3. Nesta pasta: `git init && git add -A && git commit -m "Portal New Skateboards"`,
+   conectar o remoto e `git push -u origin main`.
+4. No GitHub: Settings → Pages → Source: branch `main`, pasta `/ (root)`.
+5. Endereço final: `https://<usuario>.github.io/portal-new-skateboards/`.
+6. Trocar canonical/og:url/JSON-LD em `index.html`, base do `sitemap.xml` e
+   `robots.txt` para esse endereço (procurar `TODO publicação`).
+7. Apontar o link curto `tinyurl.com/portalnewskate` para o endereço novo
+   (as bios já usam o tinyurl, então nada muda nas redes).
+8. Quando houver grana: registrar `portalnewskate.com.br` (R$40/ano no
+   Registro.br, checado 29/12/2026) e ligar como domínio customizado no Pages
+   (arquivo `CNAME` + DNS), sem mudar o site.
+
+## Atualização horária de notícias (Jarvis, sozinho)
+
+Na rotina de hora em hora, em vez de sincronizar com o Marcos:
+
+1. Apurar notícias reais e recentes de skate brasileiro em fontes confiáveis
+   (ge/globo, CBSk, Olympics, World Skate, SLS, STU, UOL, Terra, Gazeta
+   Esportiva, Lance, CNN Brasil, Agência Brasil, gov.br/prefeituras).
+   Nunca rede social nem agregador. Sem notícia nova de verdade = não publica
+   nada (silêncio, sem filler).
+2. Escrever matéria própria (título, resumo 2–3 frases, corpo 4–6 parágrafos,
+   só fatos da fonte) num JSON temporário e rodar:
+   `python3 scripts/adicionar-noticia.py noticia-nova.json`
+   O script faz dedupe por URL normalizada e por mesma história, mantém as
+   antigas e aplica o teto de 120 matérias. Exit 2 = duplicada, nada muda.
+3. Foto: baixar a og:image da fonte para `assets/news/` e referenciar no
+   campo `imageUrl` (crédito da fonte aparece no card/matéria). Sem foto
+   verificável, `imageUrl: null` (o site mostra foto ilustrativa identificada).
+4. `python3 scripts/gerar-sitemap.py https://<usuario>.github.io/portal-new-skateboards`
+5. Publicar: `git add -A && git commit -m "Notícia: <título>" && git push`.
+   O GitHub Pages atualiza sozinho em ~1 minuto. Nenhuma ação do Marcos.
+6. Avisar o Marcos só quando entrar notícia nova de verdade (regra atual),
+   sem pedir sincronização.
+
+## Formulários (Contato e Cadastro de pista)
+
+GitHub Pages é estático, sem backend. Hoje os formulários abrem o e-mail do
+visitante (mailto) com os campos preenchidos — nenhum dado se perde em
+silêncio, mas depende do visitante enviar. Melhorias futuras, com aprovação
+do Marcos: endpoint gratuito de formulário (ex.: Formspree) ou GitHub Issues.
+Não há e-mail/telefone publicados no portal; o destino do mailto está vazio
+de propósito até o Marcos definir um e-mail público do Portal.
+
+## Teste local
+
+```
+cd ~/workspace/portal-github && python3 -m http.server 8765
+# abrir http://localhost:8765 e navegar pelas 8 abas + uma matéria
+```
+
+## Pendências de imagens (não recuperáveis nesta preparação)
+
+- Fotos reais das 15 pistas em destaque + genéricas por tipo + hero: os binários
+  vivem dentro do space atual e não foram exportáveis; créditos e URLs de
+  crédito já estão em `data/pistas.json`. Até copiar os JPGs para
+  `assets/parks/` e preencher o campo `photo` de cada pista, os cards mostram
+  o mascote como foto ilustrativa identificada.
+- Fotos das notícias antigas (12 matérias tinham foto da fonte): idem, os
+  cards mostram foto ilustrativa; notícias novas já entram com foto em
+  `assets/news/` pela rotina horária.
