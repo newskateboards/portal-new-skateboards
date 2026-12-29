@@ -86,3 +86,22 @@ cd ~/workspace/portal-github && python3 -m http.server 8765
 - Fotos das notícias antigas (12 matérias tinham foto da fonte): idem, os
   cards mostram foto ilustrativa; notícias novas já entram com foto em
   `assets/news/` pela rotina horária.
+
+## Calendário de eventos (atualização semanal, Jarvis sozinho)
+
+Autorizado pelo Marcos em 29/12/2026. Rotina agendada semanal
+(`portal-eventos-semanal`, segundas de manhã) apura eventos reais e futuros
+de skate no Brasil e grandes internacionais em fontes oficiais (CBSk/Skate
+Brasil, SLS, STU, World Skate, X Games, federações estaduais, prefeituras).
+Só entra evento confirmado com fonte — nunca inventar data/local.
+
+- Dados em `data/eventos.json`: `title, start, end` (ISO ou `null` = data a
+  confirmar), `city, uf, place, category` (Street/Park/Vert/Festival/Curso),
+  `note` curta em pt-BR, `sourceName, sourceUrl`.
+- O front ordena por data, destaca o próximo evento com contagem regressiva,
+  filtra por categoria e move passados para "Já rolou" automaticamente.
+- A cada rodada: adicionar novos confirmados, corrigir/remover cancelados,
+  rodar `python3 scripts/validar-eventos.py`, bump de cache se mexer em
+  CSS/JS, `git add/commit/push` sozinho.
+- Avisar o Marcos só quando entrar evento novo relevante (pt-BR curto:
+  título + data + cidade). Sem novidade = silêncio.

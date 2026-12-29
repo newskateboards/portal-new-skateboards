@@ -57,7 +57,18 @@ function cardAnuncio(l){
   ${l.base?`<p class="data">📍 ${esc(l.base)}</p>`:''}
   <p class="btn-centro"><a class="btn" href="${esc(l.url)}" target="_blank" rel="noopener">Ver anúncio ›</a></p></div></article>`;
 }
-function listaEventos(eventos){return `<div class="lista">${eventos.map(e=>`<div class="lista-item"><span class="evento-data">📅 ${esc(e.date)}</span><div><strong>${esc(e.title)}</strong><div class="resumo">${esc(e.place)}</div>${e.note?`<div class="resumo">${esc(e.note)}</div>`:''}</div></div>`).join('')}</div>`}
+const MESES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+function dataEvento(e){if(!e.start)return 'Data a confirmar';const i=new Date(e.start+'T12:00:00'),f=new Date((e.end||e.start)+'T12:00:00');
+ if(e.start===(e.end||e.start))return `${i.getDate()} ${MESES[i.getMonth()]} ${i.getFullYear()}`;
+ if(i.getMonth()===f.getMonth())return `${i.getDate()}–${f.getDate()} ${MESES[i.getMonth()]} ${i.getFullYear()}`;
+ return `${i.getDate()} ${MESES[i.getMonth()]} – ${f.getDate()} ${MESES[f.getMonth()]} ${f.getFullYear()}`;}
+function eventosFuturos(eventos){const hoje=new Date();hoje.setHours(0,0,0,0);
+ return eventos.filter(e=>!e.end||new Date(e.end+'T23:59:59')>=hoje)
+  .sort((a,b)=>(a.start||'9999').localeCompare(b.start||'9999'));}
+function eventosPassados(eventos){const hoje=new Date();hoje.setHours(0,0,0,0);
+ return eventos.filter(e=>e.end&&new Date(e.end+'T23:59:59')<hoje)
+  .sort((a,b)=>b.end.localeCompare(a.end));}
+function listaEventos(eventos){return `<div class="lista">${eventos.map(e=>`<div class="lista-item"><span class="evento-data">📅 ${esc(dataEvento(e))}</span><div><strong>${esc(e.title)}</strong> <span class="badge badge-evento">${esc(e.category||'Evento')}</span><div class="resumo">📍 ${esc(e.place)} · ${esc(e.city)}${e.uf?' · '+esc(e.uf):''}</div>${e.note?`<div class="resumo">${esc(e.note)}</div>`:''}${e.sourceUrl?`<div class="credito">Fonte: <a href="${esc(e.sourceUrl)}" target="_blank" rel="noopener">${esc(e.sourceName||'organização')}</a></div>`:''}</div></div>`).join('')}</div>`}
 
 async function paginaInicio(){
   const d=await carregar();
@@ -78,7 +89,7 @@ async function paginaInicio(){
   <h3 class="centro">Pistas de skate por estado</h3>
   <div class="chips">${UFS.map(u=>`<a class="chip" href="#pistas?uf=${u}">${NOMES_UF[u]} <span class="uf">${u}</span></a>`).join('')}</div>
   ${titulo('Campeonatos e eventos de skate','Só entram datas confirmadas pelas organizações')}
-  ${listaEventos(d.eventos.slice(0,4))}
+  ${listaEventos(eventosFuturos(d.eventos).slice(0,4))}
   <p class="centro"><a class="btn" href="#eventos">Calendário de campeonatos completo ›</a></p>
   ${titulo('Onde comprar skate','Lojas especializadas para montar seu skate')}
   <div class="grade grade-4">${d.lojas.slice(0,4).map(cardLoja).join('')}</div>
@@ -144,7 +155,23 @@ async function paginaPistas(params){
   <label>Descrição<textarea name="descricao" rows="3"></textarea></label>
   <button class="btn" type="submit">Cadastrar pista</button><p id="cadastro-msg" role="status"></p></form></div></div></section>`;
 }
-async function paginaEventos(){const d=await carregar();return `${titulo('Campeonatos e eventos de skate','Só entram datas confirmadas pelas organizações')}${listaEventos(d.eventos)}`}
+async function paginaEventos(params){const d=await carregar();
+ const futuros=eventosFuturos(d.eventos),passados=eventosPassados(d.eventos);
+ const cats=[...new Set(futuros.map(e=>e.category).filter(Boolean))];
+ const cat=params&&params.get('cat')||'';
+ const lista=cat?futuros.filter(e=>e.category===cat):futuros;
+ const prox=futuros.find(e=>e.start);
+ let contagem='';
+ if(prox){const hoje=new Date();hoje.setHours(0,0,0,0);
+  const dias=Math.round((new Date(prox.start+'T00:00:00')-hoje)/86400000);
+  contagem=`<section class="faixa faixa-evento"><div><p class="categoria">⏳ Próximo evento</p><h2>${esc(prox.title)}</h2><p>${esc(dataEvento(prox))} · ${esc(prox.city)}${prox.uf?' · '+esc(prox.uf):''}</p><p class="contagem-evento">${dias<=0?'É hoje!':dias===1?'Falta 1 dia':'Faltam '+dias+' dias'}</p></div></section>`;}
+ return `${titulo('Campeonatos e eventos de skate','Só entram datas confirmadas pelas organizações · calendário atualizado toda semana')}
+ ${contagem}
+ <div class="chips"><a class="chip ${!cat?'ativa':''}" href="#eventos">Todos</a>${cats.map(c=>`<a class="chip ${cat===c?'ativa':''}" href="#eventos?cat=${encodeURIComponent(c)}">${esc(c)}</a>`).join('')}</div>
+ <p class="centro contador">${lista.length} eventos confirmados</p>
+ ${lista.length?listaEventos(lista):'<p class="centro">Nenhum evento confirmado nessa categoria por enquanto.</p>'}
+ ${passados.length?`${titulo('Já rolou')}${listaEventos(passados.slice(0,6))}`:''}
+ <div class="caixa-fonte centro"><h3>Organiza um campeonato ou encontro?</h3><p>Divulga seu evento no Portal e lota a pista.</p><a class="btn" href="#anuncie">Anunciar evento grátis</a></div>`}
 async function paginaLojas(){const d=await carregar();return `${titulo('Onde comprar skate','Lojas especializadas, com link direto para o site oficial de cada uma')}
 <div class="grade grade-3">${d.lojas.map(cardLoja).join('')}</div>
 <div class="caixa-fonte centro"><h3>Antes de comprar, monta certo</h3><p>Vê o guia de como montar seu skate antes de fechar o carrinho.</p><a class="btn" href="#guia">Ver o guia</a></div>`}
@@ -316,7 +343,7 @@ async function render(){
   try{
     if(rota.startsWith('noticia/')){montarNav('noticias');app.innerHTML=await paginaMateria(rota.split('/')[1]);}
     else{
-      const pagina={inicio:paginaInicio,pistas:()=>paginaPistas(params),noticias:paginaNoticias,eventos:paginaEventos,lojas:paginaLojas,guia:paginaGuia,videos:paginaVideos,envie:paginaEnvie,'envie-enviado':paginaEnvieEnviado,anuncie:paginaAnuncie,'anuncie-enviado':paginaAnuncieEnviado,contato:paginaContato}[rota]||paginaInicio;
+      const pagina={inicio:paginaInicio,pistas:()=>paginaPistas(params),noticias:paginaNoticias,eventos:()=>paginaEventos(params),lojas:paginaLojas,guia:paginaGuia,videos:paginaVideos,envie:paginaEnvie,'envie-enviado':paginaEnvieEnviado,anuncie:paginaAnuncie,'anuncie-enviado':paginaAnuncieEnviado,contato:paginaContato}[rota]||paginaInicio;
       montarNav(rota==='envie-enviado'?'envie':rota==='anuncie-enviado'?'anuncie':ABAS.some(a=>a[0]===rota)?rota:'inicio');
       const seo=SEO[rota]||SEO.inicio; document.title=seo[0];
       document.querySelector('meta[name=description]').content=seo[1];
