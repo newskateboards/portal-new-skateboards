@@ -259,3 +259,7 @@ details{max-width:48rem;margin:.6rem auto}
 .social-topo a,.nav-sociais a{display:inline-flex;align-items:center;justify-content:center}
 .social-topo svg,.nav-sociais svg{width:18px;height:18px;fill:currentColor;display:block}
 .nav-sociais svg{width:20px;height:20px}
+
+/* ícones sociais visíveis também em janela de PC menor (768–1023px) */
+@media(min-width:768px){.topo-lado{display:flex}}
+@media(min-width:768px) and (max-width:1023px){.topo-data{display:none}}
