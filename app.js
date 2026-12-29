@@ -1,7 +1,7 @@
 'use strict';
 const ABAS=[['inicio','Início'],['pistas','Mapa das pistas'],['noticias','Notícias'],['eventos','Próximos eventos'],['lojas','Lojas'],['guia','Guia'],['videos','Vídeos'],['contato','Contato']];
-const SEO={inicio:['Portal New Skateboards | Notícias de skate, pistas de skate e onde comprar','Notícias de skate todo dia e 96 pistas catalogadas em 60 cidades dos 27 estados.'],
-pistas:['Pistas de skate no Brasil | Mapa das pistas — Portal New Skateboards','Encontre pistas de skate na sua cidade: 96 pistas catalogadas em 60 cidades dos 27 estados.'],
+const SEO={inicio:['Portal New Skateboards | Notícias de skate, pistas de skate e onde comprar','Notícias de skate todo dia e 400 pistas catalogadas em 241 cidades dos 27 estados.'],
+pistas:['Pistas de skate no Brasil | Mapa das pistas — Portal New Skateboards','Encontre pistas de skate na sua cidade: 400 pistas catalogadas em 241 cidades dos 27 estados.'],
 noticias:['Notícias de skate | Portal New Skateboards','Arquivo de notícias de skate brasileiro, das mais novas para as mais antigas.'],
 eventos:['Campeonatos e eventos de skate | Portal New Skateboards','Calendário de campeonatos e eventos de skate com datas confirmadas pelas organizações.'],
 lojas:['Onde comprar skate | Lojas de skate — Portal New Skateboards','As melhores lojas de skate do Brasil para montar seu skate, com link direto para o site oficial.'],
@@ -52,7 +52,7 @@ async function paginaInicio(){
   const d=await carregar();
   const destaques=d.pistas.filter(p=>p.highlight).slice(0,6);
   return `<section class="hero"><div class="hero-inner"><h1>Pistas de skate em todo o Brasil</h1>
-  <p>Notícias de skate todo dia e 96 pistas catalogadas em 60 cidades dos 27 estados. Acha a pista da sua cidade e vai andar.</p>
+  <p>Notícias de skate todo dia e 400 pistas catalogadas em 241 cidades dos 27 estados. Acha a pista da sua cidade e vai andar.</p>
   <form class="busca" id="form-busca"><input name="q" placeholder="O que você está procurando?" aria-label="Buscar pista">
   <select name="uf" aria-label="Localização"><option value="">Localização</option>${UFS.map(u=>`<option>${u}</option>`).join('')}</select>
   <select name="tipo" aria-label="Categoria"><option value="">Todas categorias</option>${['Street','Bowl','Park','Vert','Indoor','DIY'].map(t=>`<option>${t}</option>`).join('')}</select>
@@ -112,7 +112,7 @@ async function paginaPistas(params){
   const tipos=[...new Set(d.pistas.map(p=>p.type))].sort();
   const filtradas=d.pistas.filter(p=>(!uf||p.uf===uf)&&(!tipo||p.type===tipo)&&(!q||norm([p.name,p.city,p.uf,p.address].join(' ')).includes(norm(q))));
   const contagem=u=>d.pistas.filter(p=>p.uf===u).length;
-  return `${titulo(uf?`Pistas de skate em ${NOMES_UF[uf]||uf} (${uf})`:'Mapa de pistas de skate do Brasil','96 pistas catalogadas em 60 cidades dos 27 estados')}
+  return `${titulo(uf?`Pistas de skate em ${NOMES_UF[uf]||uf} (${uf})`:'Mapa de pistas de skate do Brasil','400 pistas catalogadas em 241 cidades dos 27 estados')}
   <div class="chips"><a class="chip ${!uf?'ativa':''}" href="#pistas">Brasil todo</a>${UFS.map(u=>`<a class="chip ${uf===u?'ativa':''}" href="#pistas?uf=${u}">${NOMES_UF[u]} <span class="uf">${u}</span></a>`).join('')}</div>
   <form class="filtros" id="form-pistas"><input name="q" value="${esc(q)}" placeholder="Buscar por pista, cidade ou endereço" aria-label="Buscar pista">
   <select name="uf" aria-label="Estado"><option value="">Todos os estados</option>${UFS.map(u=>`<option value="${u}" ${uf===u?'selected':''}>${NOMES_UF[u]} (${u}) — ${contagem(u)}</option>`).join('')}</select>
@@ -146,7 +146,7 @@ function paginaGuia(){
   const faq=[['Onde comprar skate no Brasil?','Nas lojas especializadas indicadas no Portal New Skateboards — Virtual Skate Shop, Skate dos Sonhos, Blunt, Maze, Your ID, Drop Dead, Retta, Urban Sports, QIX, CB Skate Shop e Wood — todas com site oficial verificado e envio para todo o Brasil. Fuja de skate de supermercado e loja de brinquedo: shape sem pop e roda de plástico ensinam o corpo errado.'],
   ['Como montar um skate para iniciante?','Para começar no street: shape 8.0" a 8.25", truck da mesma largura do shape (139mm para shape 8.0"), rodas 52–54mm com dureza 99A–101A, rolamentos ABEC 5 ou superior e lixa emborrachada. O guia completo do portal explica cada peça e a tabela de tamanhos de shape.'],
   ['Qual o tamanho de shape ideal para mim?','Crianças e iniciantes de pé pequeno: 7.5" a 7.75". Street técnico, o mais popular: 8.0". Equilíbrio entre giro e estabilidade: 8.25". Bowl, park e skatistas maiores: 8.5" ou mais. Shape menor gira mais fácil nas manobras; maior dá mais estabilidade em corrimão, gap e bowl.'],
-  ['Onde andar de skate na minha cidade?','O mapa de pistas do Portal New Skateboards cataloga 96 pistas de skate em 60 cidades dos 27 estados do Brasil, com busca por cidade, filtro por estado e tipo de pista (street, bowl, park, vert, indoor e DIY) e botão para abrir no mapa e traçar a rota. Se a pista da sua cidade não estiver no guia, você pode cadastrá-la pelo formulário do portal.'],
+  ['Onde andar de skate na minha cidade?','O mapa de pistas do Portal New Skateboards cataloga 400 pistas de skate em 241 cidades dos 27 estados do Brasil, com busca por cidade, filtro por estado e tipo de pista (street, bowl, park, vert, indoor e DIY) e botão para abrir no mapa e traçar a rota. Se a pista da sua cidade não estiver no guia, você pode cadastrá-la pelo formulário do portal.'],
   ['Skate completo ou montado peça por peça: qual vale mais a pena?','Começando do zero e com orçamento apertado, o skate completo de loja especializada já vem equilibrado e sai mais barato. Quem já sabe seu tamanho e estilo ganha um skate muito superior pelo mesmo dinheiro montando peça por peça: shape, truck, rodas, rolamentos e lixa escolhidos na medida.']];
   return `${titulo('Como montar seu skate','Shape, truck, roda, rolamento e lixa explicados do jeito que a cena fala — para você comprar certo na primeira vez.')}
   <div class="grade grade-2">${cards.map(c=>`<article class="card"><div class="card-corpo"><h3>${esc(c[0])}</h3><p class="resumo">${esc(c[1])}</p></div></article>`).join('')}</div>

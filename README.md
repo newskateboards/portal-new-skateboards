@@ -13,7 +13,7 @@ e busca `#pistas?q=&uf=SP&tipo=Bowl`.
 - `index.html` — SEO (title/description/OG/JSON-LD Organization+WebSite+FAQPage), conteúdo sem-JS
 - `styles.css` / `app.js` — visual navy `#0f1e3f`, amarelo `#f5c400`, Archivo/Archivo Black
 - `data/noticias.json` — arquivo de notícias (acumula, mais nova primeiro, antigas nunca apagadas)
-- `data/pistas.json` — 96 pistas / 60 cidades / 27 estados
+- `data/pistas.json` — 400 pistas / 241 cidades / 27 estados
 - `data/lojas.json` — 11 lojas com link oficial
 - `data/eventos.json` — calendário confirmado
 - `assets/` — logo real, mascote, fotos
