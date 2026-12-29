@@ -211,3 +211,46 @@ summary{font-weight:800;cursor:pointer}
 .artigo{background:transparent;box-shadow:none;padding:0;max-width:48rem}
 .artigo .foto{max-width:56rem}
 details{max-width:48rem;margin:.6rem auto}
+
+/* ===== segunda rodada de correção (29/12) ===== */
+/* header desktop equilibrado: data esquerda, logo centro, redes direita */
+.topo-data{justify-self:start;text-align:left;max-width:15rem}
+.topo-lado{justify-self:end}
+@media(max-width:1023px){.topo-data{display:none}}
+/* eventos: coluna de data larga, sem quebra encostando no título */
+@media(min-width:768px){.lista-item{grid-template-columns:190px 1fr;column-gap:1.4rem}}
+.evento-data{white-space:nowrap;line-height:1.5}
+/* faixa de vídeos/veredito: conteúdo centrado, sem faixa vazia */
+.faixa{align-items:center}
+.faixa>div{align-self:center}
+.faixa img{align-self:center;max-height:220px}
+/* rodapé: logo e mascote proporcionais, sociais com respiro igual */
+.rodape-marca{align-items:center;gap:1.1rem}
+.rodape-marca img{width:118px;height:84px;object-fit:cover}
+.rodape-marca .mascote-mini{width:84px;height:84px}
+.rodape p{margin:.45rem 0}
+.rodape .container p a{display:inline-block;padding:.15rem 0}
+/* selo de categoria sempre visível sobre a foto */
+.selo-tipo-foto{z-index:2;background:var(--navy);color:#fff;box-shadow:0 1px 4px #0006}
+.selo-foto-canto{z-index:2}
+/* mobile: logo centrado sem estourar, subtítulo cabe em 320px */
+@media(max-width:767px){
+  .logo{height:6rem;width:min(60vw,300px)}
+  .logo-sub{font-size:.58rem;letter-spacing:.17em}
+  .hero{height:auto;min-height:340px;padding:2.2rem 1rem}
+  .faixa{padding:1.3rem}
+  .faixa img{width:150px}
+  .lista-item{padding:.9rem 1rem}
+  .evento-data{white-space:normal}
+  .rodape-marca img{width:104px;height:76px}
+  .rodape-marca .mascote-mini{width:76px;height:76px}
+}
+@media(max-width:1023px){
+  .topo-inner{grid-template-columns:1fr;padding-left:3.2rem;padding-right:3.2rem}
+  .logo-wrap{justify-self:center;text-align:center}
+  .topo-lado{display:none}
+}
+.rodape-marca img:first-child{width:154px;height:88px;object-fit:cover;object-position:center}
+@media(max-width:767px){.rodape-marca img:first-child{width:132px;height:80px}}
+.rodape-marca img:first-child{width:152px;height:auto;object-fit:contain}
+@media(max-width:767px){.rodape-marca img:first-child{width:132px;height:auto}}

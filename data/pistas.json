@@ -44,10 +44,10 @@
     "type": "Park + Street",
     "address": "Av. Pres. Castelo Branco, 5700 — Bom Retiro",
     "note": "Estrutura pública com pista para iniciantes e pump track.",
-    "photo": "assets/parks/tipo-street-park.jpg",
+    "photo": "assets/parks/tipo-vert.jpg",
     "photoIllustrative": true,
-    "photoCredit": "Kirby Crumpler / Burst (Shopify) — foto ilustrativa",
-    "photoCreditUrl": "https://burst.shopify.com/photos/kickflip-at-the-skatepark"
+    "photoCredit": "Ryan Bruce / Burst (Shopify) — foto ilustrativa",
+    "photoCreditUrl": "https://burst.shopify.com/photos/urban-skate-park-half-pipe"
   },
   {
     "name": "Parque do Chuvisco",
@@ -56,10 +56,10 @@
     "type": "Park",
     "address": "R. Ipiranga, 792 — Jardim Aeroporto",
     "note": "Uma das maiores pistas públicas da zona sul.",
-    "photo": "assets/parks/tipo-park.jpg",
+    "photo": "assets/parks/ilustrativa-07.jpg",
     "photoIllustrative": true,
-    "photoCredit": "Mitul Shah / Burst (Shopify) — foto ilustrativa",
-    "photoCreditUrl": "https://burst.shopify.com/photos/skateboarder-in-skate-park"
+    "photoCredit": "Michael Barera / Wikimedia Commons (CC BY-SA 4.0) — foto ilustrativa",
+    "photoCreditUrl": "https://commons.wikimedia.org/wiki/File:Racine_October_2023_074_(Pershing_Park_Skateboard_Park).jpg"
   },
   {
     "name": "Pista André Hiena (Saúde)",
@@ -68,10 +68,10 @@
     "type": "Street",
     "address": "Complexo Viário Maria Maluf — Saúde",
     "note": "Clássico da cena paulistana, wallride icônico.",
-    "photo": "assets/parks/tipo-street.jpg",
+    "photo": "assets/parks/ilustrativa-14.jpg",
     "photoIllustrative": true,
-    "photoCredit": "Jose Silva / Burst (Shopify) — foto ilustrativa",
-    "photoCreditUrl": "https://burst.shopify.com/photos/skateboarder-riding-out-of-5050-grind"
+    "photoCredit": "Velvet / Wikimedia Commons (CC BY-SA 4.0) — foto ilustrativa",
+    "photoCreditUrl": "https://commons.wikimedia.org/wiki/File:Lambersart_piste_skatepark.jpg"
   },
   {
     "name": "Manifesto Skate Park",
@@ -80,10 +80,10 @@
     "type": "Indoor / Bowl",
     "address": "R. Oliveira Alves, 782 — Ipiranga",
     "note": "Pista indoor de madeira com escola de skate e loja.",
-    "photo": "assets/parks/tipo-indoor.jpg",
+    "photo": "assets/parks/ilustrativa-21.jpg",
     "photoIllustrative": true,
-    "photoCredit": "Ryan Bruce / Burst (Shopify) — foto ilustrativa",
-    "photoCreditUrl": "https://burst.shopify.com/photos/young-man-skateboarding-in-underground-skatepark"
+    "photoCredit": "Czeva / Wikimedia Commons (CC BY-SA 4.0) — foto ilustrativa",
+    "photoCreditUrl": "https://commons.wikimedia.org/wiki/File:%C4%8CBu,_Stromovka_skatepark_01.jpg"
   },
   {
     "name": "Half Pipe do Tietê",
@@ -104,10 +104,10 @@
     "type": "DIY / Street",
     "address": "Viaduto Pompeia — Pompeia",
     "note": "Pico DIY construído pela cena; abertura da DIY World Tour em janeiro de 2027.",
-    "photo": "assets/parks/tipo-diy.jpg",
+    "photo": "assets/parks/ilustrativa-28.jpg",
     "photoIllustrative": true,
-    "photoCredit": "Sarah Pflug / Burst (Shopify) — foto ilustrativa",
-    "photoCreditUrl": "https://burst.shopify.com/photos/grinding-a-ledge-with-a-skateboard"
+    "photoCredit": "Ianjohnclarke / Wikimedia Commons (CC BY-SA 4.0) — foto ilustrativa",
+    "photoCreditUrl": "https://commons.wikimedia.org/wiki/File:Riverside_Skatepark_2017_08_06.jpg"
   },
   {
     "name": "Skatepark Chorão — Quebra-Mar",
@@ -127,10 +127,10 @@
     "uf": "SP",
     "type": "Street + Bowl",
     "note": "Principal pista pública de Campinas, dentro do Parque Portugal.",
-    "photo": "assets/parks/tipo-street-bowl.jpg",
+    "photo": "assets/parks/tipo-indoor.jpg",
     "photoIllustrative": true,
-    "photoCredit": "Jose Silva / Burst (Shopify) — foto ilustrativa",
-    "photoCreditUrl": "https://burst.shopify.com/photos/skater-shredding-bowls-in-the-sun"
+    "photoCredit": "Ryan Bruce / Burst (Shopify) — foto ilustrativa",
+    "photoCreditUrl": "https://burst.shopify.com/photos/young-man-skateboarding-in-underground-skatepark"
   },
   {
     "name": "Pista de Skate de São José dos Campos",
@@ -138,10 +138,10 @@
     "uf": "SP",
     "type": "Street + Park",
     "note": "Referência do Vale do Paraíba — confira o endereço atual no mapa.",
-    "photo": "assets/parks/tipo-street-park.jpg",
+    "photo": "assets/parks/ilustrativa-04.jpg",
     "photoIllustrative": true,
-    "photoCredit": "Kirby Crumpler / Burst (Shopify) — foto ilustrativa",
-    "photoCreditUrl": "https://burst.shopify.com/photos/kickflip-at-the-skatepark"
+    "photoCredit": "Northwalker / Wikimedia Commons (CC0) — foto ilustrativa",
+    "photoCreditUrl": "https://commons.wikimedia.org/wiki/File:Norwalk_Park_Skateboard_Park,_Norwalk,_California.jpg"
   },
   {
     "name": "Pista Pública de Ribeirão Preto",
@@ -149,10 +149,10 @@
     "uf": "SP",
     "type": "Street",
     "note": "Ponto de encontro da cena do interior paulista.",
-    "photo": "assets/parks/tipo-street.jpg",
+    "photo": "assets/parks/ilustrativa-11.jpg",
     "photoIllustrative": true,
-    "photoCredit": "Jose Silva / Burst (Shopify) — foto ilustrativa",
-    "photoCreditUrl": "https://burst.shopify.com/photos/skateboarder-riding-out-of-5050-grind"
+    "photoCredit": "W.carter / Wikimedia Commons (CC BY-SA 4.0) — foto ilustrativa",
+    "photoCreditUrl": "https://commons.wikimedia.org/wiki/File:Skateboard_ramp_between_G%C3%B6teborg_Opera_and_Nordstan.jpg"
   },
   {
     "name": "Campon Skatepark",
@@ -160,10 +160,10 @@
     "uf": "SP",
     "type": "Park + Bowl",
     "note": "Clássico do ABC paulista.",
-    "photo": "assets/parks/tipo-park.jpg",
+    "photo": "assets/parks/ilustrativa-18.jpg",
     "photoIllustrative": true,
-    "photoCredit": "Mitul Shah / Burst (Shopify) — foto ilustrativa",
-    "photoCreditUrl": "https://burst.shopify.com/photos/skateboarder-in-skate-park"
+    "photoCredit": "Troy Sankey / Wikimedia Commons (CC BY-SA 4.0) — foto ilustrativa",
+    "photoCreditUrl": "https://commons.wikimedia.org/wiki/File:Solvang_Skatepark.jpg"
   },
   {
     "name": "Parque da Juventude",
@@ -171,10 +171,10 @@
     "uf": "SP",
     "type": "Street + Park",
     "note": "Estrutura pública completa na Grande São Paulo.",
-    "photo": "assets/parks/tipo-street-park.jpg",
+    "photo": "assets/parks/ilustrativa-25.jpg",
     "photoIllustrative": true,
-    "photoCredit": "Kirby Crumpler / Burst (Shopify) — foto ilustrativa",
-    "photoCreditUrl": "https://burst.shopify.com/photos/kickflip-at-the-skatepark"
+    "photoCredit": "Stig Nygaard / Wikimedia Commons (CC BY 2.0) — foto ilustrativa",
+    "photoCreditUrl": "https://commons.wikimedia.org/wiki/File:Birdhouse_team_in_F%C3%A6lledparken_Skatepark_(19614701730).jpg"
   },
   {
     "name": "Praça Duó Skatepark",
@@ -196,10 +196,10 @@
     "type": "Park + Bowl",
     "address": "Madureira, zona norte",
     "note": "Cerca de 3.850 m² de pista pública na zona norte carioca.",
-    "photo": "assets/parks/tipo-park.jpg",
+    "photo": "assets/parks/tipo-street-park.jpg",
     "photoIllustrative": true,
-    "photoCredit": "Mitul Shah / Burst (Shopify) — foto ilustrativa",
-    "photoCreditUrl": "https://burst.shopify.com/photos/skateboarder-in-skate-park"
+    "photoCredit": "Kirby Crumpler / Burst (Shopify) — foto ilustrativa",
+    "photoCreditUrl": "https://burst.shopify.com/photos/kickflip-at-the-skatepark"
   },
   {
     "name": "Pista do Aterro do Flamengo",
@@ -208,10 +208,10 @@
     "type": "Bowl + Street",
     "address": "Aterro do Flamengo",
     "note": "Clássico carioca à beira da Baía de Guanabara.",
-    "photo": "assets/parks/tipo-street-bowl.jpg",
+    "photo": "assets/parks/ilustrativa-01.jpg",
     "photoIllustrative": true,
-    "photoCredit": "Jose Silva / Burst (Shopify) — foto ilustrativa",
-    "photoCreditUrl": "https://burst.shopify.com/photos/skater-shredding-bowls-in-the-sun"
+    "photoCredit": "Chongkian / Wikimedia Commons (CC BY-SA 4.0) — foto ilustrativa",
+    "photoCreditUrl": "https://commons.wikimedia.org/wiki/File:Danga_Bay_Skate_Park.jpg"
   },
   {
     "name": "Bowl da Lagoa Rodrigo de Freitas",
@@ -220,10 +220,10 @@
     "type": "Bowl",
     "address": "Lagoa Rodrigo de Freitas",
     "note": "Bowl tradicional com vista para o Cristo.",
-    "photo": "assets/parks/tipo-bowl.jpg",
+    "photo": "assets/parks/ilustrativa-08.jpg",
     "photoIllustrative": true,
-    "photoCredit": "Matthew Henry / Burst (Shopify) — foto ilustrativa",
-    "photoCreditUrl": "https://burst.shopify.com/photos/empty-skateboarding-pool"
+    "photoCredit": "KKPCW / Wikimedia Commons (CC BY-SA 4.0) — foto ilustrativa",
+    "photoCreditUrl": "https://commons.wikimedia.org/wiki/File:Wakamiya_Park_Skateboard_Court.jpg"
   },
   {
     "name": "Pista de Skate de Niterói",
@@ -231,10 +231,10 @@
     "uf": "RJ",
     "type": "Street + Park",
     "note": "Referência da cena do outro lado da ponte.",
-    "photo": "assets/parks/tipo-street-park.jpg",
+    "photo": "assets/parks/ilustrativa-15.jpg",
     "photoIllustrative": true,
-    "photoCredit": "Kirby Crumpler / Burst (Shopify) — foto ilustrativa",
-    "photoCreditUrl": "https://burst.shopify.com/photos/kickflip-at-the-skatepark"
+    "photoCredit": "B.jars / Wikimedia Commons (CC BY-SA 4.0) — foto ilustrativa",
+    "photoCreditUrl": "https://commons.wikimedia.org/wiki/File:Skatepark_Constituyentes_1.jpg"
   },
   {
     "name": "Pista do Parque das Mangabeiras",
@@ -242,10 +242,10 @@
     "uf": "MG",
     "type": "Street + Bowl",
     "note": "Pista pública cercada de verde na Serra do Curral.",
-    "photo": "assets/parks/tipo-street-bowl.jpg",
+    "photo": "assets/parks/ilustrativa-22.jpg",
     "photoIllustrative": true,
-    "photoCredit": "Jose Silva / Burst (Shopify) — foto ilustrativa",
-    "photoCreditUrl": "https://burst.shopify.com/photos/skater-shredding-bowls-in-the-sun"
+    "photoCredit": "Ordercrazy / Wikimedia Commons (CC0) — foto ilustrativa",
+    "photoCreditUrl": "https://commons.wikimedia.org/wiki/File:Skate_Halfpipe_ISPO_2014_Munich_(02).jpg"
   },
   {
     "name": "Pista da Praça da Assembleia",
@@ -254,10 +254,10 @@
     "type": "Street",
     "address": "Santo Agostinho",
     "note": "Pico tradicional do street belo-horizontino.",
-    "photo": "assets/parks/tipo-street.jpg",
+    "photo": "assets/parks/ilustrativa-29.jpg",
     "photoIllustrative": true,
-    "photoCredit": "Jose Silva / Burst (Shopify) — foto ilustrativa",
-    "photoCreditUrl": "https://burst.shopify.com/photos/skateboarder-riding-out-of-5050-grind"
+    "photoCredit": "T.Newfeels / Wikimedia Commons (CC BY-SA 4.0) — foto ilustrativa",
+    "photoCreditUrl": "https://commons.wikimedia.org/wiki/File:Shearwater_Skatepark_full_view.jpg"
   },
   {
     "name": "Skatepark do Barreiro",
@@ -266,10 +266,10 @@
     "type": "Park",
     "address": "Barreiro",
     "note": "Estrutura pública forte na região do Barreiro.",
-    "photo": "assets/parks/tipo-park.jpg",
+    "photo": "assets/parks/tipo-diy.jpg",
     "photoIllustrative": true,
-    "photoCredit": "Mitul Shah / Burst (Shopify) — foto ilustrativa",
-    "photoCreditUrl": "https://burst.shopify.com/photos/skateboarder-in-skate-park"
+    "photoCredit": "Sarah Pflug / Burst (Shopify) — foto ilustrativa",
+    "photoCreditUrl": "https://burst.shopify.com/photos/grinding-a-ledge-with-a-skateboard"
   },
   {
     "name": "Pista Pública de Uberlândia",
@@ -277,10 +277,10 @@
     "uf": "MG",
     "type": "Street + Park",
     "note": "Referência do Triângulo Mineiro.",
-    "photo": "assets/parks/tipo-street-park.jpg",
+    "photo": "assets/parks/ilustrativa-05.jpg",
     "photoIllustrative": true,
-    "photoCredit": "Kirby Crumpler / Burst (Shopify) — foto ilustrativa",
-    "photoCreditUrl": "https://burst.shopify.com/photos/kickflip-at-the-skatepark"
+    "photoCredit": "James E. Scholz / Wikimedia Commons (CC BY-SA 4.0) — foto ilustrativa",
+    "photoCreditUrl": "https://commons.wikimedia.org/wiki/File:Perry_Harvey_Sr_Park_Skateboard_Bowl.jpg"
   },
   {
     "name": "Pista Pública de Juiz de Fora",
@@ -288,10 +288,10 @@
     "uf": "MG",
     "type": "Street",
     "note": "Ponto de encontro da Zona da Mata.",
-    "photo": "assets/parks/tipo-street.jpg",
+    "photo": "assets/parks/ilustrativa-12.jpg",
     "photoIllustrative": true,
-    "photoCredit": "Jose Silva / Burst (Shopify) — foto ilustrativa",
-    "photoCreditUrl": "https://burst.shopify.com/photos/skateboarder-riding-out-of-5050-grind"
+    "photoCredit": "darkday / Wikimedia Commons (CC BY 2.0) — foto ilustrativa",
+    "photoCreditUrl": "https://commons.wikimedia.org/wiki/File:Woman_attempting_a_ramp_on_skateboard.jpg"
   },
   {
     "name": "Skatepark da Praça do Papa",
@@ -300,10 +300,10 @@
     "type": "Street + Park",
     "address": "Enseada do Suá",
     "note": "Principal pista pública da capital capixaba, de frente para o mar.",
-    "photo": "assets/parks/tipo-street-park.jpg",
+    "photo": "assets/parks/ilustrativa-19.jpg",
     "photoIllustrative": true,
-    "photoCredit": "Kirby Crumpler / Burst (Shopify) — foto ilustrativa",
-    "photoCreditUrl": "https://burst.shopify.com/photos/kickflip-at-the-skatepark"
+    "photoCredit": "T.Newfeels / Wikimedia Commons (CC BY-SA 4.0) — foto ilustrativa",
+    "photoCreditUrl": "https://commons.wikimedia.org/wiki/File:Spryfield_Skatepark_entrance_view.jpg"
   },
   {
     "name": "Pista de Vila Velha",
@@ -311,10 +311,10 @@
     "uf": "ES",
     "type": "Street + Bowl",
     "note": "Cena forte da Grande Vitória.",
-    "photo": "assets/parks/tipo-street-bowl.jpg",
+    "photo": "assets/parks/ilustrativa-26.jpg",
     "photoIllustrative": true,
-    "photoCredit": "Jose Silva / Burst (Shopify) — foto ilustrativa",
-    "photoCreditUrl": "https://burst.shopify.com/photos/skater-shredding-bowls-in-the-sun"
+    "photoCredit": "Alexis Jazz / Wikimedia Commons (CC BY 4.0) — foto ilustrativa",
+    "photoCreditUrl": "https://commons.wikimedia.org/wiki/File:Krefeld,_Germany_-_Voltaplatz_skatepark,_box_ramp.jpg"
   },
   {
     "name": "Centro Nacional de Treinamento de Skate",
@@ -348,10 +348,10 @@
     "type": "Street",
     "address": "R. Engs. Rebouças, 3020 — Água Verde",
     "note": "Referência de street em frente à Arena da Baixada, gratuita e diária.",
-    "photo": "assets/parks/tipo-street.jpg",
+    "photo": "assets/parks/tipo-park.jpg",
     "photoIllustrative": true,
-    "photoCredit": "Jose Silva / Burst (Shopify) — foto ilustrativa",
-    "photoCreditUrl": "https://burst.shopify.com/photos/skateboarder-riding-out-of-5050-grind"
+    "photoCredit": "Mitul Shah / Burst (Shopify) — foto ilustrativa",
+    "photoCreditUrl": "https://burst.shopify.com/photos/skateboarder-in-skate-park"
   },
   {
     "name": "Pista do Gaúcho — Praça do Redentor",
@@ -360,10 +360,10 @@
     "type": "Bowl + Street",
     "address": "São Francisco",
     "note": "Tradicional pista curitibana revitalizada pela prefeitura.",
-    "photo": "assets/parks/tipo-street-bowl.jpg",
+    "photo": "assets/parks/ilustrativa-02.jpg",
     "photoIllustrative": true,
-    "photoCredit": "Jose Silva / Burst (Shopify) — foto ilustrativa",
-    "photoCreditUrl": "https://burst.shopify.com/photos/skater-shredding-bowls-in-the-sun"
+    "photoCredit": "SkateOregon / Wikimedia Commons (CC BY 2.0) — foto ilustrativa",
+    "photoCreditUrl": "https://commons.wikimedia.org/wiki/File:Eric_Scott_McKinley_Skate_Park.jpg"
   },
   {
     "name": "Pista Street Wenceslau Braz",
@@ -372,10 +372,10 @@
     "type": "Street",
     "address": "Av. Presidente Wenceslau Braz — Guaíra",
     "note": "Pista pública profissional de 130 metros no canteiro central.",
-    "photo": "assets/parks/tipo-street.jpg",
+    "photo": "assets/parks/ilustrativa-09.jpg",
     "photoIllustrative": true,
-    "photoCredit": "Jose Silva / Burst (Shopify) — foto ilustrativa",
-    "photoCreditUrl": "https://burst.shopify.com/photos/skateboarder-riding-out-of-5050-grind"
+    "photoCredit": "Doug Sun Beams / Wikimedia Commons (CC BY 2.0) — foto ilustrativa",
+    "photoCreditUrl": "https://commons.wikimedia.org/wiki/File:Winter_opening_of_a_skate_park,_Grandt_Park,_Chicago.jpg"
   },
   {
     "name": "Pista Pública de Londrina",
@@ -383,10 +383,10 @@
     "uf": "PR",
     "type": "Street + Park",
     "note": "Referência do norte do Paraná.",
-    "photo": "assets/parks/tipo-street-park.jpg",
+    "photo": "assets/parks/ilustrativa-16.jpg",
     "photoIllustrative": true,
-    "photoCredit": "Kirby Crumpler / Burst (Shopify) — foto ilustrativa",
-    "photoCreditUrl": "https://burst.shopify.com/photos/kickflip-at-the-skatepark"
+    "photoCredit": "V0lkanic / Wikimedia Commons (CC BY 4.0) — foto ilustrativa",
+    "photoCreditUrl": "https://commons.wikimedia.org/wiki/File:Skatepark_Olomouc.jpg"
   },
   {
     "name": "Pista Pública de Maringá",
@@ -394,10 +394,10 @@
     "uf": "PR",
     "type": "Street",
     "note": "Cena ativa do noroeste paranaense.",
-    "photo": "assets/parks/tipo-street.jpg",
+    "photo": "assets/parks/ilustrativa-23.jpg",
     "photoIllustrative": true,
-    "photoCredit": "Jose Silva / Burst (Shopify) — foto ilustrativa",
-    "photoCreditUrl": "https://burst.shopify.com/photos/skateboarder-riding-out-of-5050-grind"
+    "photoCredit": "Joe Mabel / Wikimedia Commons (CC BY-SA 3.0) — foto ilustrativa",
+    "photoCreditUrl": "https://commons.wikimedia.org/wiki/File:Skateboarder_aloft_and_Space_Needle_11.jpg"
   },
   {
     "name": "Pista Pública de Foz do Iguaçu",
@@ -405,10 +405,10 @@
     "uf": "PR",
     "type": "Street + Park",
     "note": "Skate na tríplice fronteira.",
-    "photo": "assets/parks/tipo-street-park.jpg",
+    "photo": "assets/parks/ilustrativa-30.jpg",
     "photoIllustrative": true,
-    "photoCredit": "Kirby Crumpler / Burst (Shopify) — foto ilustrativa",
-    "photoCreditUrl": "https://burst.shopify.com/photos/kickflip-at-the-skatepark"
+    "photoCredit": "Mertbiol / Wikimedia Commons (CC0) — foto ilustrativa",
+    "photoCreditUrl": "https://commons.wikimedia.org/wiki/File:Skatepark,_Crabtree_Park,_Camberley,_Surrey.jpg"
   },
   {
     "name": "Pista da Trindade",
@@ -429,10 +429,10 @@
     "uf": "SC",
     "type": "DIY / Street",
     "note": "Pico DIY da cena local; parada da DIY World Tour em janeiro de 2027.",
-    "photo": "assets/parks/tipo-diy.jpg",
+    "photo": "assets/parks/tipo-bowl.jpg",
     "photoIllustrative": true,
-    "photoCredit": "Sarah Pflug / Burst (Shopify) — foto ilustrativa",
-    "photoCreditUrl": "https://burst.shopify.com/photos/grinding-a-ledge-with-a-skateboard"
+    "photoCredit": "Matthew Henry / Burst (Shopify) — foto ilustrativa",
+    "photoCreditUrl": "https://burst.shopify.com/photos/empty-skateboarding-pool"
   },
   {
     "name": "Pista do Campeche",
@@ -441,10 +441,10 @@
     "type": "Bowl + Street",
     "address": "Campeche",
     "note": "Skate no sul da Ilha, perto da praia.",
-    "photo": "assets/parks/tipo-street-bowl.jpg",
+    "photo": "assets/parks/ilustrativa-06.jpg",
     "photoIllustrative": true,
-    "photoCredit": "Jose Silva / Burst (Shopify) — foto ilustrativa",
-    "photoCreditUrl": "https://burst.shopify.com/photos/skater-shredding-bowls-in-the-sun"
+    "photoCredit": "Jlgay38 / Wikimedia Commons (CC BY 4.0) — foto ilustrativa",
+    "photoCreditUrl": "https://commons.wikimedia.org/wiki/File:Piste_de_Skateboard_Estrablin_01.jpg"
   },
   {
     "name": "Pista Pública de Joinville",
@@ -452,10 +452,10 @@
     "uf": "SC",
     "type": "Street + Park",
     "note": "Maior cidade de SC também tem cena forte.",
-    "photo": "assets/parks/tipo-street-park.jpg",
+    "photo": "assets/parks/ilustrativa-13.jpg",
     "photoIllustrative": true,
-    "photoCredit": "Kirby Crumpler / Burst (Shopify) — foto ilustrativa",
-    "photoCreditUrl": "https://burst.shopify.com/photos/kickflip-at-the-skatepark"
+    "photoCredit": "Oto Zapletal / Wikimedia Commons (CC BY 4.0) — foto ilustrativa",
+    "photoCreditUrl": "https://commons.wikimedia.org/wiki/File:Graffiti,_skatepark_in_Ru%C5%BEomberok,_Slovakia,_September_7,_2013_-_04.jpg"
   },
   {
     "name": "Pista Pública de Blumenau",
@@ -463,10 +463,10 @@
     "uf": "SC",
     "type": "Street",
     "note": "Referência do Vale do Itajaí.",
-    "photo": "assets/parks/tipo-street.jpg",
+    "photo": "assets/parks/ilustrativa-20.jpg",
     "photoIllustrative": true,
-    "photoCredit": "Jose Silva / Burst (Shopify) — foto ilustrativa",
-    "photoCreditUrl": "https://burst.shopify.com/photos/skateboarder-riding-out-of-5050-grind"
+    "photoCredit": "Fmchi / Wikimedia Commons (CC BY-SA 4.0) — foto ilustrativa",
+    "photoCreditUrl": "https://commons.wikimedia.org/wiki/File:Suvilahti_DIY_skatepark_Helsinki_08_May_2026_03.jpg"
   },
   {
     "name": "Pista Pública de Balneário Camboriú",
@@ -474,10 +474,10 @@
     "uf": "SC",
     "type": "Street + Bowl",
     "note": "Skate com vista para os arranha-céus da orla.",
-    "photo": "assets/parks/tipo-street-bowl.jpg",
+    "photo": "assets/parks/ilustrativa-27.jpg",
     "photoIllustrative": true,
-    "photoCredit": "Jose Silva / Burst (Shopify) — foto ilustrativa",
-    "photoCreditUrl": "https://burst.shopify.com/photos/skater-shredding-bowls-in-the-sun"
+    "photoCredit": "Tim Sheerman-Chase / Wikimedia Commons (CC BY 2.0) — foto ilustrativa",
+    "photoCreditUrl": "https://commons.wikimedia.org/wiki/File:Ramps_at_Southsea_Skatepark.jpg"
   },
   {
     "name": "Megapista da Orla do Guaíba",
@@ -499,10 +499,10 @@
     "type": "Street + Bowl",
     "address": "R. Dr. Eduardo Chartier, 965 — Higienópolis",
     "note": "Parte da Rota Turística do Skate de Porto Alegre.",
-    "photo": "assets/parks/tipo-street-bowl.jpg",
+    "photo": "assets/parks/tipo-street.jpg",
     "photoIllustrative": true,
     "photoCredit": "Jose Silva / Burst (Shopify) — foto ilustrativa",
-    "photoCreditUrl": "https://burst.shopify.com/photos/skater-shredding-bowls-in-the-sun"
+    "photoCreditUrl": "https://burst.shopify.com/photos/skateboarder-riding-out-of-5050-grind"
   },
   {
     "name": "Pista do Parque Marinha do Brasil",
@@ -511,10 +511,10 @@
     "type": "Street",
     "address": "R. Peri Machado, s/n — Praia de Belas",
     "note": "Clássico gaúcho dentro do parque.",
-    "photo": "assets/parks/tipo-street.jpg",
+    "photo": "assets/parks/ilustrativa-03.jpg",
     "photoIllustrative": true,
-    "photoCredit": "Jose Silva / Burst (Shopify) — foto ilustrativa",
-    "photoCreditUrl": "https://burst.shopify.com/photos/skateboarder-riding-out-of-5050-grind"
+    "photoCredit": "Jim.henderson / Wikimedia Commons (CC0) — foto ilustrativa",
+    "photoCreditUrl": "https://commons.wikimedia.org/wiki/File:Faber_skateboard_park_jeh.JPG"
   },
   {
     "name": "Skate Park Restinga",
@@ -523,10 +523,10 @@
     "type": "Park",
     "address": "Av. Macedônia, s/n — Restinga",
     "note": "Estrutura pública na zona sul da capital.",
-    "photo": "assets/parks/tipo-park.jpg",
+    "photo": "assets/parks/ilustrativa-10.jpg",
     "photoIllustrative": true,
-    "photoCredit": "Mitul Shah / Burst (Shopify) — foto ilustrativa",
-    "photoCreditUrl": "https://burst.shopify.com/photos/skateboarder-in-skate-park"
+    "photoCredit": "Gennady Grachev / Wikimedia Commons (CC BY 2.0) — foto ilustrativa",
+    "photoCreditUrl": "https://commons.wikimedia.org/wiki/File:Moscow,_skateboarding_ramps_in_Levoberezhnaya_Street_(31616725225).jpg"
   },
   {
     "name": "México Skatepark",
@@ -535,10 +535,10 @@
     "type": "Street",
     "address": "R. Ada Vaz Cabeda, 497 — Jardim Leopoldina",
     "note": "Praça México, na zona norte.",
-    "photo": "assets/parks/tipo-street.jpg",
+    "photo": "assets/parks/ilustrativa-17.jpg",
     "photoIllustrative": true,
-    "photoCredit": "Jose Silva / Burst (Shopify) — foto ilustrativa",
-    "photoCreditUrl": "https://burst.shopify.com/photos/skateboarder-riding-out-of-5050-grind"
+    "photoCredit": "B.jars / Wikimedia Commons (CC BY-SA 4.0) — foto ilustrativa",
+    "photoCreditUrl": "https://commons.wikimedia.org/wiki/File:Skatepark_San_Cosme_02.jpg"
   },
   {
     "name": "Pista Pública de Caxias do Sul",
@@ -546,10 +546,10 @@
     "uf": "RS",
     "type": "Street + Park",
     "note": "Referência da Serra Gaúcha.",
-    "photo": "assets/parks/tipo-street-park.jpg",
+    "photo": "assets/parks/ilustrativa-24.jpg",
     "photoIllustrative": true,
-    "photoCredit": "Kirby Crumpler / Burst (Shopify) — foto ilustrativa",
-    "photoCreditUrl": "https://burst.shopify.com/photos/kickflip-at-the-skatepark"
+    "photoCredit": "Henning Schlottmann / Wikimedia Commons (CC BY 4.0) — foto ilustrativa",
+    "photoCreditUrl": "https://commons.wikimedia.org/wiki/File:Suedpark_skateanlage_1333.JPG"
   },
   {
     "name": "Pista Pública de Pelotas",
@@ -557,10 +557,10 @@
     "uf": "RS",
     "type": "Street",
     "note": "Cena do sul do estado.",
-    "photo": "assets/parks/tipo-street.jpg",
+    "photo": "assets/parks/tipo-street-bowl.jpg",
     "photoIllustrative": true,
     "photoCredit": "Jose Silva / Burst (Shopify) — foto ilustrativa",
-    "photoCreditUrl": "https://burst.shopify.com/photos/skateboarder-riding-out-of-5050-grind"
+    "photoCreditUrl": "https://burst.shopify.com/photos/skater-shredding-bowls-in-the-sun"
   },
   {
     "name": "Pista Pública de Santa Maria",
@@ -568,10 +568,10 @@
     "uf": "RS",
     "type": "Street + Bowl",
     "note": "Ponto de encontro do centro do RS.",
-    "photo": "assets/parks/tipo-street-bowl.jpg",
+    "photo": "assets/parks/tipo-vert.jpg",
     "photoIllustrative": true,
-    "photoCredit": "Jose Silva / Burst (Shopify) — foto ilustrativa",
-    "photoCreditUrl": "https://burst.shopify.com/photos/skater-shredding-bowls-in-the-sun"
+    "photoCredit": "Ryan Bruce / Burst (Shopify) — foto ilustrativa",
+    "photoCreditUrl": "https://burst.shopify.com/photos/urban-skate-park-half-pipe"
   },
   {
     "name": "Skate Park do Subúrbio",
@@ -593,10 +593,10 @@
     "type": "Street + Bowl",
     "address": "Boca do Rio",
     "note": "Tradicional ponto da cena soteropolitana.",
-    "photo": "assets/parks/tipo-street-bowl.jpg",
+    "photo": "assets/parks/ilustrativa-07.jpg",
     "photoIllustrative": true,
-    "photoCredit": "Jose Silva / Burst (Shopify) — foto ilustrativa",
-    "photoCreditUrl": "https://burst.shopify.com/photos/skater-shredding-bowls-in-the-sun"
+    "photoCredit": "Michael Barera / Wikimedia Commons (CC BY-SA 4.0) — foto ilustrativa",
+    "photoCreditUrl": "https://commons.wikimedia.org/wiki/File:Racine_October_2023_074_(Pershing_Park_Skateboard_Park).jpg"
   },
   {
     "name": "Pista Pública de Feira de Santana",
@@ -604,10 +604,10 @@
     "uf": "BA",
     "type": "Street",
     "note": "Referência do interior baiano.",
-    "photo": "assets/parks/tipo-street.jpg",
+    "photo": "assets/parks/ilustrativa-14.jpg",
     "photoIllustrative": true,
-    "photoCredit": "Jose Silva / Burst (Shopify) — foto ilustrativa",
-    "photoCreditUrl": "https://burst.shopify.com/photos/skateboarder-riding-out-of-5050-grind"
+    "photoCredit": "Velvet / Wikimedia Commons (CC BY-SA 4.0) — foto ilustrativa",
+    "photoCreditUrl": "https://commons.wikimedia.org/wiki/File:Lambersart_piste_skatepark.jpg"
   },
   {
     "name": "Skate Park Marcelo Lyra",
@@ -617,9 +617,9 @@
     "address": "Av. Boa Viagem, altura do nº 802 — Boa Viagem",
     "note": "1.050 m² de bowl e street na orla mais famosa do Recife.",
     "highlight": true,
-    "photoCredit": "Jose Silva / Burst (Shopify) — foto ilustrativa",
-    "photoCreditUrl": "https://burst.shopify.com/photos/skater-shredding-bowls-in-the-sun",
-    "photo": "assets/parks/tipo-street-bowl.jpg",
+    "photoCredit": "Czeva / Wikimedia Commons (CC BY-SA 4.0) — foto ilustrativa",
+    "photoCreditUrl": "https://commons.wikimedia.org/wiki/File:%C4%8CBu,_Stromovka_skatepark_01.jpg",
+    "photo": "assets/parks/ilustrativa-21.jpg",
     "photoIllustrative": true
   },
   {
@@ -629,10 +629,10 @@
     "type": "Street coberta",
     "address": "Sob o Viaduto Capitão Temudo — Coque",
     "note": "Pista pública coberta de 651 m² inaugurada em 2026.",
-    "photo": "assets/parks/tipo-indoor.jpg",
+    "photo": "assets/parks/ilustrativa-28.jpg",
     "photoIllustrative": true,
-    "photoCredit": "Ryan Bruce / Burst (Shopify) — foto ilustrativa",
-    "photoCreditUrl": "https://burst.shopify.com/photos/young-man-skateboarding-in-underground-skatepark"
+    "photoCredit": "Ianjohnclarke / Wikimedia Commons (CC BY-SA 4.0) — foto ilustrativa",
+    "photoCreditUrl": "https://commons.wikimedia.org/wiki/File:Riverside_Skatepark_2017_08_06.jpg"
   },
   {
     "name": "Parque Urbano da Macaxeira",
@@ -641,10 +641,10 @@
     "type": "Street",
     "address": "Zona Norte do Recife",
     "note": "Pista dentro de um dos maiores parques da zona norte.",
-    "photo": "assets/parks/tipo-street.jpg",
+    "photo": "assets/parks/tipo-indoor.jpg",
     "photoIllustrative": true,
-    "photoCredit": "Jose Silva / Burst (Shopify) — foto ilustrativa",
-    "photoCreditUrl": "https://burst.shopify.com/photos/skateboarder-riding-out-of-5050-grind"
+    "photoCredit": "Ryan Bruce / Burst (Shopify) — foto ilustrativa",
+    "photoCreditUrl": "https://burst.shopify.com/photos/young-man-skateboarding-in-underground-skatepark"
   },
   {
     "name": "Cais da Aurora",
@@ -653,10 +653,10 @@
     "type": "Street",
     "address": "Santo Amaro",
     "note": "Área de skate no centro, às margens do Capibaribe.",
-    "photo": "assets/parks/tipo-street.jpg",
+    "photo": "assets/parks/ilustrativa-04.jpg",
     "photoIllustrative": true,
-    "photoCredit": "Jose Silva / Burst (Shopify) — foto ilustrativa",
-    "photoCreditUrl": "https://burst.shopify.com/photos/skateboarder-riding-out-of-5050-grind"
+    "photoCredit": "Northwalker / Wikimedia Commons (CC0) — foto ilustrativa",
+    "photoCreditUrl": "https://commons.wikimedia.org/wiki/File:Norwalk_Park_Skateboard_Park,_Norwalk,_California.jpg"
   },
   {
     "name": "Pista Pública de Olinda",
@@ -664,10 +664,10 @@
     "uf": "PE",
     "type": "Street",
     "note": "Cena histórica da cidade vizinha ao Recife.",
-    "photo": "assets/parks/tipo-street.jpg",
+    "photo": "assets/parks/ilustrativa-11.jpg",
     "photoIllustrative": true,
-    "photoCredit": "Jose Silva / Burst (Shopify) — foto ilustrativa",
-    "photoCreditUrl": "https://burst.shopify.com/photos/skateboarder-riding-out-of-5050-grind"
+    "photoCredit": "W.carter / Wikimedia Commons (CC BY-SA 4.0) — foto ilustrativa",
+    "photoCreditUrl": "https://commons.wikimedia.org/wiki/File:Skateboard_ramp_between_G%C3%B6teborg_Opera_and_Nordstan.jpg"
   },
   {
     "name": "Skatepark da Av. Beira-Mar",
@@ -688,10 +688,10 @@
     "uf": "CE",
     "type": "Street",
     "note": "Skate dentro do maior parque urbano da capital.",
-    "photo": "assets/parks/tipo-street.jpg",
+    "photo": "assets/parks/ilustrativa-18.jpg",
     "photoIllustrative": true,
-    "photoCredit": "Jose Silva / Burst (Shopify) — foto ilustrativa",
-    "photoCreditUrl": "https://burst.shopify.com/photos/skateboarder-riding-out-of-5050-grind"
+    "photoCredit": "Troy Sankey / Wikimedia Commons (CC BY-SA 4.0) — foto ilustrativa",
+    "photoCreditUrl": "https://commons.wikimedia.org/wiki/File:Solvang_Skatepark.jpg"
   },
   {
     "name": "Pista Pública de Sobral",
@@ -699,10 +699,10 @@
     "uf": "CE",
     "type": "Street",
     "note": "Referência do interior cearense.",
-    "photo": "assets/parks/tipo-street.jpg",
+    "photo": "assets/parks/ilustrativa-25.jpg",
     "photoIllustrative": true,
-    "photoCredit": "Jose Silva / Burst (Shopify) — foto ilustrativa",
-    "photoCreditUrl": "https://burst.shopify.com/photos/skateboarder-riding-out-of-5050-grind"
+    "photoCredit": "Stig Nygaard / Wikimedia Commons (CC BY 2.0) — foto ilustrativa",
+    "photoCreditUrl": "https://commons.wikimedia.org/wiki/File:Birdhouse_team_in_F%C3%A6lledparken_Skatepark_(19614701730).jpg"
   },
   {
     "name": "Skate Park de Ponta Negra",
@@ -711,10 +711,10 @@
     "type": "Street",
     "address": "Praça Henrique Carloni (Praça do Disco Voador) — Ponta Negra",
     "note": "Primeira pista pública de Natal, padrão street olímpico.",
-    "photo": "assets/parks/tipo-street.jpg",
+    "photo": "assets/parks/tipo-street-park.jpg",
     "photoIllustrative": true,
-    "photoCredit": "Jose Silva / Burst (Shopify) — foto ilustrativa",
-    "photoCreditUrl": "https://burst.shopify.com/photos/skateboarder-riding-out-of-5050-grind"
+    "photoCredit": "Kirby Crumpler / Burst (Shopify) — foto ilustrativa",
+    "photoCreditUrl": "https://burst.shopify.com/photos/kickflip-at-the-skatepark"
   },
   {
     "name": "Pista Pública de Mossoró",
@@ -722,10 +722,10 @@
     "uf": "RN",
     "type": "Street",
     "note": "Cena do oeste potiguar.",
-    "photo": "assets/parks/tipo-street.jpg",
+    "photo": "assets/parks/ilustrativa-01.jpg",
     "photoIllustrative": true,
-    "photoCredit": "Jose Silva / Burst (Shopify) — foto ilustrativa",
-    "photoCreditUrl": "https://burst.shopify.com/photos/skateboarder-riding-out-of-5050-grind"
+    "photoCredit": "Chongkian / Wikimedia Commons (CC BY-SA 4.0) — foto ilustrativa",
+    "photoCreditUrl": "https://commons.wikimedia.org/wiki/File:Danga_Bay_Skate_Park.jpg"
   },
   {
     "name": "Pista do Parque Solon de Lucena (Lagoa)",
@@ -734,10 +734,10 @@
     "type": "Street",
     "address": "Centro",
     "note": "Pista no cartão-postal da capital paraibana.",
-    "photo": "assets/parks/tipo-street.jpg",
+    "photo": "assets/parks/ilustrativa-08.jpg",
     "photoIllustrative": true,
-    "photoCredit": "Jose Silva / Burst (Shopify) — foto ilustrativa",
-    "photoCreditUrl": "https://burst.shopify.com/photos/skateboarder-riding-out-of-5050-grind"
+    "photoCredit": "KKPCW / Wikimedia Commons (CC BY-SA 4.0) — foto ilustrativa",
+    "photoCreditUrl": "https://commons.wikimedia.org/wiki/File:Wakamiya_Park_Skateboard_Court.jpg"
   },
   {
     "name": "Pista da Praça da Paz",
@@ -746,10 +746,10 @@
     "type": "Street",
     "address": "Bancários",
     "note": "Espaço tradicional da cena pessoense.",
-    "photo": "assets/parks/tipo-street.jpg",
+    "photo": "assets/parks/ilustrativa-15.jpg",
     "photoIllustrative": true,
-    "photoCredit": "Jose Silva / Burst (Shopify) — foto ilustrativa",
-    "photoCreditUrl": "https://burst.shopify.com/photos/skateboarder-riding-out-of-5050-grind"
+    "photoCredit": "B.jars / Wikimedia Commons (CC BY-SA 4.0) — foto ilustrativa",
+    "photoCreditUrl": "https://commons.wikimedia.org/wiki/File:Skatepark_Constituyentes_1.jpg"
   },
   {
     "name": "Parque Linear das Três Ruas",
@@ -758,10 +758,10 @@
     "type": "Street + Park",
     "address": "Bancários",
     "note": "Parque novo com área de esportes radicais.",
-    "photo": "assets/parks/tipo-street-park.jpg",
+    "photo": "assets/parks/ilustrativa-22.jpg",
     "photoIllustrative": true,
-    "photoCredit": "Kirby Crumpler / Burst (Shopify) — foto ilustrativa",
-    "photoCreditUrl": "https://burst.shopify.com/photos/kickflip-at-the-skatepark"
+    "photoCredit": "Ordercrazy / Wikimedia Commons (CC0) — foto ilustrativa",
+    "photoCreditUrl": "https://commons.wikimedia.org/wiki/File:Skate_Halfpipe_ISPO_2014_Munich_(02).jpg"
   },
   {
     "name": "Pista Pública de Campina Grande",
@@ -769,10 +769,10 @@
     "uf": "PB",
     "type": "Street + Bowl",
     "note": "Referência do agreste paraibano.",
-    "photo": "assets/parks/tipo-street-bowl.jpg",
+    "photo": "assets/parks/ilustrativa-29.jpg",
     "photoIllustrative": true,
-    "photoCredit": "Jose Silva / Burst (Shopify) — foto ilustrativa",
-    "photoCreditUrl": "https://burst.shopify.com/photos/skater-shredding-bowls-in-the-sun"
+    "photoCredit": "T.Newfeels / Wikimedia Commons (CC BY-SA 4.0) — foto ilustrativa",
+    "photoCreditUrl": "https://commons.wikimedia.org/wiki/File:Shearwater_Skatepark_full_view.jpg"
   },
   {
     "name": "Skatepark da Pajuçara",
@@ -793,10 +793,10 @@
     "uf": "AL",
     "type": "Park + Street",
     "note": "Nova pista pública elogiada pelas pros alagoanas.",
-    "photo": "assets/parks/tipo-street-park.jpg",
+    "photo": "assets/parks/tipo-diy.jpg",
     "photoIllustrative": true,
-    "photoCredit": "Kirby Crumpler / Burst (Shopify) — foto ilustrativa",
-    "photoCreditUrl": "https://burst.shopify.com/photos/kickflip-at-the-skatepark"
+    "photoCredit": "Sarah Pflug / Burst (Shopify) — foto ilustrativa",
+    "photoCreditUrl": "https://burst.shopify.com/photos/grinding-a-ledge-with-a-skateboard"
   },
   {
     "name": "Pista da Orla de Atalaia",
@@ -805,10 +805,10 @@
     "type": "Street + Bowl",
     "address": "Orla de Atalaia",
     "note": "Skate na orla mais famosa de Sergipe.",
-    "photo": "assets/parks/tipo-street-bowl.jpg",
+    "photo": "assets/parks/ilustrativa-05.jpg",
     "photoIllustrative": true,
-    "photoCredit": "Jose Silva / Burst (Shopify) — foto ilustrativa",
-    "photoCreditUrl": "https://burst.shopify.com/photos/skater-shredding-bowls-in-the-sun"
+    "photoCredit": "James E. Scholz / Wikimedia Commons (CC BY-SA 4.0) — foto ilustrativa",
+    "photoCreditUrl": "https://commons.wikimedia.org/wiki/File:Perry_Harvey_Sr_Park_Skateboard_Bowl.jpg"
   },
   {
     "name": "Pista do Parque da Sementeira",
@@ -816,10 +816,10 @@
     "uf": "SE",
     "type": "Street",
     "note": "Pista dentro do parque mais verde da capital.",
-    "photo": "assets/parks/tipo-street.jpg",
+    "photo": "assets/parks/ilustrativa-12.jpg",
     "photoIllustrative": true,
-    "photoCredit": "Jose Silva / Burst (Shopify) — foto ilustrativa",
-    "photoCreditUrl": "https://burst.shopify.com/photos/skateboarder-riding-out-of-5050-grind"
+    "photoCredit": "darkday / Wikimedia Commons (CC BY 2.0) — foto ilustrativa",
+    "photoCreditUrl": "https://commons.wikimedia.org/wiki/File:Woman_attempting_a_ramp_on_skateboard.jpg"
   },
   {
     "name": "Pista do Parque da Cidadania",
@@ -828,10 +828,10 @@
     "type": "Street",
     "address": "Av. Frei Serafim — Cabral",
     "note": "Pista gratuita no principal parque urbano de Teresina; vá no fim da tarde.",
-    "photo": "assets/parks/tipo-street.jpg",
+    "photo": "assets/parks/ilustrativa-19.jpg",
     "photoIllustrative": true,
-    "photoCredit": "Jose Silva / Burst (Shopify) — foto ilustrativa",
-    "photoCreditUrl": "https://burst.shopify.com/photos/skateboarder-riding-out-of-5050-grind"
+    "photoCredit": "T.Newfeels / Wikimedia Commons (CC BY-SA 4.0) — foto ilustrativa",
+    "photoCreditUrl": "https://commons.wikimedia.org/wiki/File:Spryfield_Skatepark_entrance_view.jpg"
   },
   {
     "name": "Pista da Avenida Litorânea",
@@ -852,10 +852,10 @@
     "uf": "MA",
     "type": "Street",
     "note": "Referência do sul do Maranhão — cidade da Fadinha.",
-    "photo": "assets/parks/tipo-street.jpg",
+    "photo": "assets/parks/ilustrativa-26.jpg",
     "photoIllustrative": true,
-    "photoCredit": "Jose Silva / Burst (Shopify) — foto ilustrativa",
-    "photoCreditUrl": "https://burst.shopify.com/photos/skateboarder-riding-out-of-5050-grind"
+    "photoCredit": "Alexis Jazz / Wikimedia Commons (CC BY 4.0) — foto ilustrativa",
+    "photoCreditUrl": "https://commons.wikimedia.org/wiki/File:Krefeld,_Germany_-_Voltaplatz_skatepark,_box_ramp.jpg"
   },
   {
     "name": "Skatepark do Parque da Cidade",
@@ -875,10 +875,10 @@
     "uf": "PA",
     "type": "Street",
     "note": "Cena da região metropolitana de Belém.",
-    "photo": "assets/parks/tipo-street.jpg",
+    "photo": "assets/parks/tipo-park.jpg",
     "photoIllustrative": true,
-    "photoCredit": "Jose Silva / Burst (Shopify) — foto ilustrativa",
-    "photoCreditUrl": "https://burst.shopify.com/photos/skateboarder-riding-out-of-5050-grind"
+    "photoCredit": "Mitul Shah / Burst (Shopify) — foto ilustrativa",
+    "photoCreditUrl": "https://burst.shopify.com/photos/skateboarder-in-skate-park"
   },
   {
     "name": "Pista do Parque dos Bilhares",
@@ -886,10 +886,10 @@
     "uf": "AM",
     "type": "Street + Bowl",
     "note": "Tradicional ponto da cena manauara.",
-    "photo": "assets/parks/tipo-street-bowl.jpg",
+    "photo": "assets/parks/ilustrativa-02.jpg",
     "photoIllustrative": true,
-    "photoCredit": "Jose Silva / Burst (Shopify) — foto ilustrativa",
-    "photoCreditUrl": "https://burst.shopify.com/photos/skater-shredding-bowls-in-the-sun"
+    "photoCredit": "SkateOregon / Wikimedia Commons (CC BY 2.0) — foto ilustrativa",
+    "photoCreditUrl": "https://commons.wikimedia.org/wiki/File:Eric_Scott_McKinley_Skate_Park.jpg"
   },
   {
     "name": "Pista da Ponta Negra",
@@ -898,10 +898,10 @@
     "type": "Street",
     "address": "Ponta Negra",
     "note": "Skate no calçadão mais famoso de Manaus.",
-    "photo": "assets/parks/tipo-street.jpg",
+    "photo": "assets/parks/ilustrativa-09.jpg",
     "photoIllustrative": true,
-    "photoCredit": "Jose Silva / Burst (Shopify) — foto ilustrativa",
-    "photoCreditUrl": "https://burst.shopify.com/photos/skateboarder-riding-out-of-5050-grind"
+    "photoCredit": "Doug Sun Beams / Wikimedia Commons (CC BY 2.0) — foto ilustrativa",
+    "photoCreditUrl": "https://commons.wikimedia.org/wiki/File:Winter_opening_of_a_skate_park,_Grandt_Park,_Chicago.jpg"
   },
   {
     "name": "Skate Park de Rio Branco",
@@ -910,10 +910,10 @@
     "type": "Park + Street",
     "address": "R. Manoel Rodrigues de Souza — Jardim Nazle",
     "note": "Revitalizado e reinaugurado, referência do Acre.",
-    "photo": "assets/parks/tipo-street-park.jpg",
+    "photo": "assets/parks/ilustrativa-16.jpg",
     "photoIllustrative": true,
-    "photoCredit": "Kirby Crumpler / Burst (Shopify) — foto ilustrativa",
-    "photoCreditUrl": "https://burst.shopify.com/photos/kickflip-at-the-skatepark"
+    "photoCredit": "V0lkanic / Wikimedia Commons (CC BY 4.0) — foto ilustrativa",
+    "photoCreditUrl": "https://commons.wikimedia.org/wiki/File:Skatepark_Olomouc.jpg"
   },
   {
     "name": "Pista da Praça Marise Castiel",
@@ -922,10 +922,10 @@
     "type": "Street",
     "address": "Alphaville",
     "note": "Praça pública nova com pista de skate na capital rondoniense.",
-    "photo": "assets/parks/tipo-street.jpg",
+    "photo": "assets/parks/ilustrativa-23.jpg",
     "photoIllustrative": true,
-    "photoCredit": "Jose Silva / Burst (Shopify) — foto ilustrativa",
-    "photoCreditUrl": "https://burst.shopify.com/photos/skateboarder-riding-out-of-5050-grind"
+    "photoCredit": "Joe Mabel / Wikimedia Commons (CC BY-SA 3.0) — foto ilustrativa",
+    "photoCreditUrl": "https://commons.wikimedia.org/wiki/File:Skateboarder_aloft_and_Space_Needle_11.jpg"
   },
   {
     "name": "Pista Pública de Ji-Paraná",
@@ -933,10 +933,10 @@
     "uf": "RO",
     "type": "Street",
     "note": "Referência do interior de Rondônia.",
-    "photo": "assets/parks/tipo-street.jpg",
+    "photo": "assets/parks/ilustrativa-30.jpg",
     "photoIllustrative": true,
-    "photoCredit": "Jose Silva / Burst (Shopify) — foto ilustrativa",
-    "photoCreditUrl": "https://burst.shopify.com/photos/skateboarder-riding-out-of-5050-grind"
+    "photoCredit": "Mertbiol / Wikimedia Commons (CC0) — foto ilustrativa",
+    "photoCreditUrl": "https://commons.wikimedia.org/wiki/File:Skatepark,_Crabtree_Park,_Camberley,_Surrey.jpg"
   },
   {
     "name": "Pista de Skate do Pricumã",
@@ -945,10 +945,10 @@
     "type": "Street + Park",
     "address": "Pricumã",
     "note": "Pista pública ativa na capital de Roraima.",
-    "photo": "assets/parks/tipo-street-park.jpg",
+    "photo": "assets/parks/tipo-bowl.jpg",
     "photoIllustrative": true,
-    "photoCredit": "Kirby Crumpler / Burst (Shopify) — foto ilustrativa",
-    "photoCreditUrl": "https://burst.shopify.com/photos/kickflip-at-the-skatepark"
+    "photoCredit": "Matthew Henry / Burst (Shopify) — foto ilustrativa",
+    "photoCreditUrl": "https://burst.shopify.com/photos/empty-skateboarding-pool"
   },
   {
     "name": "Skate Vertical do Parque Anauá",
@@ -957,10 +957,10 @@
     "type": "Vert + Park",
     "address": "Parque Anauá",
     "note": "Estrutura de vertical dentro do maior parque da cidade.",
-    "photo": "assets/parks/tipo-vert.jpg",
+    "photo": "assets/parks/ilustrativa-06.jpg",
     "photoIllustrative": true,
-    "photoCredit": "Ryan Bruce / Burst (Shopify) — foto ilustrativa",
-    "photoCreditUrl": "https://burst.shopify.com/photos/urban-skate-park-half-pipe"
+    "photoCredit": "Jlgay38 / Wikimedia Commons (CC BY 4.0) — foto ilustrativa",
+    "photoCreditUrl": "https://commons.wikimedia.org/wiki/File:Piste_de_Skateboard_Estrablin_01.jpg"
   },
   {
     "name": "Pista do Parque do Forte",
@@ -968,10 +968,10 @@
     "uf": "AP",
     "type": "Street",
     "note": "Skate no centro histórico de Macapá, na linha do Equador.",
-    "photo": "assets/parks/tipo-street.jpg",
+    "photo": "assets/parks/ilustrativa-13.jpg",
     "photoIllustrative": true,
-    "photoCredit": "Jose Silva / Burst (Shopify) — foto ilustrativa",
-    "photoCreditUrl": "https://burst.shopify.com/photos/skateboarder-riding-out-of-5050-grind"
+    "photoCredit": "Oto Zapletal / Wikimedia Commons (CC BY 4.0) — foto ilustrativa",
+    "photoCreditUrl": "https://commons.wikimedia.org/wiki/File:Graffiti,_skatepark_in_Ru%C5%BEomberok,_Slovakia,_September_7,_2013_-_04.jpg"
   },
   {
     "name": "Pista do Parque Cesamar",
@@ -979,10 +979,10 @@
     "uf": "TO",
     "type": "Street + Bowl",
     "note": "Principal pista pública da capital mais nova do Brasil.",
-    "photo": "assets/parks/tipo-street-bowl.jpg",
+    "photo": "assets/parks/ilustrativa-20.jpg",
     "photoIllustrative": true,
-    "photoCredit": "Jose Silva / Burst (Shopify) — foto ilustrativa",
-    "photoCreditUrl": "https://burst.shopify.com/photos/skater-shredding-bowls-in-the-sun"
+    "photoCredit": "Fmchi / Wikimedia Commons (CC BY-SA 4.0) — foto ilustrativa",
+    "photoCreditUrl": "https://commons.wikimedia.org/wiki/File:Suvilahti_DIY_skatepark_Helsinki_08_May_2026_03.jpg"
   },
   {
     "name": "Pista Pública de Araguaína",
@@ -990,10 +990,10 @@
     "uf": "TO",
     "type": "Street",
     "note": "Referência do norte do Tocantins.",
-    "photo": "assets/parks/tipo-street.jpg",
+    "photo": "assets/parks/ilustrativa-27.jpg",
     "photoIllustrative": true,
-    "photoCredit": "Jose Silva / Burst (Shopify) — foto ilustrativa",
-    "photoCreditUrl": "https://burst.shopify.com/photos/skateboarder-riding-out-of-5050-grind"
+    "photoCredit": "Tim Sheerman-Chase / Wikimedia Commons (CC BY 2.0) — foto ilustrativa",
+    "photoCreditUrl": "https://commons.wikimedia.org/wiki/File:Ramps_at_Southsea_Skatepark.jpg"
   },
   {
     "name": "STU Legacy — Parque da Cidade",
@@ -1014,10 +1014,10 @@
     "uf": "DF",
     "type": "Street + Bowl",
     "note": "Cena forte das cidades-satélite.",
-    "photo": "assets/parks/tipo-street-bowl.jpg",
+    "photo": "assets/parks/ilustrativa-03.jpg",
     "photoIllustrative": true,
-    "photoCredit": "Jose Silva / Burst (Shopify) — foto ilustrativa",
-    "photoCreditUrl": "https://burst.shopify.com/photos/skater-shredding-bowls-in-the-sun"
+    "photoCredit": "Jim.henderson / Wikimedia Commons (CC0) — foto ilustrativa",
+    "photoCreditUrl": "https://commons.wikimedia.org/wiki/File:Faber_skateboard_park_jeh.JPG"
   },
   {
     "name": "Pista de Skate do Gama",
@@ -1025,10 +1025,10 @@
     "uf": "DF",
     "type": "Street",
     "note": "Referência do sul do Distrito Federal.",
-    "photo": "assets/parks/tipo-street.jpg",
+    "photo": "assets/parks/ilustrativa-10.jpg",
     "photoIllustrative": true,
-    "photoCredit": "Jose Silva / Burst (Shopify) — foto ilustrativa",
-    "photoCreditUrl": "https://burst.shopify.com/photos/skateboarder-riding-out-of-5050-grind"
+    "photoCredit": "Gennady Grachev / Wikimedia Commons (CC BY 2.0) — foto ilustrativa",
+    "photoCreditUrl": "https://commons.wikimedia.org/wiki/File:Moscow,_skateboarding_ramps_in_Levoberezhnaya_Street_(31616725225).jpg"
   },
   {
     "name": "Pista do Parque Marcos Veiga Jardim",
@@ -1037,10 +1037,10 @@
     "type": "Street + Park",
     "address": "Complexo Multiesportivo do Autódromo — Alphaville Araguaia",
     "note": "Uma das principais opções da capital goiana.",
-    "photo": "assets/parks/tipo-street-park.jpg",
+    "photo": "assets/parks/ilustrativa-17.jpg",
     "photoIllustrative": true,
-    "photoCredit": "Kirby Crumpler / Burst (Shopify) — foto ilustrativa",
-    "photoCreditUrl": "https://burst.shopify.com/photos/kickflip-at-the-skatepark"
+    "photoCredit": "B.jars / Wikimedia Commons (CC BY-SA 4.0) — foto ilustrativa",
+    "photoCreditUrl": "https://commons.wikimedia.org/wiki/File:Skatepark_San_Cosme_02.jpg"
   },
   {
     "name": "Manolo Skate Park",
@@ -1049,10 +1049,10 @@
     "type": "Indoor / Street",
     "address": "R. 3, nº 218 — Centro",
     "note": "Espaço dedicado ao skate na região central.",
-    "photo": "assets/parks/tipo-indoor.jpg",
+    "photo": "assets/parks/ilustrativa-24.jpg",
     "photoIllustrative": true,
-    "photoCredit": "Ryan Bruce / Burst (Shopify) — foto ilustrativa",
-    "photoCreditUrl": "https://burst.shopify.com/photos/young-man-skateboarding-in-underground-skatepark"
+    "photoCredit": "Henning Schlottmann / Wikimedia Commons (CC BY 4.0) — foto ilustrativa",
+    "photoCreditUrl": "https://commons.wikimedia.org/wiki/File:Suedpark_skateanlage_1333.JPG"
   },
   {
     "name": "Pista Pública de Anápolis",
@@ -1060,10 +1060,10 @@
     "uf": "GO",
     "type": "Street",
     "note": "Referência do interior goiano.",
-    "photo": "assets/parks/tipo-street.jpg",
+    "photo": "assets/parks/tipo-street-bowl.jpg",
     "photoIllustrative": true,
     "photoCredit": "Jose Silva / Burst (Shopify) — foto ilustrativa",
-    "photoCreditUrl": "https://burst.shopify.com/photos/skateboarder-riding-out-of-5050-grind"
+    "photoCreditUrl": "https://burst.shopify.com/photos/skater-shredding-bowls-in-the-sun"
   },
   {
     "name": "Skatepark do Parque Novo Mato Grosso",
@@ -1072,10 +1072,10 @@
     "type": "Park + Street + Bowl",
     "note": "Complexo gigante em construção, anunciado como o maior da América Latina — confira a abertura antes de ir.",
     "highlight": true,
-    "photo": "assets/parks/tipo-street-bowl.jpg",
+    "photo": "assets/parks/tipo-vert.jpg",
     "photoIllustrative": true,
-    "photoCredit": "Jose Silva / Burst (Shopify) — foto ilustrativa",
-    "photoCreditUrl": "https://burst.shopify.com/photos/skater-shredding-bowls-in-the-sun"
+    "photoCredit": "Ryan Bruce / Burst (Shopify) — foto ilustrativa",
+    "photoCreditUrl": "https://burst.shopify.com/photos/urban-skate-park-half-pipe"
   },
   {
     "name": "Pista Pública de Várzea Grande",
@@ -1083,10 +1083,10 @@
     "uf": "MT",
     "type": "Street",
     "note": "Cena da região metropolitana de Cuiabá.",
-    "photo": "assets/parks/tipo-street.jpg",
+    "photo": "assets/parks/ilustrativa-07.jpg",
     "photoIllustrative": true,
-    "photoCredit": "Jose Silva / Burst (Shopify) — foto ilustrativa",
-    "photoCreditUrl": "https://burst.shopify.com/photos/skateboarder-riding-out-of-5050-grind"
+    "photoCredit": "Michael Barera / Wikimedia Commons (CC BY-SA 4.0) — foto ilustrativa",
+    "photoCreditUrl": "https://commons.wikimedia.org/wiki/File:Racine_October_2023_074_(Pershing_Park_Skateboard_Park).jpg"
   },
   {
     "name": "Pista do Parque das Nações Indígenas",
@@ -1096,9 +1096,9 @@
     "address": "R. Antônio Maria Coelho, 6200",
     "note": "Pista pública dentro do parque mais famoso da cidade.",
     "highlight": true,
-    "photoCredit": "Jose Silva / Burst (Shopify) — foto ilustrativa",
-    "photoCreditUrl": "https://burst.shopify.com/photos/skater-shredding-bowls-in-the-sun",
-    "photo": "assets/parks/tipo-street-bowl.jpg",
+    "photoCredit": "Velvet / Wikimedia Commons (CC BY-SA 4.0) — foto ilustrativa",
+    "photoCreditUrl": "https://commons.wikimedia.org/wiki/File:Lambersart_piste_skatepark.jpg",
+    "photo": "assets/parks/ilustrativa-14.jpg",
     "photoIllustrative": true
   },
   {
@@ -1108,10 +1108,10 @@
     "type": "Street",
     "address": "Av. Noroeste",
     "note": "Pico tradicional com corrimão e grafite.",
-    "photo": "assets/parks/tipo-street.jpg",
+    "photo": "assets/parks/ilustrativa-21.jpg",
     "photoIllustrative": true,
-    "photoCredit": "Jose Silva / Burst (Shopify) — foto ilustrativa",
-    "photoCreditUrl": "https://burst.shopify.com/photos/skateboarder-riding-out-of-5050-grind"
+    "photoCredit": "Czeva / Wikimedia Commons (CC BY-SA 4.0) — foto ilustrativa",
+    "photoCreditUrl": "https://commons.wikimedia.org/wiki/File:%C4%8CBu,_Stromovka_skatepark_01.jpg"
   },
   {
     "name": "Pista Pública de Dourados",
@@ -1119,9 +1119,9 @@
     "uf": "MS",
     "type": "Street",
     "note": "Referência do sul do Mato Grosso do Sul.",
-    "photo": "assets/parks/tipo-street.jpg",
+    "photo": "assets/parks/ilustrativa-28.jpg",
     "photoIllustrative": true,
-    "photoCredit": "Jose Silva / Burst (Shopify) — foto ilustrativa",
-    "photoCreditUrl": "https://burst.shopify.com/photos/skateboarder-riding-out-of-5050-grind"
+    "photoCredit": "Ianjohnclarke / Wikimedia Commons (CC BY-SA 4.0) — foto ilustrativa",
+    "photoCreditUrl": "https://commons.wikimedia.org/wiki/File:Riverside_Skatepark_2017_08_06.jpg"
   }
 ]

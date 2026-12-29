@@ -16,14 +16,14 @@ const norm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLo
 async function carregar(){
   if(DADOS) return DADOS;
   const [noticias,pistas,lojas,eventos]=await Promise.all(['data/noticias.json','data/pistas.json','data/lojas.json','data/eventos.json'].map(u=>fetch(u).then(r=>r.json())));
-  noticias.sort((a,b)=>b.id-a.id);
+  noticias.sort((a,b)=>String(b.publishedAt||'').localeCompare(String(a.publishedAt||''))||b.id-a.id);
   DADOS={noticias,pistas,lojas,eventos}; return DADOS;
 }
 function titulo(t,sub){return `<div class="titulo-secao"><h2>${esc(t)}</h2><div class="regua"></div>${sub?`<p>${esc(sub)}</p>`:''}</div>`}
 function fotoNoticia(n){return n.imageUrl&&!n.imageUrl.startsWith('./blobs/')?n.imageUrl:'assets/hero-skatepark.jpg'}
 function creditoNoticia(n){const cred=n.imageCredit||n.sourceName;return `${cred==='Foto ilustrativa'?'Foto ilustrativa':'Foto: '+esc(cred)} · Fonte: ${esc(n.sourceName)}`}
 function cardNoticia(n,destaque){
-  return `<article class="card ${destaque?'destaque':''}"><a href="#noticia/${n.id}"><img class="foto" src="${esc(fotoNoticia(n))}" alt="${esc(n.title)}" loading="lazy"></a>
+  return `<article class="card ${destaque?'destaque':''}"><a href="#noticia/${n.id}"><img class="foto" src="${esc(fotoNoticia(n))}" alt="${esc(n.title)}" loading="lazy" style="object-position:${esc(n.imagePosition||'50% 50%')}"></a>
   <div class="card-corpo"><span class="linha-meta">${destaque?'<span class="badge">Destaque</span>':''}<span class="categoria">${esc(n.category)}</span><span class="data">🕐 ${esc(n.publishedLabel||'Arquivo do Portal')}</span></span>
   <h3><a href="#noticia/${n.id}">${esc(n.title)}</a></h3><p class="resumo">${esc(n.summary)}</p>
   <p class="credito">${creditoNoticia(n)}</p><p class="btn-centro"><a class="btn" href="#noticia/${n.id}">Leia mais${destaque?' ›':''}</a></p></div></article>`;
@@ -34,7 +34,7 @@ function cardPista(p){
   <div class="card-corpo">
   <h3>${esc(p.name)}</h3><p class="cidade">📍 ${esc(p.city)} · ${esc(p.uf)}</p>
   <p class="resumo">${esc(p.address||'Endereço a conferir no mapa')}</p>${p.note?`<p class="resumo">${esc(p.note)}</p>`:''}
-  ${p.photoCredit&&!p.photoIllustrative?`<p class="credito">Foto: ${p.photoCreditUrl?`<a href="${esc(p.photoCreditUrl)}" target="_blank" rel="noopener">${esc(p.photoCredit)}</a>`:esc(p.photoCredit)}</p>`:''}
+  ${p.photoCredit?`<p class="credito">Foto: ${p.photoCreditUrl?`<a href="${esc(p.photoCreditUrl)}" target="_blank" rel="noopener">${esc(p.photoCredit)}</a>`:esc(p.photoCredit)}</p>`:''}
   <div class="botoes-pista"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${q}">Abrir no mapa</a>
   <a class="btn btn-branco" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${q}">Como chegar</a></div></div></article>`;
 }
@@ -99,7 +99,7 @@ async function paginaMateria(id){
   <p><a href="#noticias">← Voltar</a></p><span class="badge">${esc(n.category)}</span>
   <p class="data">🕐 ${esc(n.publishedLabel||'Arquivo do Portal')}</p><p class="data">Fonte: ${esc(n.sourceName)}</p>
   <h1>${esc(n.title)}</h1><p class="resumo"><strong>${esc(n.summary)}</strong></p>
-  <img class="foto" src="${esc(fotoNoticia(n))}" alt="${esc(n.title)}"><p class="credito">${creditoNoticia(n)}</p>
+  <img class="foto" src="${esc(fotoNoticia(n))}" alt="${esc(n.title)}" style="object-position:${esc(n.imagePosition||'50% 50%')}"><p class="credito">${creditoNoticia(n)}</p>
   ${corpo}
   <div class="caixa-fonte"><p>Matéria do Portal New Skateboards, apurada a partir de ${esc(n.sourceName)}.</p>
   <a class="btn" href="${esc(n.sourceUrl)}" target="_blank" rel="noopener">Ver na fonte</a></div>

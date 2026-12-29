@@ -60,7 +60,13 @@ def main():
     nova["id"] = max((n.get("id", 0) for n in arquivo), default=0) + 1
     nova.setdefault("publishedLabel", None)
     nova.setdefault("imageUrl", None)
+    meses = {"janeiro":1,"fevereiro":2,"março":3,"abril":4,"maio":5,"junho":6,
+             "julho":7,"agosto":8,"setembro":9,"outubro":10,"novembro":11,"dezembro":12}
+    m = re.match(r"(\d+) de (\w+) de (\d+)", nova.get("publishedLabel") or "")
+    if m and not nova.get("publishedAt"):
+        nova["publishedAt"] = f"{m.group(3)}-{meses[m.group(2)]:02d}-{int(m.group(1)):02d}"
     arquivo = [nova] + arquivo
+    arquivo.sort(key=lambda n: (n.get("publishedAt") or "", n.get("id", 0)), reverse=True)
     arquivo = arquivo[:TETO]
     ARQUIVO.write_text(json.dumps(arquivo, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"OK: notícia id {nova['id']} acrescentada. Arquivo com {len(arquivo)} matérias (antigas preservadas).")
