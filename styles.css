@@ -277,3 +277,16 @@ details{max-width:48rem;margin:.6rem auto}
 .check-autorizacao{display:flex;gap:.6rem;align-items:flex-start;font-weight:400}
 .check-autorizacao input{width:auto;margin-top:.25rem;flex:0 0 auto}
 #form-envie input[type=file]{padding:.6rem}
+
+/* ---------- anuncie no portal ---------- */
+.nav a{padding:.8rem .55rem;font-size:.78rem}
+.faixa-anuncie{margin-bottom:1.2rem}
+.passos-anuncie{margin-bottom:1.2rem}
+.badge-anuncio{background:var(--yellow);color:var(--navy)}
+.card-anuncio:hover{box-shadow:0 6px 18px #0f1e3f2e,0 0 0 1px var(--border)}
+.form-dupla{display:grid;gap:.8rem}
+@media(min-width:640px){.form-dupla{grid-template-columns:2fr 1fr}}
+#anuncio-msg{font-weight:700;color:var(--navy);margin:0}
+#anuncio-botao:disabled{opacity:.6;cursor:wait}
+.anuncie-texto .resumo{display:block;-webkit-line-clamp:unset;overflow:visible}
+.form label.check-autorizacao{display:flex}

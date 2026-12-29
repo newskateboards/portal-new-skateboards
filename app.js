@@ -1,5 +1,5 @@
 'use strict';
-const ABAS=[['inicio','Início'],['pistas','Mapa das pistas'],['noticias','Notícias'],['eventos','Próximos eventos'],['lojas','Lojas'],['guia','Guia'],['videos','Vídeos'],['envie','Envie sua manobra'],['contato','Contato']];
+const ABAS=[['inicio','Início'],['pistas','Mapa das pistas'],['noticias','Notícias'],['eventos','Próximos eventos'],['lojas','Lojas'],['guia','Guia'],['videos','Vídeos'],['envie','Envie sua manobra'],['anuncie','Anuncie no Portal'],['contato','Contato']];
 const SEO={inicio:['Portal New Skateboards | Notícias de skate, pistas de skate e onde comprar','Notícias de skate todo dia e 400 pistas catalogadas em 241 cidades dos 27 estados.'],
 pistas:['Pistas de skate no Brasil | Mapa das pistas — Portal New Skateboards','Encontre pistas de skate na sua cidade: 400 pistas catalogadas em 241 cidades dos 27 estados.'],
 noticias:['Notícias de skate | Portal New Skateboards','Arquivo de notícias de skate brasileiro, das mais novas para as mais antigas.'],
@@ -8,6 +8,7 @@ lojas:['Onde comprar skate | Lojas de skate — Portal New Skateboards','As melh
 guia:['Como montar seu skate | Guia — Portal New Skateboards','Guia completo: shape, truck, rodas, rolamentos, lixa e tabela de tamanhos de shape.'],
 videos:['Vídeos de skate todo dia | New Skateboards','Quedas julgadas pela dor, decisões questionáveis e skate raiz todos os dias nas redes da New.'],
 envie:['Envie sua manobra | Portal New Skateboards','Manda o vídeo da sua manobra ou queda para a New Skateboards: os melhores entram nas páginas da New marcando você.'],
+anuncie:['Anuncie no Portal | Cadastro gratuito — Portal New Skateboards','Loja, pista, projeto social, professor, marca ou evento de skate: cadastre grátis no guia do Portal New Skateboards e seja encontrado por skatistas da sua cidade.'],
 contato:['Contato | Portal New Skateboards','Fale com a equipe do Portal New Skateboards e siga @newskateboards nas redes sociais.']};
 const UFS=['AC','AL','AP','AM','BA','CE','DF','ES','GO','MA','MT','MS','MG','PA','PB','PR','PE','PI','RJ','RN','RS','RO','RR','SC','SP','SE','TO'];
 const NOMES_UF={AC:'Acre',AL:'Alagoas',AP:'Amapá',AM:'Amazonas',BA:'Bahia',CE:'Ceará',DF:'Distrito Federal',ES:'Espírito Santo',GO:'Goiás',MA:'Maranhão',MT:'Mato Grosso',MS:'Mato Grosso do Sul',MG:'Minas Gerais',PA:'Pará',PB:'Paraíba',PR:'Paraná',PE:'Pernambuco',PI:'Piauí',RJ:'Rio de Janeiro',RN:'Rio Grande do Norte',RS:'Rio Grande do Sul',RO:'Rondônia',RR:'Roraima',SC:'Santa Catarina',SP:'São Paulo',SE:'Sergipe',TO:'Tocantins'};
@@ -46,6 +47,15 @@ function cardLoja(l){
   ${l.tagline?`<p class="tagline">“${esc(l.tagline)}”</p>`:''}${l.specialty?`<p class="resumo">${esc(l.specialty)}</p>`:''}
   ${l.base?`<p class="data">📍 ${esc(l.base)}</p>`:''}
   <p class="btn-centro"><a class="btn" href="${esc(l.url)}" target="_blank" rel="noopener">🛍 Ir para a loja</a></p></div></article>`;
+}
+function cardAnuncio(l){
+  const accent=!l.accent||l.accent.toLowerCase()==='#fff'||l.accent.toLowerCase()==='#ffffff'?'var(--navy)':l.accent;
+  return `<article class="card card-loja card-anuncio"><div class="card-corpo">
+  <span class="linha-meta"><span class="badge badge-anuncio">Anúncio</span><span class="categoria">Loja de skate</span></span>
+  <h3 class="loja-nome"><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.name)}</a></h3><div class="accent" style="background:${esc(accent)}"></div>
+  ${l.tagline?`<p class="tagline">“${esc(l.tagline)}”</p>`:''}${l.specialty?`<p class="resumo">${esc(l.specialty)}</p>`:''}
+  ${l.base?`<p class="data">📍 ${esc(l.base)}</p>`:''}
+  <p class="btn-centro"><a class="btn" href="${esc(l.url)}" target="_blank" rel="noopener">Ver anúncio ›</a></p></div></article>`;
 }
 function listaEventos(eventos){return `<div class="lista">${eventos.map(e=>`<div class="lista-item"><span class="evento-data">📅 ${esc(e.date)}</span><div><strong>${esc(e.title)}</strong><div class="resumo">${esc(e.place)}</div>${e.note?`<div class="resumo">${esc(e.note)}</div>`:''}</div></div>`).join('')}</div>`}
 
@@ -215,6 +225,67 @@ function paginaEnvieEnviado(){
   <p>Nossa equipe vai assistir e selecionar os melhores. Se o seu for escolhido, ele entra nas páginas da New Skateboards marcando o seu @. Fica de olho nas redes!</p>
   <p><a class="btn" href="#videos">Ver os vídeos da New</a> <a class="btn btn-branco" href="#envie">Enviar outro vídeo</a></p></div>`;
 }
+async function paginaAnuncie(){
+  const d=await carregar();
+  const quem=[['🛍️ Lojas de skate','Skateshop física ou online que quer ser achada por quem procura onde comprar skate na cidade.'],
+  ['🛹 Pistas e skateparks','Pista pública, particular ou indoor: entra no guia e no mapa para a galera chegar até você.'],
+  ['❤️ Projetos sociais','Escolinha, ONG e projeto que usa o skate para mudar a vida da molecada.'],
+  ['🎓 Professores e aulas','Aula de skate para iniciante, criança ou adulto, na sua cidade ou na pista.'],
+  ['🏷️ Marcas','Marca de shape, tênis, roupa ou acessório feita por skatista, para skatista.'],
+  ['🏆 Eventos e campeonatos','Campeonato, jam, best trick e encontro da cena: divulga aqui para lotar a pista.']];
+  const passos=[['1 · Cadastra grátis','Preenche o formulário abaixo em 2 minutos. Nesta fase de lançamento o cadastro é gratuito — sem cartão, sem mensalidade.'],
+  ['2 · A gente revisa','Nossa equipe confere os dados para o guia ficar confiável e sem spam. Se faltar algo, chamamos você no e-mail ou WhatsApp.'],
+  ['3 · Entra no guia','Seu anúncio ganha uma página no Portal com descrição, cidade e contatos, do lado das lojas e pistas já cadastradas.'],
+  ['4 · O skatista te encontra','Quem busca skate na sua cidade — no Portal e no Google — acha seu negócio e chama direto no seu WhatsApp ou Instagram.']];
+  const beneficios=[['🔎 Achado no Google pela cidade','Cada anúncio vira conteúdo indexável com nome, categoria e cidade: é assim que skatista procura — “loja de skate em [cidade]”.'],
+  ['📌 Vitrine permanente','Diferente de post que some no feed em 24h, seu anúncio fica no guia o tempo todo, do lado das notícias e do mapa de pistas.'],
+  ['🎯 Público 100% skatista','Quem entra no Portal já anda ou quer começar a andar. Nada de anunciar para quem não tem nada a ver com skate.'],
+  ['💸 Grátis no lançamento','Quem entra agora garante o cadastro gratuito nesta fase. Destaque pago é plano futuro — e quem já estiver no guia sai na frente.']];
+  const categorias=['Loja de skate','Pista / skatepark','Projeto social / escolinha','Professor / aulas de skate','Marca','Evento / campeonato','Outro'];
+  return `${titulo('Anuncie no Portal','Cadastro gratuito nesta fase de lançamento: sua loja, pista, projeto, aula, marca ou evento no guia do Portal New Skateboards.')}
+  <section class="faixa faixa-anuncie"><img src="assets/mascote-new.jpg" alt="Juiz da New Skateboards">
+  <div><h2>Seu negócio na frente de quem anda de skate</h2>
+  <p>O Portal reúne notícia de skate todo dia, o mapa com 400 pistas em 241 cidades e o guia de lojas. Agora qualquer negócio da cena pode entrar no guia: cadastra grátis, a gente revisa e publica — e o skatista da sua cidade te encontra pelo Portal e pelo Google.</p>
+  <p class="faixa-botoes"><a class="btn btn-amarelo" href="#anuncie" data-rolar="form-anuncio-card">Cadastrar grátis agora</a>
+  <a class="btn btn-outline" href="#anuncie" data-rolar="guia-anuncios">Ver quem já está no guia</a></p></div></section>
+  ${titulo('Quem pode anunciar')}
+  <div class="grade grade-3 anuncie-texto">${quem.map(q=>`<article class="card"><div class="card-corpo"><h3>${esc(q[0])}</h3><p class="resumo">${esc(q[1])}</p></div></article>`).join('')}</div>
+  ${titulo('Como funciona')}
+  <div class="grade grade-4 passos-anuncie anuncie-texto">${passos.map(p=>`<article class="card"><div class="card-corpo"><h3>${esc(p[0])}</h3><p class="resumo">${esc(p[1])}</p></div></article>`).join('')}</div>
+  ${titulo('Por que vale a pena')}
+  <div class="grade grade-2 anuncie-texto">${beneficios.map(b=>`<article class="card"><div class="card-corpo"><h3>${esc(b[0])}</h3><p class="resumo">${esc(b[1])}</p></div></article>`).join('')}</div>
+  <section id="guia-anuncios">${titulo('Guia de anúncios','Negócios e projetos da cena já publicados no Portal — o seu pode ser o próximo')}
+  <div class="grade grade-3">${d.lojas.map(cardAnuncio).join('')}</div></section>
+  <article class="card" id="form-anuncio-card"><div class="card-corpo"><h3>Cadastre seu anúncio — grátis no lançamento</h3>
+  <p class="resumo">Preenche aí: cai direto na nossa equipe, a gente revisa e publica no guia. Sem custo nesta fase e sem compromisso.</p>
+  <form class="form" id="form-anuncio" action="https://formsubmit.co/2dcecad32812f257c5c5c2d5255005e1" method="POST">
+  <input type="hidden" name="_subject" id="anuncio-assunto" value="Anúncio Portal — novo cadastro">
+  <input type="hidden" name="_template" value="table">
+  <input type="hidden" name="_captcha" value="false">
+  <input type="hidden" name="_next" value="https://portalnewskate.com.br/#anuncie-enviado">
+  <input type="text" name="_honey" class="campo-oculto" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <label>Nome do negócio ou projeto *<input name="nome_do_negocio" id="anuncio-nome" required minlength="2" maxlength="80" placeholder="Ex.: Loja Skate da Vila, Projeto Skate Salva…"></label>
+  <label>Categoria *<select name="categoria" required><option value="">Selecione</option>${categorias.map(c=>`<option>${c}</option>`).join('')}</select></label>
+  <div class="form-dupla"><label>Cidade *<input name="cidade" required minlength="2" placeholder="Sua cidade"></label>
+  <label>Estado (UF) *<select name="uf" required><option value="">Selecione</option>${UFS.map(u=>`<option>${u}</option>`).join('')}</select></label></div>
+  <label>Descrição do anúncio *<textarea name="descricao" required minlength="20" maxlength="600" rows="4" placeholder="Conta o que você oferece, para quem, horários, endereço se tiver… É esse texto que o skatista vai ler no guia."></textarea></label>
+  <label>WhatsApp (com DDD)<input name="whatsapp" id="anuncio-whatsapp" type="tel" inputmode="tel" placeholder="(11) 99999-9999"></label>
+  <label>Instagram (@)<input name="instagram" id="anuncio-instagram" placeholder="@seunegocio"></label>
+  <label>Site ou link<input name="site" id="anuncio-site" type="url" placeholder="https://…"></label>
+  <p class="resumo">Informa pelo menos um canal para o skatista te chamar: WhatsApp, Instagram ou site.</p>
+  <label>E-mail de contato *<input name="email" type="email" required placeholder="voce@email.com"></label>
+  <label>Nome do responsável *<input name="responsavel" required minlength="2" placeholder="Quem está cadastrando"></label>
+  <label class="check-autorizacao"><input type="checkbox" name="confirmacao" value="Confirmo que os dados são verdadeiros e autorizo a publicação do anúncio no Portal New Skateboards" required>
+  <span>Confirmo que os dados são verdadeiros, que represento este negócio/projeto e autorizo a publicação do anúncio no Portal New Skateboards. *</span></label>
+  <button class="btn btn-amarelo" type="submit" id="anuncio-botao">Publicar meu anúncio grátis 📣</button>
+  <p id="anuncio-msg" role="status"></p></form></div></article>`;
+}
+function paginaAnuncieEnviado(){
+  return `${titulo('Cadastro recebido! 📣','Seu anúncio chegou para a nossa equipe.')}
+  <div class="caixa-fonte centro"><h3>Agora é com a gente</h3>
+  <p>Vamos revisar os dados e publicar seu anúncio no guia do Portal. Se faltar alguma informação, chamamos você no e-mail ou WhatsApp que você informou. Bem-vindo à cena!</p>
+  <p><a class="btn" href="#anuncie">Voltar para Anuncie no Portal</a> <a class="btn btn-branco" href="#lojas">Ver o guia de lojas</a></p></div>`;
+}
 function paginaContato(){
   return `${titulo('Contato','Parceria, divulgação de pista ou campeonato, envio de vídeo, imprensa ou só trocar ideia de skate: manda a mensagem.')}
   <div class="grade grade-contato"><article class="card"><div class="card-corpo"><img src="assets/logo-new.jpg" alt="New Skateboards" class="contato-logo">
@@ -245,8 +316,8 @@ async function render(){
   try{
     if(rota.startsWith('noticia/')){montarNav('noticias');app.innerHTML=await paginaMateria(rota.split('/')[1]);}
     else{
-      const pagina={inicio:paginaInicio,pistas:()=>paginaPistas(params),noticias:paginaNoticias,eventos:paginaEventos,lojas:paginaLojas,guia:paginaGuia,videos:paginaVideos,envie:paginaEnvie,'envie-enviado':paginaEnvieEnviado,contato:paginaContato}[rota]||paginaInicio;
-      montarNav(rota==='envie-enviado'?'envie':ABAS.some(a=>a[0]===rota)?rota:'inicio');
+      const pagina={inicio:paginaInicio,pistas:()=>paginaPistas(params),noticias:paginaNoticias,eventos:paginaEventos,lojas:paginaLojas,guia:paginaGuia,videos:paginaVideos,envie:paginaEnvie,'envie-enviado':paginaEnvieEnviado,anuncie:paginaAnuncie,'anuncie-enviado':paginaAnuncieEnviado,contato:paginaContato}[rota]||paginaInicio;
+      montarNav(rota==='envie-enviado'?'envie':rota==='anuncie-enviado'?'anuncie':ABAS.some(a=>a[0]===rota)?rota:'inicio');
       const seo=SEO[rota]||SEO.inicio; document.title=seo[0];
       document.querySelector('meta[name=description]').content=seo[1];
       app.innerHTML=await pagina();
@@ -282,6 +353,15 @@ function ligarFormularios(){
     if(!arquivo&&!link){e.preventDefault();
       msg.textContent='Falta o vídeo: anexa o arquivo (até 10 MB) ou cola o link dele.';return;}
     msg.textContent='Enviando seu vídeo… não fecha a página.';});
+  const anuncio=document.getElementById('form-anuncio');
+  if(anuncio) anuncio.addEventListener('submit',e=>{
+    const msg=document.getElementById('anuncio-msg');
+    const nome=document.getElementById('anuncio-nome').value.trim();
+    const canais=['anuncio-whatsapp','anuncio-instagram','anuncio-site'].some(id=>document.getElementById(id).value.trim());
+    if(!canais){e.preventDefault();
+      msg.textContent='Informa pelo menos um canal de contato para o skatista te chamar: WhatsApp, Instagram ou site.';return;}
+    document.getElementById('anuncio-assunto').value='Anúncio Portal — '+nome;
+    msg.textContent='Enviando seu cadastro… não fecha a página.';});
   document.querySelectorAll('[data-rolar]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.getElementById(a.dataset.rolar)?.scrollIntoView({behavior:'smooth'});}));
   const cadastro=document.getElementById('form-cadastro-pista');
   if(cadastro) cadastro.addEventListener('submit',e=>{e.preventDefault();const f=new FormData(cadastro);
