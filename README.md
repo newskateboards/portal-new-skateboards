@@ -105,3 +105,27 @@ Só entra evento confirmado com fonte — nunca inventar data/local.
   CSS/JS, `git add/commit/push` sozinho.
 - Avisar o Marcos só quando entrar evento novo relevante (pt-BR curto:
   título + data + cidade). Sem novidade = silêncio.
+
+## Páginas SEO de pistas (por pista/cidade/estado)
+
+Autorizado pelo Marcos em 29/12/2026. Além da seção `#pistas`, cada pista tem
+página própria indexável, gerada estaticamente de `data/pistas.json`:
+
+- `/pistas/` índice · `/pistas/<uf>/` estado · `/pistas/<uf>/<cidade>/` cidade
+- `/pistas/<uf>/<cidade>/<pista>/` pista (ficha, bairro, mapa, como chegar,
+  pistas próximas, breadcrumbs + schema SportsActivityLocation/BreadcrumbList)
+- Só dado existente entra; campo ausente é omitido (sem coordenadas no cadastro
+  atual — mapa busca por nome/endereço/cidade). Foto ilustrativa é identificada.
+- Cards da seção `#pistas` linkam para a página da pista (slug no `app.js`
+  espelha o do gerador; sem colisão de slug dentro da mesma cidade).
+
+Quando pista nova entrar em `data/pistas.json`, regenerar tudo:
+
+```
+python3 scripts/gerar-paginas-pistas.py   # recria pistas/ por completo (idempotente)
+python3 scripts/gerar-sitemap.py          # home + todas as páginas de pistas
+git add -A && git commit -m "Pistas: regenera páginas SEO" && git push
+```
+
+`sitemap.xml` lista só URLs canônicas reais (home + `/pistas/...`); rotas por
+hash não entram porque fragmento não é indexável.

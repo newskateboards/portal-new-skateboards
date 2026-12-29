@@ -30,14 +30,16 @@ function cardNoticia(n,destaque){
   <h3><a href="#noticia/${n.id}">${esc(n.title)}</a></h3><p class="resumo">${esc(n.summary)}</p>
   <p class="credito">${creditoNoticia(n)}</p><p class="btn-centro"><a class="btn" href="#noticia/${n.id}">Leia mais${destaque?' ›':''}</a></p></div></article>`;
 }
+const slugPista=s=>norm(s).replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')||'pista';
+function urlPista(p){return `/pistas/${p.uf.toLowerCase()}/${slugPista(p.city)}/${slugPista(p.name)}/`}
 function cardPista(p){
   const q=encodeURIComponent([p.name,p.address,p.city,p.uf,'Brasil'].filter(Boolean).join(', '));
-  return `<article class="card"><div class="foto-wrap"><img class="foto" src="${esc(p.photo||'assets/hero-skatepark.jpg')}" alt="${esc(p.name)}" loading="lazy"><span class="badge badge-tipo selo-tipo-foto">${esc(p.type)}</span><span class="selo-foto selo-foto-canto">${p.photoIllustrative?'Foto ilustrativa':'Foto da pista'}</span></div>
+  return `<article class="card"><a href="${urlPista(p)}"><div class="foto-wrap"><img class="foto" src="${esc(p.photo||'assets/hero-skatepark.jpg')}" alt="${esc(p.name)}" loading="lazy"><span class="badge badge-tipo selo-tipo-foto">${esc(p.type)}</span><span class="selo-foto selo-foto-canto">${p.photoIllustrative?'Foto ilustrativa':'Foto da pista'}</span></div></a>
   <div class="card-corpo">
-  <h3>${esc(p.name)}</h3><p class="cidade">📍 ${esc(p.city)} · ${esc(p.uf)}</p>
+  <h3><a href="${urlPista(p)}">${esc(p.name)}</a></h3><p class="cidade">📍 ${esc(p.city)} · ${esc(p.uf)}</p>
   <p class="resumo">${esc(p.address||'Endereço a conferir no mapa')}</p>${p.note?`<p class="resumo">${esc(p.note)}</p>`:''}
   ${p.photoCredit?`<p class="credito">Foto: ${p.photoCreditUrl?`<a href="${esc(p.photoCreditUrl)}" target="_blank" rel="noopener">${esc(p.photoCredit)}</a>`:esc(p.photoCredit)}</p>`:''}
-  <div class="botoes-pista"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${q}">Abrir no mapa</a>
+  <div class="botoes-pista"><a class="btn" href="${urlPista(p)}">Ver a pista ›</a><a class="btn btn-branco" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${q}">Abrir no mapa</a>
   <a class="btn btn-branco" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${q}">Como chegar</a></div></div></article>`;
 }
 function cardLoja(l){
