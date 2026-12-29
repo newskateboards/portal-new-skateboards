@@ -118,8 +118,9 @@ async function paginaPistas(params){
   <select name="uf" aria-label="Estado"><option value="">Todos os estados</option>${UFS.map(u=>`<option value="${u}" ${uf===u?'selected':''}>${NOMES_UF[u]} (${u}) — ${contagem(u)}</option>`).join('')}</select>
   <select name="tipo" aria-label="Tipo de pista"><option value="">Todos os tipos</option>${tipos.map(t=>`<option ${tipo===t?'selected':''}>${esc(t)}</option>`).join('')}</select></form>
   <p class="centro contador">${filtradas.length} pistas de skate encontradas</p>
+  <p class="centro"><a class="btn btn-cadastrar" href="#pistas" data-rolar="cadastro-pista">+ Cadastrar a pista da sua cidade</a></p>
   ${filtradas.length?`<div class="grade grade-3">${filtradas.map(cardPista).join('')}</div>`:'<p class="centro">Nenhuma pista encontrada com esses filtros. Tenta outra cidade ou estado.</p>'}
-  <section class="cadastro"><p class="categoria">+ Comunidade</p><h2>Cadastre a pista da sua cidade</h2><p class="resumo">Indica a pista que falta no mapa.</p>
+  <section class="cadastro" id="cadastro-pista"><p class="categoria">+ Comunidade</p><h2>Cadastre a pista da sua cidade</h2><p class="resumo">Indica a pista que falta no mapa.</p>
   <div class="cadastro-grid"><img class="cadastro-mascote" src="assets/mascote-new.jpg" alt="Mascote New Skateboards"><div>
   <form class="form" id="form-cadastro-pista">
   <label>Nome da pista *<input name="nome" required></label>
@@ -226,12 +227,13 @@ function ligarFormularios(){
   if(contato) contato.addEventListener('submit',e=>{e.preventDefault();const f=new FormData(contato);
     const corpo=encodeURIComponent(`Nome: ${f.get('nome')}\nE-mail: ${f.get('email')}\n\n${f.get('mensagem')}`);
     document.getElementById('contato-msg').innerHTML='Abrindo seu e-mail para enviar a mensagem… Se não abrir, chama a New nas redes sociais @newskateboards.';
-    location.href=`mailto:?subject=${encodeURIComponent('[Portal New Skateboards] '+f.get('assunto'))}&body=${corpo}`;});
+    location.href=`mailto:bonuscriativo@gmail.com?subject=${encodeURIComponent('[Portal New Skateboards] '+f.get('assunto'))}&body=${corpo}`;});
+  document.querySelectorAll('[data-rolar]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.getElementById(a.dataset.rolar)?.scrollIntoView({behavior:'smooth'});}));
   const cadastro=document.getElementById('form-cadastro-pista');
   if(cadastro) cadastro.addEventListener('submit',e=>{e.preventDefault();const f=new FormData(cadastro);
     const corpo=encodeURIComponent(`Pista: ${f.get('nome')}\nCidade/UF: ${f.get('cidade')}/${f.get('uf')}\nEndereço: ${f.get('endereco')}\nTipo: ${f.get('tipo')}\nEnviado por: ${f.get('seunome')}\nDescrição: ${f.get('descricao')}`);
     document.getElementById('cadastro-msg').textContent='Abrindo seu e-mail para enviar o cadastro… A pista entra no guia depois da conferência.';
-    location.href=`mailto:?subject=${encodeURIComponent('[Portal] Cadastro de pista: '+f.get('nome'))}&body=${corpo}`;});
+    location.href=`mailto:bonuscriativo@gmail.com?subject=${encodeURIComponent('[Portal] Cadastro de pista: '+f.get('nome'))}&body=${corpo}`;});
 }
 document.getElementById('btn-menu').addEventListener('click',e=>{
   const nav=document.getElementById('nav');const aberta=nav.classList.toggle('aberta');

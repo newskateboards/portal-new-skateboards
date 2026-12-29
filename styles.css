@@ -263,3 +263,6 @@ details{max-width:48rem;margin:.6rem auto}
 /* ícones sociais visíveis também em janela de PC menor (768–1023px) */
 @media(min-width:768px){.topo-lado{display:flex}}
 @media(min-width:768px) and (max-width:1023px){.topo-data{display:none}}
+
+.btn-cadastrar{background:var(--yellow);color:#0f1e3f;font-weight:900}
+.cadastro{scroll-margin-top:1rem}
