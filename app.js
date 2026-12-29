@@ -189,7 +189,7 @@ function paginaEnvie(){
   <li>Menor de idade só envia com autorização dos responsáveis.</li>
   <li>Nada de conteúdo ofensivo nem de se machucar de propósito pra aparecer: skate de verdade, com segurança.</li></ul></div>
   <article class="card"><div class="card-corpo"><h3>Manda seu vídeo</h3>
-  <form class="form" id="form-envie" action="https://formsubmit.co/newskateboards@muse.ai" method="POST" enctype="multipart/form-data">
+  <form class="form" id="form-envie" action="https://formsubmit.co/2dcecad32812f257c5c5c2d5255005e1" method="POST" enctype="multipart/form-data">
   <input type="hidden" name="_subject" value="[Portal] Envie sua manobra — vídeo novo">
   <input type="hidden" name="_template" value="table">
   <input type="hidden" name="_captcha" value="false">
