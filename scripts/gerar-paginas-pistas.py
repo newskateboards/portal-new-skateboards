@@ -106,7 +106,9 @@ EXTERNAS = {"sobre": "/sobre/", "manobras": "/manobras/", "resultados": "/result
 
 
 def cabecalho(titulo, descricao, canonical, og_image, schema):
+    grupo = '<span class="nav-grupo"><button type="button" class="nav-grupo-btn{ativa}" aria-haspopup="true">Aprenda <span aria-hidden="true">▾</span></button><span class="nav-sub"><a href="/manobras/">Manobras</a><a href="/guia-montar-skate/">Como montar seu skate</a><a href="/professores/">Professores</a></span></span>'.replace("{ativa}", "")
     nav = "".join(
+        grupo if r == "manobras" else
         f'<a href="{EXTERNAS[r]}">{n}</a>' if r in EXTERNAS else
         f'<a href="/#{r}"{" class=ativa" if r == "pistas" else ""}>{n}</a>' for r, n in NAV)
     return f"""<!DOCTYPE html>
@@ -130,7 +132,7 @@ def cabecalho(titulo, descricao, canonical, og_image, schema):
 <link rel="icon" href="/assets/logo-new.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&amp;family=Archivo+Black&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=20">
+<link rel="stylesheet" href="/styles.css?v=21">
 <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
 </head>
 <body>
@@ -168,7 +170,7 @@ def rodape():
     </div>
   </div>
 </footer>
-<script src="/i18n.js?v=5"></script>
+<script src="/i18n.js?v=7"></script>
 <script src="/live-topo.js?v=1"></script>
 <script src="/tempo.js?v=1"></script>
 </body>

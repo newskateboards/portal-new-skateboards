@@ -26,7 +26,8 @@ def esc(s):
 
 
 def cabecalho(titulo, descricao, canonical, schema, ativa=""):
-    nav = "".join(f'<a href="{u}"{" class=ativa" if r == ativa else ""}>{n}</a>' for r, n, u in NAV)
+    grupo = '<span class="nav-grupo"><button type="button" class="nav-grupo-btn{ativa}" aria-haspopup="true">Aprenda <span aria-hidden="true">▾</span></button><span class="nav-sub"><a href="/manobras/">Manobras</a><a href="/guia-montar-skate/">Como montar seu skate</a><a href="/professores/">Professores</a></span></span>'.replace("{ativa}", " ativa" if ativa in ("manobras", "guia-montar", "professores") else "")
+    nav = "".join(grupo if r == "manobras" else f'<a href="{u}"{" class=ativa" if r == ativa else ""}>{n}</a>' for r, n, u in NAV)
     return f"""<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -48,7 +49,7 @@ def cabecalho(titulo, descricao, canonical, schema, ativa=""):
 <link rel="icon" href="/assets/logo-new.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&amp;family=Archivo+Black&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=20">
+<link rel="stylesheet" href="/styles.css?v=21">
 <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
 </head>
 <body>
@@ -85,7 +86,7 @@ def rodape():
     </div>
   </div>
 </footer>
-<script src="/i18n.js?v=6"></script>
+<script src="/i18n.js?v=7"></script>
 <script src="/live-topo.js?v=1"></script>
 </body>
 </html>
@@ -321,10 +322,11 @@ def gerar_guia():
 <li>Capacete se for pra transição/bowl — e joelheira/cotoveleira pra quem está começando.</li>
 </ul>
 {faq_html(GUIA_FAQ)}
+<p>Quer aprender com quem sabe? Acha um <a href="/professores/">professor ou escolinha de skate</a> na sua cidade — aula encurta o caminho e evita a queda boba que desanima.</p>
 <p>Montou? Escolhe uma <a href="/pistas/">pista perto de você</a>, aprende o <a href="/manobras/ollie/">ollie</a> e <a href="/#envie">manda sua manobra pra New</a>. Tem loja? <a href="/#anuncie">Anuncia grátis no Portal</a>.</p>
 </article>"""
     gravar("/guia-montar-skate/",
-           cabecalho(titulo, desc, BASE + "/guia-montar-skate/", schema, "guia") + corpo + rodape())
+           cabecalho(titulo, desc, BASE + "/guia-montar-skate/", schema, "guia-montar") + corpo + rodape())
 
 
 # ---------------------------------------------------------------- resultados
@@ -437,7 +439,7 @@ ou tem escolinha, cadastra grátis e seja o primeiro da sua cidade aqui.</div>""
 <h2>Quer aprender sozinho primeiro?</h2>
 <p>Começa pelos <a href="/manobras/">tutoriais de manobras</a> na ordem certa, monta o skate certo no <a href="/guia-montar-skate/">guia de montagem</a> e acha uma <a href="/pistas/">pista perto de você</a> pra treinar.</p>
 </article>"""
-    gravar("/professores/", cabecalho(titulo, desc, BASE + "/professores/", schema) + corpo + rodape())
+    gravar("/professores/", cabecalho(titulo, desc, BASE + "/professores/", schema, "professores") + corpo + rodape())
 
 
 def main():

@@ -258,6 +258,9 @@ geradas por `scripts/gerar-paginas-conteudo.py` a partir de JSON em `data/`:
   `data/resultados.json` (mais recente primeiro, sem duplicar slug) e rodar
   `python3 scripts/gerar-paginas-conteudo.py && python3 scripts/gerar-sitemap.py`
   antes do push. Nunca inventar pódio/nota; sem nota oficial, omitir `nota`.
+- Navegação: menu principal tem submenu **Aprenda ▾** (Manobras, Como
+  montar seu skate, Professores) na home e nas páginas geradas — Marcos não
+  achou Professores só no rodapé (29/12). Não voltar Professores pra só rodapé.
 - `/professores/` — professores/escolinhas de `data/professores.json`
   (começou vazio, sem cadastro inventado). Cadastro real entra pelo
   formulário Anuncie (tipo professor/escolinha): conferir, acrescentar

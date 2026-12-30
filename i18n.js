@@ -615,7 +615,7 @@ Object.assign(I18N_EN,{
    Interface traduzida; texto editorial longo dos tutoriais/guia segue em PT,
    como as notícias (tradução torta espanta mais que ajuda). */
 Object.assign(I18N_ES,{
-'Manobras':'Trucos','Resultados':'Resultados','Como montar seu skate':'Cómo armar tu skate',
+'Aprenda':'Aprende','Manobras':'Trucos','Resultados':'Resultados','Como montar seu skate':'Cómo armar tu skate',
 'Professores e escolinhas':'Profesores y escuelas','Professores':'Profesores',
 'Aprenda skate':'Aprende skate','Tutoriais de manobras, guia de montagem, professores e resultados de campeonatos':'Tutoriales de trucos, guía de armado, profesores y resultados de campeonatos',
 'Tutorial':'Tutorial','Como fazer manobras':'Cómo hacer trucos',
@@ -637,10 +637,10 @@ Object.assign(I18N_ES,{
 'Achar uma pista pra treinar':'Encontrar una pista para entrenar',
 'Ver pódio completo ›':'Ver podio completo ›','Pódio':'Podio','Posição':'Posición','Skatista':'Skater','País':'País','Nota':'Nota',
 'Professor de skate':'Profesor de skate','Falar com o professor ›':'Hablar con el profesor ›',
-'Você dá aula de skate?':'¿Das clases de skate?','Quer aprender sozinho primeiro?':'¿Quieres aprender solo primero?',
+'Você dá aula de skate?':'¿Das clases de skate?','Dá aula de skate? Veja a página de':'¿Das clases de skate? Mira la página de','— é lá que seu cadastro aparece para quem quer aprender.':'— ahí aparece tu registro para quien quiere aprender.','Quer aprender sozinho primeiro?':'¿Quieres aprender solo primero?',
 });
 Object.assign(I18N_EN,{
-'Manobras':'Tricks','Resultados':'Results','Como montar seu skate':'How to build your skateboard',
+'Aprenda':'Learn','Manobras':'Tricks','Resultados':'Results','Como montar seu skate':'How to build your skateboard',
 'Professores e escolinhas':'Teachers and skate schools','Professores':'Teachers',
 'Aprenda skate':'Learn to skate','Tutoriais de manobras, guia de montagem, professores e resultados de campeonatos':'Trick tutorials, build guide, teachers and championship results',
 'Tutorial':'Tutorial','Como fazer manobras':'How to do tricks',
@@ -661,7 +661,7 @@ Object.assign(I18N_EN,{
 'Achar uma pista pra treinar':'Find a park to practice',
 'Ver pódio completo ›':'See full podium ›','Pódio':'Podium','Posição':'Position','Skatista':'Skater','País':'Country','Nota':'Score',
 'Professor de skate':'Skate teacher','Falar com o professor ›':'Talk to the teacher ›',
-'Você dá aula de skate?':'Do you teach skateboarding?','Quer aprender sozinho primeiro?':'Want to learn on your own first?',
+'Você dá aula de skate?':'Do you teach skateboarding?','Dá aula de skate? Veja a página de':'Do you teach skateboarding? See the','— é lá que seu cadastro aparece para quem quer aprender.':'page — that is where your listing shows up for people who want to learn.','Quer aprender sozinho primeiro?':'Want to learn on your own first?',
 });
 /* ===== catálogo de manobras expandido (29/12/2026) ===== */
 Object.assign(I18N_ES,{

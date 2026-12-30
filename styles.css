@@ -458,3 +458,22 @@ html[lang="pt-BR"] .aviso-idioma{display:none}
 .tempo-icone{font-size:1.5rem}
 .tempo-veredito{font-weight:800;margin:.8rem 0 .2rem}
 .tempo-carregando{color:var(--dim);font-weight:700}
+
+/* menu Aprenda: Manobras + Como montar + Professores (visibilidade 29/12) */
+.nav-grupo{position:relative;display:inline-flex}
+.nav-grupo-btn{background:none;border:0;cursor:pointer;color:#fff;font:inherit;font-weight:800;text-transform:uppercase;font-size:.78rem;padding:.8rem .55rem}
+.nav-grupo-btn.ativa{background:var(--yellow);color:var(--navy)}
+.nav-sub{position:absolute;top:100%;left:50%;transform:translate(-50%,.4rem);min-width:16rem;background:var(--navy);border-top:4px solid var(--yellow);box-shadow:0 18px 40px rgba(0,0,0,.55);display:grid;opacity:0;visibility:hidden;transition:opacity .15s ease,transform .15s ease,visibility .15s;z-index:40}
+.nav-grupo:hover .nav-sub,.nav-grupo:focus-within .nav-sub{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.nav-sub a{text-align:left;white-space:nowrap;border-bottom:1px solid rgba(255,255,255,.12)}
+.nav-sub a:last-child{border-bottom:0}
+.nav-sub a:hover,.nav-sub a:focus-visible{background:rgba(255,255,255,.1);color:var(--yellow)}
+@media(max-width:767px){
+  .nav-pagina .nav-sub{left:0;transform:translateY(.4rem)}
+  .nav-pagina .nav-grupo:hover .nav-sub,.nav-pagina .nav-grupo:focus-within .nav-sub{transform:translateY(0)}
+  .nav.aberta .nav-grupo{grid-column:1/-1;display:grid}
+  .nav.aberta .nav-grupo-btn{background:rgba(255,255,255,.1);border-radius:4px;min-height:44px}
+  .nav.aberta .nav-sub{position:static;transform:none;opacity:1;visibility:visible;box-shadow:none;min-width:0;grid-template-columns:repeat(3,1fr)}
+  .nav.aberta .nav-sub a{white-space:normal;font-size:.72rem;padding:.65rem .3rem;text-align:center;border-bottom:0}
+}
+@media(prefers-reduced-motion:reduce){.nav-sub{transition:none}}
