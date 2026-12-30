@@ -27,13 +27,12 @@ async function carregar(){
   DADOS={noticias,pistas,lojas,eventos}; return DADOS;
 }
 function titulo(t,sub){return `<div class="titulo-secao"><h2>${esc(t)}</h2><div class="regua"></div>${sub?`<p>${esc(sub)}</p>`:''}</div>`}
-// Sem foto real da fonte, a matéria tem capa editorial única (scripts/gerar-capa-noticia.py).
-// NUNCA fallback genérico repetido (bug 30/12): sem imageUrl, bloco tipográfico da matéria.
+// Notícia de portal usa FOTO REAL do assunto/local/modalidade (Marcos 30/12:
+// capa tipográfica/editorial proibida). O adicionar-noticia.py exige foto
+// real única com crédito; sem foto utilizável, a notícia não publica.
 function temFotoNoticia(n){return n.imageUrl&&!n.imageUrl.startsWith('./blobs/')&&!n.imageUrl.includes('hero-skatepark')}
 function fotoNoticia(n){return temFotoNoticia(n)?n.imageUrl:null}
-function capaTipografica(n){return `<div class="foto capa-tipografica" role="img" aria-label="${esc(n.title)}"><span class="capa-cat">${esc(n.category)}</span><strong>${esc(n.title)}</strong><small>Portal New Skateboards</small></div>`}
-function ehCapaEditorial(n){return (n.imageCredit||'').startsWith('Capa editorial')}
-function imagemNoticia(n){return temFotoNoticia(n)?`<img class="foto${ehCapaEditorial(n)?' foto-capa':''}" src="${esc(n.imageUrl)}" alt="${esc(n.title)}" loading="lazy" style="object-position:${esc(n.imagePosition||'50% 50%')}">`:capaTipografica(n)}
+function imagemNoticia(n){return temFotoNoticia(n)?`<img class="foto" src="${esc(n.imageUrl)}" alt="${esc(n.title)}" loading="lazy" style="object-position:${esc(n.imagePosition||'50% 50%')}">`:''}
 // Data exibida = entrada no Portal (addedAt), nunca a data da fonte:
 // notícia que entrou hoje não pode parecer velha (print do Marcos 30/12).
 const MESES_LONGOS=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
@@ -48,7 +47,7 @@ function dataEntradaNoticia(n){
   if(dias===1) return `Ontem, ${rotulo}`;
   return rotulo;
 }
-function creditoNoticia(n){const cred=n.imageCredit||n.sourceName;const rotulo=!temFotoNoticia(n)||cred.startsWith('Capa editorial')?esc(cred):cred==='Foto ilustrativa'?'Foto ilustrativa':'Foto: '+esc(cred);return `${rotulo} · Fonte: ${esc(n.sourceName)}`}
+function creditoNoticia(n){const cred=n.imageCredit||n.sourceName;return `Foto: ${esc(cred)} · Fonte: ${esc(n.sourceName)}`}
 function cardNoticia(n,destaque){
   return `<article class="card ${destaque?'destaque':''}"><a href="#noticia/${n.id}">${imagemNoticia(n)}</a>
   <div class="card-corpo"><span class="linha-meta">${destaque?'<span class="badge">Destaque</span>':''}<span class="categoria">${esc(n.category)}</span><span class="data">🕐 ${esc(dataEntradaNoticia(n))}</span></span>

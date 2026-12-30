@@ -57,27 +57,20 @@ Na rotina de hora em hora, em vez de sincronizar com o Marcos:
    mesmo se a fonte publicou dias antes (`publishedAt`/`publishedLabel` são a
    data da FONTE e não mandam nem na ordem nem na data exibida no card).
    O front busca `noticias.json` com `cache:'no-cache'` (revalida ETag).
-3. Foto OBRIGATÓRIA e ÚNICA por matéria (bug 30/12: 3 notícias sem imagem
-   caíram na foto genérica repetida do hero — proibido). Tentar foto real da
-   fonte oficial (og:image/imprensa) baixada para `assets/news/`, campo
-   `imageUrl` + `imageCredit` da fonte. Sem foto real utilizável — ou foto
-   da fonte de outro esporte/assunto — gerar capa editorial única:
-   `python3 scripts/gerar-capa-noticia.py --chamada-curta "CHAMADA CURTA" --titulo "<título da matéria>" --categoria Cena --tema "Cidade · tema" --saida assets/news/noticia-<id>.jpg`
-   CAPA (correção 30/12, print do Marcos): a capa NUNCA repete o título da
-   matéria — chamada curta de no máximo 42 caracteres/5 palavras + categoria
-   + cidade/tema, canvas 1600x1000 com área segura de 110px, personagem
-   inteiro/base no rodapé. O gerador REJEITA chamada longa ou igual ao
-   título. SEM personagem em capa de notícia (Marcos 30/12: jornalismo é
-   foto real da fonte ou tipografia limpa; personagem fica em vídeos/
-   Sobre/apresentação). O front exibe capa editorial com `object-fit:contain`
-   (`.foto-capa`): aparece inteira em qualquer card, sem corte.
+3. Foto REAL OBRIGATÓRIA e ÚNICA por matéria (Marcos 30/12: notícia de
+   portal usa foto real — capa tipográfica/editorial PROIBIDA, personagem
+   em capa de notícia também não). Foto do assunto/local/modalidade da
+   matéria, da fonte oficial/imprensa (og:image, prefeitura, organizador),
+   baixada para `assets/news/`, conferida visualmente (nada de foto de
+   outro esporte/assunto — ex.: vôlei ou BMX em matéria de skate) e
+   `imageCredit` completo (fotógrafo/fonte). Sem foto real utilizável, a
+   notícia NÃO publica: espera até achar foto. Qualidade acima de
+   quantidade. O `adicionar-noticia.py` rejeita imageUrl
+   vazio/inexistente/genérico/repetido (caminho e conteúdo) e crédito
+   vazio/genérico/de capa editorial. O front não tem fallback tipográfico.
    DATA EXIBIDA = entrada no Portal (`addedAt`, "Hoje/Ontem, …"), nunca a
    data da fonte; `publishedLabel` só aparece dentro da matéria como
    "publicada na fonte em …".
-   com `imageCredit: "Capa editorial New Skateboards"`. O
-   `adicionar-noticia.py` rejeita imageUrl vazio/inexistente/genérico/
-   repetido de outra matéria e crédito vazio. O front não tem mais fallback
-   genérico: sem imageUrl mostra bloco tipográfico da própria matéria.
 4. `python3 scripts/gerar-sitemap.py https://<usuario>.github.io/portal-new-skateboards`
 5. Publicar: `git add -A && git commit -m "Notícia: <título>" && git push`.
    O GitHub Pages atualiza sozinho em ~1 minuto. Nenhuma ação do Marcos.

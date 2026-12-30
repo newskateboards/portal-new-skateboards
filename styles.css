@@ -63,8 +63,6 @@ input,select,textarea{width:100%;max-width:100%;padding:.8rem;border:1px solid v
 @media(min-width:1024px){.grade-3{grid-template-columns:repeat(3,1fr)}.grade-4{grid-template-columns:repeat(4,1fr)}}
 .card{background:var(--surface);border-radius:var(--radius);box-shadow:0 1px 3px #0f1e3f22;overflow:hidden;display:flex;flex-direction:column;height:100%}
 .card .foto{aspect-ratio:16/10;object-fit:cover;width:100%;background:var(--navy)}
-/* capa editorial aparece INTEIRA em qualquer proporção — nunca cortada */
-.card .foto-capa,.artigo .foto-capa{object-fit:contain;background:#0f1e3f}
 .card-corpo{padding:1rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
 .card-corpo .btn{margin-top:auto}
 .categoria{color:var(--red);text-transform:uppercase;font-weight:900;font-size:.75rem;letter-spacing:.06em}
@@ -495,7 +493,3 @@ html[lang="pt-BR"] .aviso-idioma{display:none}
 .rodape-nav{gap:.8rem}
 .rodape-grupo a{font-size:.92rem}
 @media(max-width:767px){.nav-pagina>.nav-cta,.nav.aberta .nav-cta{grid-column:1/-1}}
-.capa-tipografica{display:flex;flex-direction:column;justify-content:center;gap:.6rem;background:linear-gradient(135deg,var(--navy) 60%,#1c5fc4);color:#f5c400;padding:1.2rem;border-bottom:8px solid #d8262c}
-.capa-tipografica .capa-cat{align-self:flex-start;background:#f5c400;color:var(--navy);font-weight:800;border-radius:999px;padding:.15rem .8rem;text-transform:uppercase;font-size:.8rem}
-.capa-tipografica strong{font-size:clamp(1.2rem,3vw,2rem);line-height:1.15;text-transform:uppercase}
-.capa-tipografica small{color:#fff;text-transform:uppercase;letter-spacing:.08em}

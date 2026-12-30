@@ -17,15 +17,16 @@ Regras (as mesmas do portal atual):
 - Dedupe: URL normalizada (sem utm/fbclid/gclid/âncora/barra final) e título
   igual/parecido com matéria já publicada = não entra (exit 2, nada muda).
 - Antigas NUNCA são apagadas; arquivo com teto de 120 matérias.
-- Foto OBRIGATÓRIA e ÚNICA (bug 30/12: imagem genérica repetida): tentar
-  foto real da fonte oficial (og:image/imprensa) baixada para assets/news/
-  com imageCredit da fonte. Sem foto real utilizável (ou foto de outro
-  esporte/assunto), gerar capa editorial única com
-  scripts/gerar-capa-noticia.py e imageCredit "Capa editorial New
-  Skateboards". Este script REJEITA: imageUrl vazio, arquivo inexistente,
-  hero genérico, imagem já usada por outra matéria e crédito vazio.
+- Foto REAL OBRIGATÓRIA e ÚNICA (Marcos 30/12: notícia de portal usa foto
+  real; capa tipográfica/editorial PROIBIDA): foto do assunto/local/
+  modalidade da matéria, da fonte oficial/imprensa, baixada para
+  assets/news/ com imageCredit completo (fotógrafo/fonte). Sem foto real
+  utilizável, a notícia NÃO publica — espera até achar foto. Qualidade
+  acima de quantidade. Este script REJEITA: imageUrl vazio, arquivo
+  inexistente, hero genérico, imagem já usada por outra matéria, crédito
+  vazio/genérico e crédito de capa editorial.
 """
-import json, re, sys, unicodedata
+import hashlib, json, re, sys, unicodedata
 from datetime import datetime
 from zoneinfo import ZoneInfo
 from pathlib import Path
@@ -67,17 +68,24 @@ def main():
     # Trava de imagem: única, existente, creditada — nunca genérica/repetida.
     img = (nova.get("imageUrl") or "").strip()
     if not img:
-        print("ERRO: imageUrl vazio. Baixe a foto real da fonte ou gere capa "
-              "única com scripts/gerar-capa-noticia.py. Nada mudou."); return 1
+        print("ERRO: imageUrl vazio. Notícia só publica com foto real do "
+              "assunto; sem foto utilizável, não publica. Nada mudou."); return 1
     if "hero-skatepark" in img or img.startswith("./blobs/"):
         print("ERRO: imagem genérica proibida. Nada mudou."); return 1
     if not (RAIZ / img).exists():
         print(f"ERRO: arquivo de imagem não existe: {img}. Nada mudou."); return 1
     if any((a.get("imageUrl") or "") == img for a in arquivo):
         print(f"ERRO: imagem já usada por outra matéria: {img}. Nada mudou."); return 1
-    if not (nova.get("imageCredit") or "").strip():
-        print("ERRO: imageCredit vazio (fonte da foto ou 'Capa editorial "
-              "New Skateboards'). Nada mudou."); return 1
+    hash_nova = hashlib.md5((RAIZ / img).read_bytes()).hexdigest()
+    for antiga in arquivo:
+        caminho = RAIZ / (antiga.get("imageUrl") or "")
+        if caminho.exists() and hashlib.md5(caminho.read_bytes()).hexdigest() == hash_nova:
+            print(f"ERRO: mesma foto já usada na matéria id {antiga.get('id')}. Nada mudou."); return 1
+    credito = (nova.get("imageCredit") or "").strip()
+    if not credito or credito.lower().startswith("capa editorial") or credito == "Foto ilustrativa":
+        print("ERRO: imageCredit precisa ser o crédito real da foto "
+              "(fotógrafo/fonte). Capa editorial e crédito genérico são "
+              "proibidos. Nada mudou."); return 1
     nova["id"] = max((n.get("id", 0) for n in arquivo), default=0) + 1
     nova.setdefault("publishedLabel", None)
     meses = {"janeiro":1,"fevereiro":2,"março":3,"abril":4,"maio":5,"junho":6,
