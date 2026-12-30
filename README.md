@@ -56,9 +56,16 @@ Na rotina de hora em hora, em vez de sincronizar com o Marcos:
    no Portal) e a lista ordena por ele — notícia nova fica sempre no topo,
    mesmo se a fonte publicou dias antes (`publishedAt` é só a data exibida).
    O front busca `noticias.json` com `cache:'no-cache'` (revalida ETag).
-3. Foto: baixar a og:image da fonte para `assets/news/` e referenciar no
-   campo `imageUrl` (crédito da fonte aparece no card/matéria). Sem foto
-   verificável, `imageUrl: null` (o site mostra foto ilustrativa identificada).
+3. Foto OBRIGATÓRIA e ÚNICA por matéria (bug 30/12: 3 notícias sem imagem
+   caíram na foto genérica repetida do hero — proibido). Tentar foto real da
+   fonte oficial (og:image/imprensa) baixada para `assets/news/`, campo
+   `imageUrl` + `imageCredit` da fonte. Sem foto real utilizável — ou foto
+   da fonte de outro esporte/assunto — gerar capa editorial única:
+   `python3 scripts/gerar-capa-noticia.py --titulo "..." --categoria Cena --chamada "Cidade · tema" --saida assets/news/noticia-<id>.jpg`
+   com `imageCredit: "Capa editorial New Skateboards"`. O
+   `adicionar-noticia.py` rejeita imageUrl vazio/inexistente/genérico/
+   repetido de outra matéria e crédito vazio. O front não tem mais fallback
+   genérico: sem imageUrl mostra bloco tipográfico da própria matéria.
 4. `python3 scripts/gerar-sitemap.py https://<usuario>.github.io/portal-new-skateboards`
 5. Publicar: `git add -A && git commit -m "Notícia: <título>" && git push`.
    O GitHub Pages atualiza sozinho em ~1 minuto. Nenhuma ação do Marcos.

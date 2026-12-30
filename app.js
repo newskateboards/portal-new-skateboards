@@ -27,10 +27,15 @@ async function carregar(){
   DADOS={noticias,pistas,lojas,eventos}; return DADOS;
 }
 function titulo(t,sub){return `<div class="titulo-secao"><h2>${esc(t)}</h2><div class="regua"></div>${sub?`<p>${esc(sub)}</p>`:''}</div>`}
-function fotoNoticia(n){return n.imageUrl&&!n.imageUrl.startsWith('./blobs/')?n.imageUrl:'assets/hero-skatepark.jpg'}
-function creditoNoticia(n){const cred=n.imageCredit||n.sourceName;return `${cred==='Foto ilustrativa'?'Foto ilustrativa':'Foto: '+esc(cred)} · Fonte: ${esc(n.sourceName)}`}
+// Sem foto real da fonte, a matéria tem capa editorial única (scripts/gerar-capa-noticia.py).
+// NUNCA fallback genérico repetido (bug 30/12): sem imageUrl, bloco tipográfico da matéria.
+function temFotoNoticia(n){return n.imageUrl&&!n.imageUrl.startsWith('./blobs/')&&!n.imageUrl.includes('hero-skatepark')}
+function fotoNoticia(n){return temFotoNoticia(n)?n.imageUrl:null}
+function capaTipografica(n){return `<div class="foto capa-tipografica" role="img" aria-label="${esc(n.title)}"><span class="capa-cat">${esc(n.category)}</span><strong>${esc(n.title)}</strong><small>Portal New Skateboards</small></div>`}
+function imagemNoticia(n){return temFotoNoticia(n)?`<img class="foto" src="${esc(n.imageUrl)}" alt="${esc(n.title)}" loading="lazy" style="object-position:${esc(n.imagePosition||'50% 50%')}">`:capaTipografica(n)}
+function creditoNoticia(n){const cred=n.imageCredit||n.sourceName;const rotulo=!temFotoNoticia(n)||cred.startsWith('Capa editorial')?esc(cred):cred==='Foto ilustrativa'?'Foto ilustrativa':'Foto: '+esc(cred);return `${rotulo} · Fonte: ${esc(n.sourceName)}`}
 function cardNoticia(n,destaque){
-  return `<article class="card ${destaque?'destaque':''}"><a href="#noticia/${n.id}"><img class="foto" src="${esc(fotoNoticia(n))}" alt="${esc(n.title)}" loading="lazy" style="object-position:${esc(n.imagePosition||'50% 50%')}"></a>
+  return `<article class="card ${destaque?'destaque':''}"><a href="#noticia/${n.id}">${imagemNoticia(n)}</a>
   <div class="card-corpo"><span class="linha-meta">${destaque?'<span class="badge">Destaque</span>':''}<span class="categoria">${esc(n.category)}</span><span class="data">🕐 ${esc(n.publishedLabel||'Arquivo do Portal')}</span></span>
   <h3><a href="#noticia/${n.id}">${esc(n.title)}</a></h3><p class="resumo">${esc(n.summary)}</p>
   <p class="credito">${creditoNoticia(n)}</p><p class="btn-centro"><a class="btn" href="#noticia/${n.id}">Leia mais${destaque?' ›':''}</a></p></div></article>`;
@@ -162,7 +167,7 @@ async function paginaMateria(id){
   <p class="data">🕐 ${esc(n.publishedLabel||'Arquivo do Portal')}</p><p class="data">Fonte: ${esc(n.sourceName)}</p>
   <p class="aviso-idioma">As notícias são publicadas em português, a língua da cena brasileira. A interface do Portal está no seu idioma.</p>
   <h1>${esc(n.title)}</h1><p class="resumo"><strong>${esc(n.summary)}</strong></p>
-  <img class="foto" src="${esc(fotoNoticia(n))}" alt="${esc(n.title)}" style="object-position:${esc(n.imagePosition||'50% 50%')}"><p class="credito">${creditoNoticia(n)}</p>
+  ${imagemNoticia(n)}<p class="credito">${creditoNoticia(n)}</p>
   ${corpo}
   <div class="caixa-fonte"><p>Matéria do Portal New Skateboards, apurada a partir de ${esc(n.sourceName)}.</p>
   <a class="btn" href="${esc(n.sourceUrl)}" target="_blank" rel="noopener">Ver na fonte</a></div>

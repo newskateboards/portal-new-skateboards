@@ -17,8 +17,13 @@ Regras (as mesmas do portal atual):
 - Dedupe: URL normalizada (sem utm/fbclid/gclid/âncora/barra final) e título
   igual/parecido com matéria já publicada = não entra (exit 2, nada muda).
 - Antigas NUNCA são apagadas; arquivo com teto de 120 matérias.
-- Foto: baixar a og:image da fonte para assets/news/ e creditar a fonte;
-  sem foto verificável, imageUrl null (o site mostra foto ilustrativa).
+- Foto OBRIGATÓRIA e ÚNICA (bug 30/12: imagem genérica repetida): tentar
+  foto real da fonte oficial (og:image/imprensa) baixada para assets/news/
+  com imageCredit da fonte. Sem foto real utilizável (ou foto de outro
+  esporte/assunto), gerar capa editorial única com
+  scripts/gerar-capa-noticia.py e imageCredit "Capa editorial New
+  Skateboards". Este script REJEITA: imageUrl vazio, arquivo inexistente,
+  hero genérico, imagem já usada por outra matéria e crédito vazio.
 """
 import json, re, sys, unicodedata
 from datetime import datetime
@@ -59,9 +64,22 @@ def main():
         if normalizar_url(antiga.get("sourceUrl")) == url or mesma_historia(antiga.get("title"), nova["title"]):
             print(f"DUPLICADA: história já publicada (id {antiga.get('id')}: {antiga.get('title')}). Nada mudou.")
             return 2
+    # Trava de imagem: única, existente, creditada — nunca genérica/repetida.
+    img = (nova.get("imageUrl") or "").strip()
+    if not img:
+        print("ERRO: imageUrl vazio. Baixe a foto real da fonte ou gere capa "
+              "única com scripts/gerar-capa-noticia.py. Nada mudou."); return 1
+    if "hero-skatepark" in img or img.startswith("./blobs/"):
+        print("ERRO: imagem genérica proibida. Nada mudou."); return 1
+    if not (RAIZ / img).exists():
+        print(f"ERRO: arquivo de imagem não existe: {img}. Nada mudou."); return 1
+    if any((a.get("imageUrl") or "") == img for a in arquivo):
+        print(f"ERRO: imagem já usada por outra matéria: {img}. Nada mudou."); return 1
+    if not (nova.get("imageCredit") or "").strip():
+        print("ERRO: imageCredit vazio (fonte da foto ou 'Capa editorial "
+              "New Skateboards'). Nada mudou."); return 1
     nova["id"] = max((n.get("id", 0) for n in arquivo), default=0) + 1
     nova.setdefault("publishedLabel", None)
-    nova.setdefault("imageUrl", None)
     meses = {"janeiro":1,"fevereiro":2,"março":3,"abril":4,"maio":5,"junho":6,
              "julho":7,"agosto":8,"setembro":9,"outubro":10,"novembro":11,"dezembro":12}
     m = re.match(r"(\d+) de (\w+) de (\d+)", nova.get("publishedLabel") or "")

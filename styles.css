@@ -493,3 +493,7 @@ html[lang="pt-BR"] .aviso-idioma{display:none}
 .rodape-nav{gap:.8rem}
 .rodape-grupo a{font-size:.92rem}
 @media(max-width:767px){.nav-pagina>.nav-cta,.nav.aberta .nav-cta{grid-column:1/-1}}
+.capa-tipografica{display:flex;flex-direction:column;justify-content:center;gap:.6rem;background:linear-gradient(135deg,var(--navy) 60%,#1c5fc4);color:#f5c400;padding:1.2rem;border-bottom:8px solid #d8262c}
+.capa-tipografica .capa-cat{align-self:flex-start;background:#f5c400;color:var(--navy);font-weight:800;border-radius:999px;padding:.15rem .8rem;text-transform:uppercase;font-size:.8rem}
+.capa-tipografica strong{font-size:clamp(1.2rem,3vw,2rem);line-height:1.15;text-transform:uppercase}
+.capa-tipografica small{color:#fff;text-transform:uppercase;letter-spacing:.08em}
