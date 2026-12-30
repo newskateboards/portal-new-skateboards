@@ -394,3 +394,32 @@ html[lang="pt-BR"] .aviso-idioma{display:none}
 @media(prefers-reduced-motion:reduce){
   .live-topo.estado-ao-vivo,.live-topo.estado-ao-vivo .live-ponto,.badge-live{animation:none}
 }
+
+/* ===== logo do cabeçalho animado (ideia do Marcos, 29/12) =====
+   Arte real intacta: nada de deformar/redesenhar/trocar cor.
+   Só entrada suave ao carregar, brilho varrendo de tempos em tempos
+   e hover discreto no desktop. CSS puro, sem layout shift. */
+.logo-brilho{position:relative;display:block;width:fit-content;max-width:100%;
+  margin:0 auto;overflow:hidden;line-height:0}
+.logo-brilho::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.20) 50%,transparent 62%);
+  transform:translateX(-130%) skewX(-14deg);
+  animation:logo-brilho 9s ease-in-out 1.6s infinite;will-change:transform}
+@keyframes logo-brilho{
+  0%{transform:translateX(-130%) skewX(-14deg)}
+  11%,100%{transform:translateX(130%) skewX(-14deg)}
+}
+.logo{animation:logo-entrada .7s ease-out both;transition:transform .35s ease,filter .35s ease}
+@keyframes logo-entrada{
+  from{opacity:0;transform:translateY(-6px) scale(.985)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+@media(hover:hover) and (pointer:fine){
+  .logo-wrap:hover .logo{transform:scale(1.02);filter:brightness(1.07)}
+}
+.logo-wrap:focus-visible{outline:2px solid var(--yellow);outline-offset:3px;border-radius:6px}
+@media(prefers-reduced-motion:reduce){
+  .logo{animation:none;transition:none}
+  .logo-brilho::after{animation:none;display:none}
+  .logo-wrap:hover .logo{transform:none;filter:none}
+}
