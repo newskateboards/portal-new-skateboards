@@ -296,3 +296,15 @@ Regenerar tudo após mexer nos JSON: `python3 scripts/gerar-paginas-conteudo.py
 && python3 scripts/gerar-paginas-pistas.py && python3 scripts/gerar-paginas-eventos.py
 && python3 scripts/gerar-sitemap.py`. Interface nova traduzida em `i18n.js`
 (ES/EN); texto editorial longo segue em PT, como as notícias.
+
+## Publicação (atualizado 30/12/2026)
+
+Domínio oficial: https://portalnewskate.com.br (HTTPS forçado, CNAME no repo).
+Deploy atual: GitHub Pages legacy (branch main, raiz). Em 30/12/2026 os builds
+legacy travaram em fila (runs cancelados/pendentes desde ~15h); migração para
+GitHub Actions preparada em `.github/workflows/pages.yml` (upload-pages-artifact
++ deploy-pages, rsync excluindo .git/.github/qc), mas o token gh desta máquina
+só tem escopo `repo` — falta escopo `workflow` para publicar o arquivo do
+workflow. Após `gh auth refresh -s workflow` (código no navegador), commitar o
+workflow, mudar Pages build_type para `workflow` mantendo cname/https_enforced
+e acompanhar o run até success. Até lá, não disparar builds em rajada.
