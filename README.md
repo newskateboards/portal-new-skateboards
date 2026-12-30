@@ -54,14 +54,26 @@ Na rotina de hora em hora, em vez de sincronizar com o Marcos:
    antigas e aplica o teto de 120 matérias. Exit 2 = duplicada, nada muda.
    ORDEM (bug corrigido 30/12): o script grava `addedAt` (instante de entrada
    no Portal) e a lista ordena por ele — notícia nova fica sempre no topo,
-   mesmo se a fonte publicou dias antes (`publishedAt` é só a data exibida).
+   mesmo se a fonte publicou dias antes (`publishedAt`/`publishedLabel` são a
+   data da FONTE e não mandam nem na ordem nem na data exibida no card).
    O front busca `noticias.json` com `cache:'no-cache'` (revalida ETag).
 3. Foto OBRIGATÓRIA e ÚNICA por matéria (bug 30/12: 3 notícias sem imagem
    caíram na foto genérica repetida do hero — proibido). Tentar foto real da
    fonte oficial (og:image/imprensa) baixada para `assets/news/`, campo
    `imageUrl` + `imageCredit` da fonte. Sem foto real utilizável — ou foto
    da fonte de outro esporte/assunto — gerar capa editorial única:
-   `python3 scripts/gerar-capa-noticia.py --titulo "..." --categoria Cena --chamada "Cidade · tema" --saida assets/news/noticia-<id>.jpg`
+   `python3 scripts/gerar-capa-noticia.py --chamada-curta "CHAMADA CURTA" --titulo "<título da matéria>" --categoria Cena --tema "Cidade · tema" --saida assets/news/noticia-<id>.jpg`
+   CAPA (correção 30/12, print do Marcos): a capa NUNCA repete o título da
+   matéria — chamada curta de no máximo 42 caracteres/5 palavras + categoria
+   + cidade/tema, canvas 1600x1000 com área segura de 110px, personagem
+   inteiro/base no rodapé. O gerador REJEITA chamada longa ou igual ao
+   título. SEM personagem em capa de notícia (Marcos 30/12: jornalismo é
+   foto real da fonte ou tipografia limpa; personagem fica em vídeos/
+   Sobre/apresentação). O front exibe capa editorial com `object-fit:contain`
+   (`.foto-capa`): aparece inteira em qualquer card, sem corte.
+   DATA EXIBIDA = entrada no Portal (`addedAt`, "Hoje/Ontem, …"), nunca a
+   data da fonte; `publishedLabel` só aparece dentro da matéria como
+   "publicada na fonte em …".
    com `imageCredit: "Capa editorial New Skateboards"`. O
    `adicionar-noticia.py` rejeita imageUrl vazio/inexistente/genérico/
    repetido de outra matéria e crédito vazio. O front não tem mais fallback

@@ -32,11 +32,26 @@ function titulo(t,sub){return `<div class="titulo-secao"><h2>${esc(t)}</h2><div 
 function temFotoNoticia(n){return n.imageUrl&&!n.imageUrl.startsWith('./blobs/')&&!n.imageUrl.includes('hero-skatepark')}
 function fotoNoticia(n){return temFotoNoticia(n)?n.imageUrl:null}
 function capaTipografica(n){return `<div class="foto capa-tipografica" role="img" aria-label="${esc(n.title)}"><span class="capa-cat">${esc(n.category)}</span><strong>${esc(n.title)}</strong><small>Portal New Skateboards</small></div>`}
-function imagemNoticia(n){return temFotoNoticia(n)?`<img class="foto" src="${esc(n.imageUrl)}" alt="${esc(n.title)}" loading="lazy" style="object-position:${esc(n.imagePosition||'50% 50%')}">`:capaTipografica(n)}
+function ehCapaEditorial(n){return (n.imageCredit||'').startsWith('Capa editorial')}
+function imagemNoticia(n){return temFotoNoticia(n)?`<img class="foto${ehCapaEditorial(n)?' foto-capa':''}" src="${esc(n.imageUrl)}" alt="${esc(n.title)}" loading="lazy" style="object-position:${esc(n.imagePosition||'50% 50%')}">`:capaTipografica(n)}
+// Data exibida = entrada no Portal (addedAt), nunca a data da fonte:
+// notícia que entrou hoje não pode parecer velha (print do Marcos 30/12).
+const MESES_LONGOS=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+function dataEntradaNoticia(n){
+  const m=String(n.addedAt||'').match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if(!m) return n.publishedLabel||'Arquivo do Portal';
+  const entrada=new Date(+m[1],+m[2]-1,+m[3]);
+  const hoje=new Date(); hoje.setHours(0,0,0,0);
+  const dias=Math.round((hoje-entrada)/86400000);
+  const rotulo=`${+m[3]} de ${MESES_LONGOS[+m[2]-1]} de ${m[1]}`;
+  if(dias===0) return `Hoje, ${rotulo}`;
+  if(dias===1) return `Ontem, ${rotulo}`;
+  return rotulo;
+}
 function creditoNoticia(n){const cred=n.imageCredit||n.sourceName;const rotulo=!temFotoNoticia(n)||cred.startsWith('Capa editorial')?esc(cred):cred==='Foto ilustrativa'?'Foto ilustrativa':'Foto: '+esc(cred);return `${rotulo} · Fonte: ${esc(n.sourceName)}`}
 function cardNoticia(n,destaque){
   return `<article class="card ${destaque?'destaque':''}"><a href="#noticia/${n.id}">${imagemNoticia(n)}</a>
-  <div class="card-corpo"><span class="linha-meta">${destaque?'<span class="badge">Destaque</span>':''}<span class="categoria">${esc(n.category)}</span><span class="data">🕐 ${esc(n.publishedLabel||'Arquivo do Portal')}</span></span>
+  <div class="card-corpo"><span class="linha-meta">${destaque?'<span class="badge">Destaque</span>':''}<span class="categoria">${esc(n.category)}</span><span class="data">🕐 ${esc(dataEntradaNoticia(n))}</span></span>
   <h3><a href="#noticia/${n.id}">${esc(n.title)}</a></h3><p class="resumo">${esc(n.summary)}</p>
   <p class="credito">${creditoNoticia(n)}</p><p class="btn-centro"><a class="btn" href="#noticia/${n.id}">Leia mais${destaque?' ›':''}</a></p></div></article>`;
 }
@@ -164,7 +179,7 @@ async function paginaMateria(id){
   const corpo=(n.body||n.summary).split(/\n\s*\n/).map(p=>`<p>${esc(p)}</p>`).join('');
   return `<article class="artigo"><p class="data"><a href="#inicio">Início</a> › <a href="#noticias">Notícias</a> › ${esc(n.category)}</p>
   <p><a href="#noticias">← Voltar</a></p><span class="badge">${esc(n.category)}</span>
-  <p class="data">🕐 ${esc(n.publishedLabel||'Arquivo do Portal')}</p><p class="data">Fonte: ${esc(n.sourceName)}</p>
+  <p class="data">🕐 Publicado no Portal: ${esc(dataEntradaNoticia(n))}</p><p class="data">Fonte: ${esc(n.sourceName)}${n.publishedLabel?` · publicada na fonte em ${esc(n.publishedLabel)}`:''}</p>
   <p class="aviso-idioma">As notícias são publicadas em português, a língua da cena brasileira. A interface do Portal está no seu idioma.</p>
   <h1>${esc(n.title)}</h1><p class="resumo"><strong>${esc(n.summary)}</strong></p>
   ${imagemNoticia(n)}<p class="credito">${creditoNoticia(n)}</p>
