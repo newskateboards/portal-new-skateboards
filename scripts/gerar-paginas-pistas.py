@@ -100,11 +100,12 @@ PREP_UF = {"AC": "No", "AL": "Em", "AP": "No", "AM": "No", "BA": "Na", "CE": "No
 NAV = [("inicio", "Início"), ("pistas", "Mapa das pistas"), ("noticias", "Notícias"),
        ("eventos", "Próximos eventos"), ("lojas", "Lojas"), ("guia", "Guia"),
        ("videos", "Vídeos"), ("envie", "Envie sua manobra"), ("anuncie", "Anuncie no Portal"),
-       ("contato", "Contato")]
+       ("sobre", "Sobre"), ("contato", "Contato")]
 
 
 def cabecalho(titulo, descricao, canonical, og_image, schema):
     nav = "".join(
+        f'<a href="/sobre/">{n}</a>' if r == "sobre" else
         f'<a href="/#{r}"{" class=ativa" if r == "pistas" else ""}>{n}</a>' for r, n in NAV)
     return f"""<!DOCTYPE html>
 <html lang="pt-BR">
@@ -146,7 +147,8 @@ def cabecalho(titulo, descricao, canonical, og_image, schema):
 
 
 def rodape():
-    nav = "".join(f'<p><a href="/#{r}">{n}</a></p>' for r, n in NAV)
+    nav = "".join(f'<p><a href="/sobre/">{n}</a></p>' if r == "sobre"
+                  else f'<p><a href="/#{r}">{n}</a></p>' for r, n in NAV)
     return f"""</main>
 <footer class="rodape">
   <div class="container rodape-grid">
@@ -163,7 +165,7 @@ def rodape():
     </div>
   </div>
 </footer>
-<script src="/i18n.js?v=2"></script>
+<script src="/i18n.js?v=3"></script>
 <script src="/live-topo.js?v=1"></script>
 </body>
 </html>

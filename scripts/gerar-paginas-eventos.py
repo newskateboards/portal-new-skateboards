@@ -80,8 +80,9 @@ def nav(ativa="eventos"):
     abas = [("inicio", "Início"), ("pistas", "Mapa das pistas"), ("noticias", "Notícias"),
             ("eventos", "Próximos eventos"), ("lojas", "Lojas"), ("guia", "Guia"),
             ("videos", "Vídeos"), ("envie", "Envie sua manobra"),
-            ("anuncie", "Anuncie no Portal"), ("contato", "Contato")]
-    links = "".join(f'<a href="/#{i}"{" class=ativa" if i == ativa else ""}>{n}</a>' for i, n in abas)
+            ("anuncie", "Anuncie no Portal"), ("sobre", "Sobre"), ("contato", "Contato")]
+    links = "".join(f'<a href="/sobre/">{n}</a>' if i == "sobre" else
+                    f'<a href="/#{i}"{" class=ativa" if i == ativa else ""}>{n}</a>' for i, n in abas)
     return f"""<header class="topo">
   <div class="topo-inner topo-inner-pagina">
     <a href="/" class="logo-wrap" aria-label="Portal New Skateboards — início">
@@ -99,9 +100,9 @@ def rodape():
 <p><strong>Portal New Skateboards</strong> — notícias, pistas, eventos e vídeos de skate todo dia.</p>
 <p><a href="/#eventos">Calendário de eventos</a> · <a href="/pistas/">Mapa de pistas</a> ·
 <a href="/#noticias">Notícias</a> · <a href="/#envie">Envie sua manobra</a> ·
-<a href="/#anuncie">Anuncie no Portal</a></p>
+<a href="/#anuncie">Anuncie no Portal</a> · <a href="/sobre/">Sobre</a></p>
 </div></footer>
-<script src="/i18n.js?v=2"></script>
+<script src="/i18n.js?v=3"></script>
 <script src="/live-topo.js?v=1"></script>"""
 
 

@@ -223,3 +223,14 @@ transmissão pirata/de terceiro. Na dúvida sobre ser oficial, não embute.
   canal divulgar. Rei do Disco, DIY World Tour (SP/Floripa), SLS Awards,
   Belco, World Skate Ostia/Roma e Mystic: transmissão oficial ainda não
   anunciada (`sem-transmissao`), a conferir perto da data.
+
+## Página Sobre / Nossa história (/sobre/)
+
+Criada em 29/12/2026 a pedido do Marcos: história real da New Skateboards
+(nasceu em 2026; criador Marcos Rodrigues de Lima, São Miguel Paulista/SP;
+andou de skate, machucou-se e parou, começou postando vídeos de manobras),
+retrato do fundador (`assets/marcos-fundador.webp`), personagem, números,
+missão e CTAs. Página estática indexável com schema AboutPage/Organization
+(founder Marcos), link "Sobre" no menu e rodapé da home (`app.js`) e das
+páginas geradas (geradores de pistas/eventos tratam `sobre` como `/sobre/`,
+não hash). Strings traduzidas em `i18n.js` (ES/EN). Sitemap inclui `/sobre/`.
