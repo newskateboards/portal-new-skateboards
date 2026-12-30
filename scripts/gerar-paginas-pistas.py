@@ -126,6 +126,9 @@ def cabecalho(titulo, descricao, canonical, og_image, schema):
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&amp;family=Archivo+Black&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css?v=22">
 <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
+<meta name="google-site-verification" content="09ca1oaDYEJrpvtFphW7DEXhVUInBxbfDHOAOJkxnKs">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-TZRVVEYLMP"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-TZRVVEYLMP');</script>
 </head>
 <body>
 <header class="topo">
