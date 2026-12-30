@@ -234,3 +234,35 @@ missão e CTAs. Página estática indexável com schema AboutPage/Organization
 (founder Marcos), link "Sobre" no menu e rodapé da home (`app.js`) e das
 páginas geradas (geradores de pistas/eventos tratam `sobre` como `/sobre/`,
 não hash). Strings traduzidas em `i18n.js` (ES/EN). Sitemap inclui `/sobre/`.
+
+## Conteúdo: manobras, guia, resultados, professores, tempo (29/12/2026)
+
+Aprovado pelo Marcos ("consegue colocar tudo isso aí?"). Páginas estáticas
+geradas por `scripts/gerar-paginas-conteudo.py` a partir de JSON em `data/`:
+
+- `/manobras/` + `/manobras/<slug>/` — 14 tutoriais (ollie ao drop-in) de
+  `data/manobras.json`: nível, pré-requisitos, base, passo a passo, erros
+  comuns, treino, segurança, FAQ, schema HowTo/FAQ. Texto próprio; sem vídeo
+  de terceiro (só embed oficial se um dia entrar).
+- `/guia-montar-skate/` — guia completo de montagem (shape por idade/pé,
+  truck, rodas, rolamentos, lixa, faixas de preço em R$ com ressalva,
+  checklist, FAQ). O `#guia` da home continua existindo e aponta pra cá.
+- `/resultados/` + `/resultados/<slug>/` — pódios de `data/resultados.json`,
+  só resultado confirmado com `fonteNome`/`fonteUrl` oficial. **Rotina:**
+  depois de campeonato grande (SLS, STU, Mundial, Tampa, X Games), a rotina
+  de eventos/notícias deve apurar o pódio na fonte oficial, acrescentar em
+  `data/resultados.json` (mais recente primeiro, sem duplicar slug) e rodar
+  `python3 scripts/gerar-paginas-conteudo.py && python3 scripts/gerar-sitemap.py`
+  antes do push. Nunca inventar pódio/nota; sem nota oficial, omitir `nota`.
+- `/professores/` — professores/escolinhas de `data/professores.json`
+  (começou vazio, sem cadastro inventado). Cadastro real entra pelo
+  formulário Anuncie (tipo professor/escolinha): conferir, acrescentar
+  `{nome, cidade, uf, bairro, descricao, idades, niveis, contato}` e regenerar.
+- Tempo no rolê: páginas de pista com coordenada mostram previsão hoje/amanhã
+  (Open-Meteo, gratuito sem chave, crédito no bloco) via `tempo.js`, cache de
+  1h no cliente; falha de rede remove o bloco sem quebrar a página.
+
+Regenerar tudo após mexer nos JSON: `python3 scripts/gerar-paginas-conteudo.py
+&& python3 scripts/gerar-paginas-pistas.py && python3 scripts/gerar-paginas-eventos.py
+&& python3 scripts/gerar-sitemap.py`. Interface nova traduzida em `i18n.js`
+(ES/EN); texto editorial longo segue em PT, como as notícias.

@@ -431,3 +431,30 @@ html[lang="pt-BR"] .aviso-idioma{display:none}
   .logo{transition:none}
   .logo-wrap:hover .logo{transform:none;filter:none}
 }
+
+/* ===== Conteúdo: manobras, guia montar, resultados, professores, tempo ===== */
+.conteudo-hero{background:var(--navy);color:#fff;border-radius:var(--radius);border-bottom:8px solid var(--yellow);padding:1.8rem 1.4rem;margin:1rem 0 1.6rem}
+.conteudo-hero h1{font-family:'Archivo Black',Archivo,sans-serif;text-transform:uppercase;font-size:clamp(1.7rem,5vw,2.6rem);margin:.2rem 0 .6rem;line-height:1.08}
+.conteudo-hero p{color:#e8ecf8;font-weight:600;max-width:44rem;line-height:1.6;margin:.4rem 0}
+.conteudo-texto{max-width:48rem;margin:0 auto}
+.conteudo-texto h2{text-transform:uppercase;font-weight:900;font-size:clamp(1.2rem,3vw,1.55rem);margin:2rem 0 .7rem}
+.conteudo-texto h3{font-weight:900;margin:1.4rem 0 .4rem}
+.conteudo-texto p,.conteudo-texto li{line-height:1.72;font-size:1.04rem}
+.conteudo-texto ol,.conteudo-texto ul{padding-left:1.3rem}
+.conteudo-texto li{margin:.45rem 0}
+.selos-manobra{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
+.selo-nivel{background:var(--yellow);color:#0f1e3f;font-weight:900;border-radius:999px;padding:.35rem .9rem;font-size:.88rem}
+.selo-info{background:var(--surface);border:1px solid var(--border);font-weight:800;border-radius:999px;padding:.35rem .9rem;font-size:.88rem}
+.caixa-alerta{border-left:6px solid var(--yellow);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;padding:1rem 1.3rem;margin:1.4rem 0;line-height:1.65}
+.podio{width:100%;border-collapse:collapse;margin:1rem 0}
+.podio th,.podio td{padding:.65rem .8rem;border-bottom:1px solid var(--border);text-align:left}
+.podio th{background:var(--navy);color:#fff;text-transform:uppercase;font-size:.82rem;letter-spacing:.04em}
+.podio .pos{font-family:'Archivo Black',Archivo,sans-serif;font-size:1.15rem;white-space:nowrap}
+.tempo-pista{background:var(--surface);border:1px solid var(--border);border-top:5px solid var(--yellow);border-radius:var(--radius);padding:1.1rem 1.2rem;margin:1.6rem 0}
+.tempo-pista h2{margin:.1rem 0 .8rem;text-transform:uppercase;font-weight:900;font-size:1.15rem}
+.tempo-grade{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+@media(max-width:560px){.tempo-grade{grid-template-columns:1fr}}
+.tempo-dia{display:flex;flex-wrap:wrap;gap:.4rem .9rem;align-items:center;background:var(--bg,#fff);border:1px solid var(--border);border-radius:var(--radius);padding:.8rem 1rem;font-weight:700}
+.tempo-icone{font-size:1.5rem}
+.tempo-veredito{font-weight:800;margin:.8rem 0 .2rem}
+.tempo-carregando{color:var(--dim);font-weight:700}

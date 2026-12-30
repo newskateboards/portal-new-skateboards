@@ -98,14 +98,16 @@ PREP_UF = {"AC": "No", "AL": "Em", "AP": "No", "AM": "No", "BA": "Na", "CE": "No
            "RJ": "No", "RN": "No", "RS": "No", "RO": "Em", "RR": "Em", "SC": "Em",
            "SP": "Em", "SE": "Em", "TO": "No"}
 NAV = [("inicio", "Início"), ("pistas", "Mapa das pistas"), ("noticias", "Notícias"),
-       ("eventos", "Próximos eventos"), ("lojas", "Lojas"), ("guia", "Guia"),
+       ("eventos", "Próximos eventos"), ("manobras", "Manobras"), ("resultados", "Resultados"),
+       ("lojas", "Lojas"), ("guia", "Guia"),
        ("videos", "Vídeos"), ("envie", "Envie sua manobra"), ("anuncie", "Anuncie no Portal"),
        ("sobre", "Sobre"), ("contato", "Contato")]
+EXTERNAS = {"sobre": "/sobre/", "manobras": "/manobras/", "resultados": "/resultados/"}
 
 
 def cabecalho(titulo, descricao, canonical, og_image, schema):
     nav = "".join(
-        f'<a href="/sobre/">{n}</a>' if r == "sobre" else
+        f'<a href="{EXTERNAS[r]}">{n}</a>' if r in EXTERNAS else
         f'<a href="/#{r}"{" class=ativa" if r == "pistas" else ""}>{n}</a>' for r, n in NAV)
     return f"""<!DOCTYPE html>
 <html lang="pt-BR">
@@ -128,7 +130,7 @@ def cabecalho(titulo, descricao, canonical, og_image, schema):
 <link rel="icon" href="/assets/logo-new.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&amp;family=Archivo+Black&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=19">
+<link rel="stylesheet" href="/styles.css?v=20">
 <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
 </head>
 <body>
@@ -147,8 +149,9 @@ def cabecalho(titulo, descricao, canonical, og_image, schema):
 
 
 def rodape():
-    nav = "".join(f'<p><a href="/sobre/">{n}</a></p>' if r == "sobre"
+    nav = "".join(f'<p><a href="{EXTERNAS[r]}">{n}</a></p>' if r in EXTERNAS
                   else f'<p><a href="/#{r}">{n}</a></p>' for r, n in NAV)
+    nav += '<p><a href="/guia-montar-skate/">Como montar seu skate</a></p><p><a href="/professores/">Professores e escolinhas</a></p>'
     return f"""</main>
 <footer class="rodape">
   <div class="container rodape-grid">
@@ -165,8 +168,9 @@ def rodape():
     </div>
   </div>
 </footer>
-<script src="/i18n.js?v=3"></script>
+<script src="/i18n.js?v=5"></script>
 <script src="/live-topo.js?v=1"></script>
+<script src="/tempo.js?v=1"></script>
 </body>
 </html>
 """
@@ -553,6 +557,10 @@ def main():
                            '<a href="https://www.openstreetmap.org/copyright" target="_blank" '
                            'rel="noopener">OpenStreetMap</a> (ODbL), conferidos no cadastro do Portal.</p>'
                            if p.get("osmId") else "")
+            bloco_tempo = ""
+            if p.get("lat") is not None and p.get("lon") is not None:
+                bloco_tempo = (f'<section class="tempo-pista" data-tempo-pista data-lat="{p["lat"]}" '
+                               f'data-lon="{p["lon"]}" data-titulo="Tempo no rolê" hidden></section>')
             corpo = f"""{mig}
 <article>
 <div class="titulo-secao"><h1>{esc(nome)}</h1><div class="regua"></div>
@@ -568,6 +576,7 @@ def main():
 </p>
 <div class="mapa-pista"><iframe title="Mapa: {esc(nome)}, {esc(cidade)}/{uf}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q={consulta}&amp;output=embed"></iframe></div>
 <p class="centro">Informação errada ou pista nova na cidade? <a href="/#pistas">Corrige ou cadastra pelo mapa de pistas</a>.</p>
+{bloco_tempo}
 {bloco_faq}
 {credito_osm}
 </article>

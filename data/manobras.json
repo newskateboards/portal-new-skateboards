@@ -1,0 +1,450 @@
+[
+  {
+    "slug": "ollie",
+    "nome": "Ollie",
+    "nomeEn": "Ollie",
+    "nivel": "Iniciante",
+    "resumo": "O ollie é a base de quase tudo no street: você bate o tail no chão, arrasta o pé da frente e sobe junto com o shape, sem usar as mãos. Dominar ele parado e andando destrava flip, grind, slide e qualquer obstáculo.",
+    "preRequisitos": ["Andar e frear com confiança no flat", "Subir e descer do shape andando sem olhar para os pés", "Agachar e pular no shape parado sem ele escapar"],
+    "base": "Pé de trás na ponta do tail, com a bola do pé bem no centro da ponta, sem sobrar calcanhar para fora. Pé da frente um pouco atrás dos parafusos dianteiros, atravessado no shape, joelhos flexionados e ombros alinhados com o shape.",
+    "passos": [
+      "Comece parado num piso liso e firme, ou com as rodinhas numa fresta/grama no primeiro dia só para sentir a batida sem o shape fugir.",
+      "Agache dobrando os joelhos, mantendo o peso no meio do shape, e olhe para onde você quer ir, não para os pés.",
+      "Bata o tail no chão com o tornozelo do pé de trás, rápido e seco, como quem estala um chicote — é a batida que faz o shape quicar, não força bruta na perna.",
+      "No mesmo instante, pule e arraste a lateral do pé da frente pelo shape em direção ao nose, raspando a lixa com o tênis deitado de lado.",
+      "Quando o pé da frente chegar perto do nose, empurre ele levemente para frente para nivelar o shape no ar e puxe os joelhos para cima.",
+      "Deixe o shape subir até os seus pés, mantenha os pés afastados sobre os parafusos e prepare a aterrissagem com os joelhos moles.",
+      "Caia com os dois pés ao mesmo tempo sobre os parafusos, absorva o impacto agachando e saia andando reto antes de tentar mais alto."
+    ],
+    "errosComuns": [
+      "Bater o tail e ficar com o pé de trás colado no chão, prendendo o shape — depois da batida, o pé de trás tem que subir junto.",
+      "Arrastar o pé da frente com a sola chapada, sem deitar o tornozelo: o tênis não agarra a lixa e o shape não nivela.",
+      "Pular para trás ou jogar o corpo para o lado do calcanhar, fazendo o shape girar ou escapar para frente.",
+      "Tentar ollie alto logo de cara, sem sair andando: primeiro sai baixo e andando, altura vem depois."
+    ],
+    "treino": "Treine em sessões curtas: 10 minutos parado ou numa fresta, depois andando devagar no flat, e só então sobre uma linha no chão, uma mangueira ou um cabo de vassoura. Filmar de lado ajuda muito a ver se o pé da frente está arrastando ou só levantando. Quando sair 8 de 10 andando, comece a subir calçada baixa.",
+    "seguranca": "Use tênis de skate com sola reta e, no começo, joelheira se for treinar em piso áspero — queda de ollie geralmente é escorregão, não tombo alto. Treine longe de rua e de gente, e pare quando o tornozelo cansar, porque batida cansada vira shape voando na canela.",
+    "faq": [
+      {"pergunta": "Por que meu shape não sai do chão?", "resposta": "Quase sempre é timing: você bate o tail mas não pula junto, ou pula antes da batida. Pense em 'bate e sobe' num movimento só, e confira se o pé de trás está na ponta do tail, não no meio dele."},
+      {"pergunta": "Preciso aprender ollie parado ou já andando?", "resposta": "Parado serve para entender a mecânica por poucos dias, mas o ollie de verdade é andando. Assim que sair parado algumas vezes, passe para andando devagar, senão você cria o vício de pular reto sem velocidade."},
+      {"pergunta": "Quanto tempo leva para aprender?", "resposta": "Varia muito: tem gente que tira em uma semana treinando todo dia, e gente que leva dois meses. O que acelera é treinar um pouco todo dia e filmar, em vez de uma sessão gigante por semana."}
+    ],
+    "proximas": ["pop-shove-it", "frontside-180", "manual"]
+  },
+  {
+    "slug": "pop-shove-it",
+    "nome": "Pop Shove-it",
+    "nomeEn": "Pop Shove-it",
+    "nivel": "Iniciante",
+    "resumo": "No pop shove-it o shape gira 180 graus embaixo de você, sem virar de cabeça para baixo, enquanto seu corpo fica praticamente reto. É a primeira manobra de giro do shape e a porta de entrada para varial flip e 360 flip.",
+    "preRequisitos": ["ollie", "Andar de switch por alguns metros sem cair", "Pular e cair no shape andando com os dois pés nos parafusos"],
+    "base": "Pé de trás na ponta do tail, um pouco mais para o lado dos dedos, pronto para empurrar o tail para trás e para o lado. Pé da frente no meio do shape, leve, só para guiar — quem faz o giro é o pé de trás.",
+    "passos": [
+      "Comece andando bem devagar no flat liso; parado o shape tende a fugir para longe e o aprendizado fica mais difícil.",
+      "Agache como no ollie, com o peso um pouco mais no pé de trás e os ombros retos, sem girar o tronco.",
+      "Bata o tail e, na mesma batida, empurre ele para trás com a bola do pé, como quem raspa o chão para trás — é esse empurrão que faz o shape girar 180 graus.",
+      "Tire o pé da frente do caminho levantando ele reto, sem chutar: se ele encostar no shape girando, trava o giro no meio.",
+      "Pule reto para cima, só o suficiente para o shape girar embaixo, e fique de olho nele completando a volta.",
+      "Quando o shape completar os 180 graus, pegue ele com os dois pés sobre os parafusos, primeiro o da frente para parar o giro.",
+      "Caia com os joelhos flexionados e saia andando — você vai estar na mesma base, só que o shape trocou nose e tail de lugar."
+    ],
+    "errosComuns": [
+      "Chutar com o pé da frente, transformando a manobra num chute descontrolado em vez de giro do pé de trás.",
+      "Girar os ombros junto com o shape, o que vira um 180 de corpo e bagunça a aterrissagem.",
+      "Empurrar o tail só para baixo, sem raspar para trás: sai um ollie torto, não um shove-it.",
+      "Pular alto demais e perder o shape de vista; pop shove-it bom é baixo, rápido e controlado."
+    ],
+    "treino": "Treine andando devagar, em linha reta, contando quantos saem de cada 10 tentativas. Quando estiver consistente no flat, faça sobre uma linha do chão e depois subindo uma calçada baixa. Se o shape fugir sempre para o mesmo lado, ajuste o ângulo do empurrão do pé de trás, não a força.",
+    "seguranca": "O risco clássico é o shape girar e voltar na canela ou no tornozelo. Use tênis alto ou meia grossa no começo, treine em piso liso longe de parede e não tente com velocidade até sair andando devagar quase sempre.",
+    "faq": [
+      {"pergunta": "Qual a diferença entre shove-it e pop shove-it?", "resposta": "No shove-it comum o shape gira raspando o chão, sem bater o tail. No pop shove-it você bate o tail e o shape sai do chão girando — é o que vale na sessão e o que serve de base para varial e 360 flip."},
+      {"pergunta": "Por que o shape gira só metade e para?", "resposta": "Geralmente o pé da frente está encostando nele ou o empurrão do pé de trás foi fraco/curto. Levante o pé da frente mais cedo e raspe o tail para trás com mais decisão, sem pular mais alto."},
+      {"pergunta": "Caio sempre de switch depois da manobra, está errado?", "resposta": "Não: o shape gira 180 graus, então nose e tail trocam de lugar, mas seu corpo continua na mesma base. Se você está caindo virado de costas, é o corpo que girou junto — trave os ombros retos."}
+    ],
+    "proximas": ["varial-flip", "360-flip", "frontside-180"]
+  },
+  {
+    "slug": "frontside-180",
+    "nome": "Frontside 180",
+    "nomeEn": "Frontside 180",
+    "nivel": "Intermediário",
+    "resumo": "No frontside 180 você e o shape giram 180 graus juntos, de frente para a direção do giro, e você cai andando de switch. É a manobra que ensina a girar o corpo no ollie e abre caminho para half cab e giros maiores.",
+    "preRequisitos": ["ollie", "Andar de switch e fazer fakie ollie básico", "Girar 180 graus no chão, com o shape parado, sem perder o equilíbrio"],
+    "base": "Base de ollie, com o pé da frente um pouco mais perto do nose para ajudar a guiar o giro. Antes de bater, gire levemente os ombros para o lado contrário do giro para carregar o movimento, como quem arma uma mola.",
+    "passos": [
+      "Ande numa velocidade confortável no flat, agache e arme os ombros girando o tronco um pouco para trás, sem virar o shape.",
+      "Bata o tail como num ollie, mas já soltando os ombros para o lado frontside — de frente para onde você vai girar.",
+      "Arraste o pé da frente e guie o nose acompanhando o giro do corpo; cabeça e olhar puxam o resto.",
+      "No ar, mantenha os joelhos dobrados e os pés sobre os parafusos, deixando o shape girar junto com você, sem chutar ele para longe.",
+      "Complete os 180 graus olhando para a direção em que você vai sair andando de switch.",
+      "Caia com os dois pés ao mesmo tempo, peso um pouco mais no pé que virou o da frente, e absorva agachando.",
+      "Saia andando de switch alguns metros antes de girar de volta — cair e já virar o shape no chão não conta como manobra limpa."
+    ],
+    "errosComuns": [
+      "Girar só o shape e não o corpo, caindo de costas para a direção do movimento.",
+      "Não armar os ombros antes da batida e tentar girar tudo só com os pés, o que trava nos 90 graus.",
+      "Olhar para os pés durante o giro, perdendo a referência de onde vai cair.",
+      "Cair com o peso todo no tail e raspar o chão, ou já pivotar no chão para completar o giro."
+    ],
+    "treino": "Comece girando 90 graus andando e caindo de frente, depois feche os 180. Treine em flat liso e amplo, alternando tentativas com fakie ollie para acostumar a sair de switch. Quando sair consistente, faça subindo uma rampa leve ou sobre um obstáculo baixo.",
+    "seguranca": "A queda típica é cair de switch sem base e o shape escapar para frente. Treine longe de obstáculos, com velocidade baixa no início, e aprenda a cair correndo para frente em vez de tentar segurar o shape a qualquer custo.",
+    "faq": [
+      {"pergunta": "Frontside é para qual lado?", "resposta": "É o giro em que a frente do seu corpo encara a direção do giro: se você anda de regular, gira no sentido anti-horário visto de cima. Na prática, é o 180 em que você vê para onde está girando."},
+      {"pergunta": "Por que travo nos 90 graus?", "resposta": "Falta armar os ombros antes e soltar a cabeça para o lado do giro. O corpo gira primeiro e o shape acompanha pelos pés; se você tenta girar só com os pés, para no meio."},
+      {"pergunta": "Preciso saber andar de switch antes?", "resposta": "Ajuda muito, porque você cai andando de switch. Se ainda não anda, treine empurrar e andar de switch no flat por alguns dias antes de insistir no 180."}
+    ],
+    "proximas": ["backside-180", "kickflip", "boardslide"]
+  },
+  {
+    "slug": "backside-180",
+    "nome": "Backside 180",
+    "nomeEn": "Backside 180",
+    "nivel": "Intermediário",
+    "resumo": "No backside 180 você gira 180 graus de costas para a direção do giro, sem ver a aterrissagem até o último instante. Ele costuma parecer mais difícil que o frontside, mas com o ombro bem armado sai natural e vira base para half cab backside e 360s.",
+    "preRequisitos": ["ollie", "frontside-180", "Andar de switch com confiança e sair de fakie sem olhar para os pés"],
+    "base": "Base de ollie com os pés bem firmes nos parafusos. Arme os ombros girando o tronco para o lado frontside antes da batida, para soltar o giro backside com força de mola.",
+    "passos": [
+      "Ande em velocidade média no flat e agache já girando os ombros para o lado contrário do giro, carregando o movimento.",
+      "Bata o tail e solte os ombros para o lado backside, girando de costas para a direção em que você vinha andando.",
+      "Arraste o pé da frente guiando o nose no giro, mantendo os pés colados no shape durante todo o voo.",
+      "Vire a cabeça por cima do ombro para procurar a aterrissagem assim que passar dos 90 graus — é isso que destrava o giro.",
+      "Complete os 180 graus com os joelhos dobrados e o shape nivelado embaixo dos pés.",
+      "Caia com os dois pés nos parafusos, já de switch, absorvendo com as pernas e olhando para onde vai sair.",
+      "Saia andando de switch reto por alguns metros antes de corrigir a base."
+    ],
+    "errosComuns": [
+      "Não virar a cabeça para procurar a saída, o que trava o giro nos 90 graus e faz cair de lado.",
+      "Girar o shape com chute do pé de trás em vez de girar o corpo inteiro, separando shape e skatista no ar.",
+      "Armar pouco os ombros e tentar compensar com força nas pernas, gerando giro curto e queda de costas.",
+      "Cair com o peso no calcanhar e o shape escapar para frente na saída de switch."
+    ],
+    "treino": "Treine primeiro o giro de 180 no chão, parado sobre o shape, para sentir o ombro e a cabeça. Depois andando devagar, alternando com frontside 180 para não viciar um lado só. Filme de frente: dá para ver se a cabeça vira cedo ou se você gira olhando para o chão.",
+    "seguranca": "Como você gira de costas, confira antes se o caminho de saída está livre, sem parede, buraco ou gente. Comece devagar e em piso liso; a queda mais comum é de costas no quadril, então short acolchoado ou calça grossa ajudam no aprendizado.",
+    "faq": [
+      {"pergunta": "Por que o backside 180 parece mais difícil que o frontside?", "resposta": "Porque você gira de costas e perde a referência visual da aterrissagem. A solução é técnica, não coragem: armar bem os ombros e virar a cabeça cedo para enxergar a saída."},
+      {"pergunta": "Posso aprender ele antes do frontside?", "resposta": "Pode, tem skatista que acha o backside mais natural. Mas a maioria destrava mais rápido aprendendo o frontside primeiro, porque enxerga o giro inteiro."},
+      {"pergunta": "O shape gira e eu fico reto, o que faço?", "resposta": "Isso é giro só de pé. Pense em girar o tronco e a cabeça primeiro, com os pés apenas acompanhando o shape — como girar o corpo inteiro numa dança, não chutar o shape."}
+    ],
+    "proximas": ["frontside-180", "heelflip", "boardslide"]
+  },
+  {
+    "slug": "kickflip",
+    "nome": "Kickflip",
+    "nomeEn": "Kickflip",
+    "nivel": "Intermediário",
+    "resumo": "O kickflip é o ollie em que o pé da frente chuta a lateral do nose e faz o shape girar em volta do próprio eixo, completando uma volta antes de você pegar ele no ar. É a manobra mais icônica do street e a que mais exige repetição para ficar consistente.",
+    "preRequisitos": ["ollie", "Ollie andando subindo calçada sem pensar", "Pular e cair no shape com os pés nos parafusos de forma consistente"],
+    "base": "Pé de trás na ponta do tail, como no ollie. Pé da frente um pouco atrás dos parafusos, levemente deitado, com o calcanhar mais para fora do shape e os dedos apontando um pouco para frente — é essa posição que prepara o chute na quina do nose.",
+    "passos": [
+      "Ande numa velocidade confortável, agache e prepare a batida igual ao ollie, sem mudar o corpo inteiro por causa do flip.",
+      "Bata o tail seco e pule, arrastando o pé da frente pelo shape em direção ao nose.",
+      "Ao chegar na quina do nose, chute para fora e para frente com a lateral do pé, raspando a lixa — o chute é para o lado, não para baixo.",
+      "Depois do chute, tire o pé da frente do caminho e puxe os dois joelhos para cima, dando espaço para o shape girar.",
+      "Fique sobre o shape, sem fugir para trás, e acompanhe a volta dele com o olhar.",
+      "Quando a lixa voltar para cima, pegue o shape no ar com o pé da frente e depois firme o de trás, parando a rotação.",
+      "Caia com os dois pés nos parafusos, joelhos moles, e saia andando reto — flip pego no ar e caído andando é o que conta."
+    ],
+    "errosComuns": [
+      "Chutar para baixo em vez de para fora, o que joga o shape para longe e mata o giro.",
+      "Fugir com o corpo para trás na hora do chute, caindo só com um pé ou ao lado do shape.",
+      "Pé da frente chapado no meio do shape, sem calcanhar para fora: o chute não pega a quina do nose e o flip sai lento ou não sai.",
+      "Tentar pegar o shape antes de ele completar a volta, batendo o pé na lixa virada e tomando shape na canela."
+    ],
+    "treino": "Treine andando devagar no flat, em séries de 10, filmando de lado para ver o chute e a posição do corpo. Se o shape voa para frente, chute mais para o lado; se gira e cai longe atrás, você está fugindo com o corpo. Quando sair andando no flat, leve para subir calçada e depois para gap pequeno.",
+    "seguranca": "Kickflip cobra canela e tornozelo de quem está aprendendo: tênis de skate, meia grossa e, se precisar, caneleira fina nas primeiras semanas. Treine em piso liso, longe de rua, e pare a sessão quando a perna cansar, porque chute cansado é o que mais acerta a canela.",
+    "faq": [
+      {"pergunta": "Meu kickflip gira, mas eu caio só com um pé. Por quê?", "resposta": "Na maioria das vezes o corpo foge para trás ou para o lado do calcanhar na hora do chute. Pense em pular reto sobre o shape e pegar ele com o pé da frente primeiro, sem abrir as pernas."},
+      {"pergunta": "É melhor aprender parado ou andando?", "resposta": "Andando devagar, desde o começo. Parado o shape se comporta diferente e você cria vícios que depois precisa desfazer; devagar no flat já é o movimento real."},
+      {"pergunta": "Quanto tempo até sair o primeiro?", "resposta": "Com ollie sólido, muita gente tira o primeiro em algumas semanas de treino frequente, mas deixar consistente leva meses. Repetição curta e frequente ganha de sessão rara e longa."}
+    ],
+    "proximas": ["heelflip", "varial-flip", "frontside-180"]
+  },
+  {
+    "slug": "heelflip",
+    "nome": "Heelflip",
+    "nomeEn": "Heelflip",
+    "nivel": "Intermediário",
+    "resumo": "O heelflip é o flip contrário ao kickflip: quem chuta é o calcanhar do pé da frente, e o shape gira para o outro lado em volta do próprio eixo. Muita gente acha ele mais estranho no começo, mas ele abre uma família inteira de manobras, como varial heel e inward heel.",
+    "preRequisitos": ["ollie", "kickflip", "Ollie alto e nivelado andando, sem o shape girar sozinho"],
+    "base": "Pé de trás na ponta do tail. Pé da frente atrás dos parafusos, com os dedos mais para fora do shape e o calcanhar apontando para dentro — o contrário do kickflip — para o calcanhar alcançar a quina do nose do lado dos dedos.",
+    "passos": [
+      "Ande em velocidade confortável e agache com o peso centrado, preparando um ollie normal.",
+      "Bata o tail e arraste o pé da frente em direção ao nose, mantendo ele levemente deitado.",
+      "Na quina do nose, empurre para fora com o calcanhar, chutando para o lado dos dedos e um pouco para frente.",
+      "Logo após o chute, abra as pernas de leve e puxe os joelhos para cima, tirando os pés do caminho do shape girando.",
+      "Mantenha o corpo sobre o shape, sem jogar o quadril para trás, e acompanhe a volta com o olhar.",
+      "Quando a lixa voltar para cima, pegue o shape no ar com os dois pés sobre os parafusos, parando o giro.",
+      "Caia absorvendo com os joelhos e saia andando reto, sem pivotar para corrigir."
+    ],
+    "errosComuns": [
+      "Chutar com a sola inteira para baixo, jogando o shape para longe em vez de girar ele.",
+      "Deixar os dedos para dentro como no kickflip, o que impede o calcanhar de pegar a quina certa do nose.",
+      "Jogar o corpo para o lado dos calcanhares e cair ao lado do shape, com um pé só.",
+      "Não abrir as pernas depois do chute e tomar o shape girando na canela ou no joelho."
+    ],
+    "treino": "Treine alternando séries de kickflip e heelflip para o corpo não viciar um chute só. Filme de frente para conferir se o calcanhar está realmente alcançando a quina do nose. Comece andando devagar no flat e só leve para calçada quando pegar o shape no ar na maioria das tentativas.",
+    "seguranca": "O shape girando para o lado contrário costuma voltar na canela da perna da frente. Use tênis de skate bem fechado, treine em área livre e, nas primeiras sessões, considere uma caneleira fina — não é vergonha, é o que mantém você treinando.",
+    "faq": [
+      {"pergunta": "Heelflip é mais difícil que kickflip?", "resposta": "Para a maioria, sim no começo, porque o chute de calcanhar é menos natural. Mas tem skatista que aprende heelflip primeiro e acha o kickflip estranho — depende do seu corpo."},
+      {"pergunta": "Por que meu shape gira e foge para frente?", "resposta": "Chute muito para frente e pouco para o lado, ou batida do tail fraca. Chute o calcanhar para fora, na lateral do nose, e mantenha a batida do ollie seca."},
+      {"pergunta": "Preciso saber kickflip antes?", "resposta": "Não é obrigatório, mas ajuda: quem já pega flip no ar entende o timing de esperar a volta e cair nos parafusos. O pré-requisito de verdade é um ollie sólido."}
+    ],
+    "proximas": ["kickflip", "varial-flip", "backside-180"]
+  },
+  {
+    "slug": "varial-flip",
+    "nome": "Varial Flip",
+    "nomeEn": "Varial Flip",
+    "nivel": "Intermediário",
+    "resumo": "O varial flip junta o pop shove-it com o kickflip: o shape gira 180 graus embaixo de você e ainda vira uma volta completa no próprio eixo. Ele costuma sair antes do 360 flip e ensina a dosar giro e flip ao mesmo tempo.",
+    "preRequisitos": ["pop-shove-it", "kickflip", "Pegar o kickflip no ar andando, sem raspar o chão"],
+    "base": "Pé de trás na ponta do tail, um pouco mais para o lado dos dedos, pronto para raspar o tail para trás como no pop shove-it. Pé da frente em posição de kickflip, calcanhar levemente para fora, mas sem exagerar — o chute aqui é menor que no kickflip puro.",
+    "passos": [
+      "Ande em velocidade média no flat, agache e prepare o movimento pensando primeiro no pop shove-it.",
+      "Bata o tail raspando ele para trás com o pé de trás, iniciando o giro de 180 graus do shape.",
+      "Ao mesmo tempo, arraste o pé da frente e dê um chute leve na quina do nose, só para iniciar o flip — quem manda é o pé de trás.",
+      "Puxe os joelhos para cima e tire os pés do caminho, deixando o shape girar e flipar embaixo de você.",
+      "Mantenha os ombros retos e o corpo sobre o shape, sem girar junto com ele.",
+      "Acompanhe o shape com o olhar e pegue ele no ar quando a lixa voltar para cima, com os pés nos parafusos.",
+      "Caia com os joelhos flexionados e saia andando na mesma base, com nose e tail trocados de lugar."
+    ],
+    "errosComuns": [
+      "Chutar forte demais com o pé da frente, transformando a manobra num kickflip torto que gira pouco.",
+      "Raspar o tail fraco e o shape flipar sem completar os 180 graus, caindo de lado.",
+      "Girar os ombros junto com o shape e cair virado, perdendo a base na aterrissagem.",
+      "Pular para trás com medo do shape girando e cair só com um pé."
+    ],
+    "treino": "Aqueça com alguns pop shove-its e kickflips antes de juntar os dois. Treine em séries curtas andando devagar e ajuste uma coisa por vez: se falta giro, mais raspada do pé de trás; se falta flip, um pouco mais de chute. Filme de lado para ver qual dos dois está faltando.",
+    "seguranca": "Shape girando e flipando ao mesmo tempo é imprevisível nas primeiras tentativas e volta na canela com frequência. Treine em piso liso e área livre, com tênis de skate, e não force com velocidade até pegar a manobra no ar andando devagar.",
+    "faq": [
+      {"pergunta": "Varial flip é mais fácil que 360 flip?", "resposta": "Geralmente sim, porque o giro é de 180 graus em vez de 360, e o pé da frente ajuda no flip. Muita gente usa o varial como degrau antes do 360 flip, mas não é obrigatório."},
+      {"pergunta": "Meu varial sai como kickflip girando pouco, o que ajusto?", "resposta": "Diminua o chute do pé da frente e aumente a raspada do pé de trás para trás. No varial, o pé de trás faz o giro e o da frente só acompanha."},
+      {"pergunta": "Caio com o shape de lado, faltando giro. E agora?", "resposta": "Falta raspada ou sobra chute. Deixe o pé da frente mais leve, quase só saindo do caminho, e raspe o tail para trás com mais decisão."}
+    ],
+    "proximas": ["360-flip", "kickflip", "pop-shove-it"]
+  },
+  {
+    "slug": "360-flip",
+    "nome": "360 Flip (Tre Flip)",
+    "nomeEn": "360 Flip",
+    "nivel": "Avançado",
+    "resumo": "O 360 flip, o famoso tre flip, faz o shape girar 360 graus embaixo de você e ainda completar uma volta de flip, tudo com a raspada do pé de trás. É uma das manobras mais bonitas do street e também uma das que mais pedem ajuste fino de pé e timing.",
+    "preRequisitos": ["pop-shove-it", "kickflip", "varial-flip", "Pop shove-it alto e controlado andando em velocidade"],
+    "base": "Pé de trás bem encaixado na ponta do tail, com os dedos curvados sobre a borda do tail, como quem segura o shape com o pé — é esse encaixe que gera a raspada forte. Pé da frente leve, no meio do shape, quase só para sair do caminho; no tre flip quem trabalha é o pé de trás.",
+    "passos": [
+      "Ande numa velocidade um pouco maior que a do varial: o tre flip precisa de embalo para o shape completar o giro embaixo de você.",
+      "Agache com o peso um pouco mais no pé de trás e confira o encaixe dos dedos na borda do tail.",
+      "Raspe o tail para trás e para o lado com força, como um pop shove-it bem mais violento, e pule reto para cima.",
+      "Tire o pé da frente do caminho levantando ele sem chutar — se ele encostar no shape, mata o giro ou o flip.",
+      "Puxe os joelhos para cima e fique sobre o shape, acompanhando ele girar e flipar com o olhar.",
+      "Quando o shape completar o giro e a lixa voltar para cima, pegue ele no ar com os dois pés nos parafusos.",
+      "Caia absorvendo com os joelhos e saia andando reto, na mesma base em que começou."
+    ],
+    "errosComuns": [
+      "Chutar com o pé da frente como no kickflip, o que trava o giro e transforma a manobra num varial torto.",
+      "Pé de trás chapado no tail, sem encaixar os dedos na borda: a raspada sai fraca e o shape gira só metade.",
+      "Pular para trás ou para o lado com medo do shape, caindo ao lado dele em vez de sobre ele.",
+      "Treinar parado ou devagar demais: sem embalo, o shape não completa os 360 graus embaixo do corpo."
+    ],
+    "treino": "Treine em séries andando em velocidade média, alternando com pop shove-it alto para calibrar a raspada. Ajuste um detalhe por vez: posição do pé de trás, força da raspada, altura do pulo. Filme em câmera lenta se o celular tiver — ver o shape girando ajuda a entender se falta giro, flip ou altura.",
+    "seguranca": "É manobra de shape voando: canela, tornozelo e até joelho entram na rota nas tentativas erradas. Treine em área ampla e lisa, longe de rua e de gente, com tênis de skate; se a canela já estiver marcada, caneleira fina salva a sessão.",
+    "faq": [
+      {"pergunta": "Por que meu tre flip gira só 180 graus?", "resposta": "Raspada fraca ou pé da frente encostando no shape. Encaixe melhor os dedos do pé de trás na borda do tail, raspe com mais força para trás e levante o pé da frente sem chutar."},
+      {"pergunta": "O pé da frente faz alguma coisa no tre flip?", "resposta": "Quase nada: ele sai do caminho e depois pega o shape. Quem gera giro e flip é a raspada do pé de trás — por isso tre flip bom parece que o shape gira sozinho."},
+      {"pergunta": "Preciso saber varial flip antes?", "resposta": "Ajuda a entender a mistura de giro com flip, mas tem skatista que vai direto do pop shove-it para o tre flip. O pré-requisito real é pop shove-it alto e consistente andando."}
+    ],
+    "proximas": ["varial-flip", "kickflip", "boardslide"]
+  },
+  {
+    "slug": "manual",
+    "nome": "Manual",
+    "nomeEn": "Manual",
+    "nivel": "Iniciante",
+    "resumo": "No manual você anda equilibrado só nas duas rodinhas de trás, com o nose levantado, sem deixar o tail raspar no chão. Parece simples, mas é um dos melhores treinos de equilíbrio e controle que existem, e entra em linha com praticamente qualquer manobra.",
+    "preRequisitos": ["Andar com confiança e velocidade no flat", "Levantar o nose parado e segurar o equilíbrio por alguns segundos", "Frear e descer do shape andando sem cair"],
+    "base": "Pé de trás sobre o tail, mas sem pisar na ponta extrema para não raspar. Pé da frente sobre os parafusos dianteiros, joelhos flexionados e braços livres para equilibrar — manual se faz com o corpo inteiro, não só com os pés.",
+    "passos": [
+      "Comece andando numa velocidade média em piso liso e longo: manual devagar demais é mais difícil, porque falta embalo para equilibrar.",
+      "Desloque o peso para trás aos poucos, pressionando o tail sem bater, até o nose levantar do chão.",
+      "Ache o ponto de equilíbrio: nose levantado o suficiente para as rodinhas da frente saírem do chão, mas sem o tail raspar atrás.",
+      "Mantenha os joelhos flexionados e faça microajustes com quadril e braços — equilíbrio de manual é correção constante, não posição travada.",
+      "Olhe para frente, para onde você quer chegar, e não para o nose levantado.",
+      "Para sair, desloque o peso para frente com calma e baixe o nose até as quatro rodinhas tocarem o chão.",
+      "Saia andando normal e só tente conectar com ollie ou flip quando segurar vários metros sem raspar."
+    ],
+    "errosComuns": [
+      "Levantar o nose demais e raspar o tail no chão, freando de repente e caindo para trás.",
+      "Travar o corpo duro, sem microajustes de quadril e braços, e perder o equilíbrio em dois metros.",
+      "Olhar para os pés o tempo todo, o que joga o peso para frente e derruba o nose.",
+      "Tentar manual quase parado, sem embalo, e concluir que não leva jeito."
+    ],
+    "treino": "Marque uma distância no chão — duas linhas, uma sombra, o comprimento de uma quadra — e tente passar de um ponto ao outro sem baixar o nose. Treine um pouco todo dia no fim da sessão, alternando manual normal e nose manual. Quando segurar bem, coloque um ollie na entrada e outro na saída.",
+    "seguranca": "A queda clássica é para trás, de costas e quadril no chão, quando o tail raspa e o shape escapa para frente. Aprenda a descer correndo para trás ou sentar e rolar, treine em piso liso e evite manual em descida até dominar no flat.",
+    "faq": [
+      {"pergunta": "Manual conta como manobra mesmo sem pular?", "resposta": "Conta, e muito: manual longo e controlado, entrando e saindo de manobra, é respeitado em qualquer sessão. Ele também melhora seu equilíbrio para todo o resto."},
+      {"pergunta": "Por que meu tail raspa sempre?", "resposta": "Peso demais para trás ou pé de trás muito na ponta do tail. Traga o pé um pouco para dentro, levante o nose menos e corrija com o quadril, não pisando mais forte."},
+      {"pergunta": "Qual a diferença entre manual e nose manual?", "resposta": "No manual você equilibra nas rodinhas de trás, com o nose no ar. No nose manual é o contrário: peso na frente, tail levantado — geralmente um pouco mais difícil de segurar."}
+    ],
+    "proximas": ["ollie", "pop-shove-it", "kickflip"]
+  },
+  {
+    "slug": "boardslide",
+    "nome": "Boardslide",
+    "nomeEn": "Boardslide",
+    "nivel": "Intermediário",
+    "resumo": "No boardslide você desliza com o meio do shape sobre um corrimão, cano ou borda, com o corpo de frente para o obstáculo. É o slide mais clássico do street e o primeiro que a maioria aprende em corrimão baixo e flat bar.",
+    "preRequisitos": ["ollie", "frontside-180", "Ollie andando e caindo de switch com controle", "Deslizar de lado numa borda baixa e larga, como um meio-fio encerado"],
+    "base": "Base de ollie, com os pés firmes nos parafusos e o corpo preparado para girar 90 graus no ar. Na entrada, você aborda o obstáculo em ângulo, não totalmente de frente nem totalmente paralelo.",
+    "passos": [
+      "Escolha um flat bar baixo ou uma borda larga e encerada para começar — corrimão de escada é para depois, não para aprender.",
+      "Ande em velocidade média em direção ao obstáculo, em ângulo leve, e agache preparando o ollie.",
+      "Dê o ollie e gire o corpo 90 graus de frente para o obstáculo, levando o shape junto com os pés.",
+      "Pouse o meio do shape sobre o cano ou borda, com o peso centrado entre os pés e os joelhos flexionados.",
+      "Deslize mantendo o olhar no fim do obstáculo, ombros alinhados com ele e braços abertos para equilibrar.",
+      "Perto do fim, gire os ombros de volta e tire o shape do obstáculo com um leve empurrão dos pés.",
+      "Caia com os dois pés nos parafusos, absorva agachando e saia andando — de switch ou normal, conforme o giro da saída."
+    ],
+    "errosComuns": [
+      "Entrar sem velocidade e travar no meio do slide, caindo sobre o obstáculo.",
+      "Jogar o peso para o lado dos calcanhares e o shape escapar para frente, deixando você sentado no cano.",
+      "Olhar para os pés durante o slide em vez de olhar para o fim do obstáculo.",
+      "Tentar aprender direto em corrimão alto ou de escada, sem dominar o flat bar baixo."
+    ],
+    "treino": "Comece deslizando parado ou quase parado numa borda baixa, só para sentir o shape sobre o obstáculo, depois andando devagar no flat bar. Aumente a velocidade e o comprimento do slide aos poucos, e só suba a altura do obstáculo quando sair andando na maioria das tentativas.",
+    "seguranca": "Slide envolve cair sobre metal e concreto: capacete e joelheira são bem-vindos no aprendizado, principalmente em corrimão. Confira se o obstáculo está firme e encerado na medida — seco demais trava, encerado demais escapa — e nunca treine sozinho em corrimão de escada.",
+    "faq": [
+      {"pergunta": "Boardslide e lipslide são a mesma coisa?", "resposta": "Não: no boardslide o shape passa por cima do obstáculo com o corpo de frente para ele; no lipslide o tail passa por cima e o corpo fica de costas. O boardslide costuma ser o primeiro a sair."},
+      {"pergunta": "Por que travo no meio do cano?", "resposta": "Falta de velocidade, peso mal distribuído ou obstáculo seco. Entre com mais embalo, centre o peso entre os pés e confira a cera — slide precisa deslizar, não agarrar."},
+      {"pergunta": "Caio sempre de switch na saída, está certo?", "resposta": "Pode estar: dependendo de como você gira para sair, cai de switch ou na base normal. O importante é cair nos parafusos e sair andando, sem pivotar no chão."}
+    ],
+    "proximas": ["noseslide", "50-50", "frontside-180"]
+  },
+  {
+    "slug": "noseslide",
+    "nome": "Noseslide",
+    "nomeEn": "Noseslide",
+    "nivel": "Intermediário",
+    "resumo": "No noseslide quem desliza sobre a borda é a parte de baixo do nose, com o corpo de frente para o obstáculo e o shape atravessado. É um slide elegante, muito usado em borda de praça e banco, e pede precisão na entrada.",
+    "preRequisitos": ["ollie", "boardslide", "Ollie alto e preciso andando, caindo sempre nos parafusos", "Equilíbrio em nose manual por alguns metros ajuda bastante"],
+    "base": "Base de ollie com o pé da frente um pouco mais perto do nose, pronto para pressionar ele sobre a borda. O pé de trás fica leve, só acompanhando, porque o peso do slide vai quase todo para a frente.",
+    "passos": [
+      "Escolha uma borda baixa, larga e bem encerada — banco de praça ou borda de concreto são o cenário clássico do noseslide.",
+      "Ande em velocidade média paralelo à borda, um pouco afastado dela, e agache preparando o ollie.",
+      "Dê o ollie girando o corpo de frente para a borda e leve o nose até ela, com o shape atravessado em relação à direção do movimento.",
+      "Pouse a parte de baixo do nose sobre a borda e transfira o peso para o pé da frente, mantendo o tail levantado e livre.",
+      "Deslize olhando para o fim da borda, com o joelho da frente flexionado e o corpo sobre o nose, sem deixar o shape girar sozinho.",
+      "Perto do fim, alivie o peso da frente e gire os ombros para tirar o shape da borda.",
+      "Caia com os dois pés nos parafusos e saia andando, absorvendo o impacto com os joelhos."
+    ],
+    "errosComuns": [
+      "Entrar com o shape pouco atravessado e bater a rodinha da frente na borda, travando de cara.",
+      "Deixar o peso no pé de trás, fazendo o tail descer e o slide virar um tropeço.",
+      "Abordar a borda de frente demais, sem ângulo, e não conseguir deslizar para o lado.",
+      "Olhar para o nose durante o slide e perder o equilíbrio para frente."
+    ],
+    "treino": "Comece deslizando o nose parado sobre uma borda baixa para sentir onde ele encaixa, depois andando devagar com slides curtos. Aumente o comprimento aos poucos e treine a saída para os dois lados. Borda bem encerada faz diferença enorme: sem cera, o nose agarra e você voa para frente.",
+    "seguranca": "A queda típica é para frente, quando o nose trava na borda e o corpo continua. Use capacete e munhequeira no aprendizado, confira a cera da borda antes e comece em borda baixa, longe de rua e de gente sentada no banco.",
+    "faq": [
+      {"pergunta": "Noseslide é mais difícil que boardslide?", "resposta": "Para a maioria, um pouco: ele pede entrada mais precisa e equilíbrio sobre o nose. Quem já tem boardslide e nose manual costuma pegar rápido."},
+      {"pergunta": "Por que meu nose trava e eu voo para frente?", "resposta": "Borda seca, entrada sem ângulo ou peso demais sobre o nose sem velocidade. Encerar a borda, entrar com embalo e manter o corpo sobre o slide, sem se jogar para frente, resolve a maior parte."},
+      {"pergunta": "Dá para fazer noseslide em corrimão?", "resposta": "Dá, mas é bem mais difícil e arriscado que em borda larga. Aprenda e domine em banco e borda de praça antes de pensar em cano."}
+    ],
+    "proximas": ["boardslide", "crooked-grind", "50-50"]
+  },
+  {
+    "slug": "50-50",
+    "nome": "50-50",
+    "nomeEn": "50-50 Grind",
+    "nivel": "Intermediário",
+    "resumo": "O 50-50 é o grind em que os dois trucks deslizam sobre a borda ou o cano ao mesmo tempo, com o shape paralelo ao obstáculo. É a porta de entrada dos grinds e a manobra que ensina a travar truck e sair andando.",
+    "preRequisitos": ["ollie", "Ollie andando em velocidade e caindo nos parafusos sempre", "Subir e descer de uma borda baixa andando, sem manobra, para perder o medo da altura"],
+    "base": "Base de ollie, pés firmes sobre os parafusos, corpo alinhado com a direção do obstáculo. A abordagem é quase paralela à borda, com ângulo bem leve, diferente dos slides que entram atravessados.",
+    "passos": [
+      "Comece numa borda baixa e larga, como um meio-fio ou banco baixo, antes de pensar em cano ou corrimão.",
+      "Ande em velocidade média paralelo à borda, bem perto dela, e agache preparando o ollie.",
+      "Dê um ollie baixo e preciso, só o suficiente para os trucks passarem a altura da borda, sem pular para longe dela.",
+      "Pouse os dois trucks sobre a borda ao mesmo tempo, com o shape paralelo e o peso distribuído entre os pés.",
+      "Deslize olhando para o fim da borda, joelhos flexionados e corpo sobre o shape, sem inclinar para dentro nem para fora.",
+      "Perto do fim, alivie o peso e desloque o corpo levemente para fora da borda para sair do grind.",
+      "Caia com os dois pés nos parafusos no chão, absorva agachando e saia andando reto."
+    ],
+    "errosComuns": [
+      "Pular para cima da borda em vez de pular ao lado dela, caindo com o shape atravessado ou com um truck só.",
+      "Inclinar o corpo para dentro da borda e travar as rodinhas nela, caindo sobre o obstáculo.",
+      "Entrar sem velocidade e parar no meio do grind, tendo que descer a pé.",
+      "Olhar para os trucks durante o grind em vez de olhar para o fim da borda."
+    ],
+    "treino": "Treine primeiro só subir na borda e descer andando, sem deslizar, para calibrar altura e distância. Depois grinds curtos com velocidade, aumentando o comprimento aos poucos. Quando sair consistente na borda baixa, passe para flat bar baixo e só então para corrimão.",
+    "seguranca": "Grind errado joga o skatista sobre a borda ou para o outro lado dela. Capacete e joelheira no aprendizado, borda baixa e firme para começar, e nada de corrimão de escada sem dominar o flat bar. Confira também se não há gente do outro lado da borda.",
+    "faq": [
+      {"pergunta": "Por que só um truck pega na borda?", "resposta": "Ollie torto ou abordagem longe demais da borda. Ande mais perto, pule reto e baixo, e pense em pousar o shape paralelo, com os dois trucks juntos."},
+      {"pergunta": "50-50 em borda ou em cano, qual aprendo primeiro?", "resposta": "Em borda baixa e larga, sem dúvida. Cano exige precisão maior de equilíbrio e a queda é mais feia; ele vem depois que o grind em borda estiver consistente."},
+      {"pergunta": "Preciso encerar a borda para grind?", "resposta": "Um pouco de cera ajuda o truck a deslizar, principalmente em concreto áspero. Mas excesso de cera deixa o grind escorregadio demais e difícil de controlar no começo."}
+    ],
+    "proximas": ["crooked-grind", "boardslide", "noseslide"]
+  },
+  {
+    "slug": "crooked-grind",
+    "nome": "Crooked Grind",
+    "nomeEn": "Crooked Grind",
+    "nivel": "Avançado",
+    "resumo": "No crooked grind só o truck da frente desliza sobre a borda, com o shape inclinado e o nose pressionado contra ela, enquanto o tail fica levantado e atravessado. É um grind técnico e estiloso, que pede precisão de entrada e controle fino do peso na frente.",
+    "preRequisitos": ["50-50", "noseslide", "Ollie preciso andando em velocidade, caindo sempre nos parafusos", "Nose manual controlado ajuda no equilíbrio sobre o truck da frente"],
+    "base": "Base de ollie com o pé da frente firme sobre os parafusos dianteiros, pronto para pressionar o nose contra a borda. O pé de trás fica leve, porque o tail vai ficar no ar durante todo o grind.",
+    "passos": [
+      "Escolha uma borda baixa e bem encerada para aprender — crooked em cano é etapa posterior, bem mais difícil.",
+      "Ande em velocidade média em ângulo leve em direção à borda, como quem vai de noseslide, e agache preparando o ollie.",
+      "Dê o ollie levando o truck da frente até a borda, com o shape atravessado em relação a ela.",
+      "Trave o truck da frente sobre a borda e pressione o nose contra ela, inclinando o shape com o tail levantado e apontando para fora.",
+      "Transfira quase todo o peso para o pé da frente e deslize olhando para o fim da borda, com o joelho dianteiro bem flexionado.",
+      "Mantenha o tail no ar sem deixar ele descer e bater na borda, corrigindo o ângulo com o quadril.",
+      "No fim da borda, alivie a pressão da frente, gire os ombros para endireitar o shape e caia com os dois pés nos parafusos, saindo andando."
+    ],
+    "errosComuns": [
+      "Entrar paralelo demais, como 50-50, e o truck da frente não travar no ângulo do crooked.",
+      "Deixar o tail descer e raspar na borda, travando o grind e jogando o corpo para frente.",
+      "Peso insuficiente no pé da frente: o nose não pressiona a borda e o shape escapa para fora.",
+      "Tentar aprender direto em corrimão ou cano alto, sem dominar a borda baixa."
+    ],
+    "treino": "Comece travando a posição parado sobre uma borda baixa, com alguém segurando ou apoiando a mão, só para sentir o ângulo do shape e onde vai o peso. Depois entradas andando devagar com grinds curtos, aumentando velocidade e comprimento aos poucos. Filme de frente: o crooked certo tem o shape bem inclinado e o tail claramente no ar.",
+    "seguranca": "É grind de queda para frente quando trava: capacete, joelheira e munhequeira fazem sentido no aprendizado. Borda baixa, firme e encerada, área de saída livre e nada de tentar em corrimão de escada sem consistência total na borda.",
+    "faq": [
+      {"pergunta": "Qual a diferença entre crooked e noseslide?", "resposta": "No noseslide desliza a parte de baixo do nose sobre a borda; no crooked quem desliza é o truck da frente, com o nose pressionado contra a borda e o shape inclinado. São entradas parecidas, mas o contato é outro."},
+      {"pergunta": "Por que meu shape escapa da borda no meio do grind?", "resposta": "Falta pressão do nose contra a borda ou o ângulo de entrada está paralelo demais. Entre mais atravessado e jogue o peso de verdade sobre o pé da frente."},
+      {"pergunta": "Crooked em cano é muito mais difícil?", "resposta": "Sim, porque no cano não há superfície larga para apoiar o nose e o equilíbrio é todo no truck. Domine em borda, depois flat bar baixo, e só então pense em corrimão."}
+    ],
+    "proximas": ["50-50", "noseslide", "boardslide"]
+  },
+  {
+    "slug": "drop-in",
+    "nome": "Drop-in",
+    "nomeEn": "Drop-in",
+    "nivel": "Intermediário",
+    "resumo": "O drop-in é a entrada na rampa: você coloca o tail no coping, pisa firme no nose e desce a transição andando, sem hesitar no meio. É a manobra que destrava bowl, half pipe e qualquer pista de transição, e também a que mais pune quem entra com medo e peso para trás.",
+    "preRequisitos": ["Andar com muita confiança no flat e em rampa leve", "Subir e descer uma rampa pequena andando, sem manobra", "Cair de joelhos com joelheira e escorregar sem se machucar, se for treinar em transição"],
+    "base": "Shape perpendicular à borda da rampa, com o tail apoiado no coping ou na borda e as rodinhas de trás travadas nela. Pé de trás sobre o tail pressionando ele contra a borda, pé da frente ainda fora do shape ou leve sobre os parafusos, corpo de frente para a descida.",
+    "passos": [
+      "Comece na menor rampa da pista, uma quarter bem baixinha e pouco inclinada — drop-in se aprende em rampa pequena, não no bowl grande.",
+      "Coloque o tail sobre o coping com o shape apontando para baixo da rampa e pise com o pé de trás sobre o tail, travando as rodinhas de trás na borda.",
+      "Coloque o pé da frente sobre os parafusos dianteiros, ainda sem transferir o peso, e segure numa grade ou na mão de alguém nas primeiras vezes se precisar.",
+      "Respire, olhe para a base da rampa e decida: drop-in não combina com hesitação, a decisão é antes de pisar.",
+      "Transfira o peso para o pé da frente pisando firme no nose, como quem pisa num degrau para baixo, e incline o corpo para dentro da rampa acompanhando a inclinação dela.",
+      "Mantenha os joelhos flexionados e o corpo perpendicular à superfície da rampa durante a descida, sem jogar o peso para trás.",
+      "Chegue à base da rampa com os joelhos moles, absorva a transição para o flat e saia andando até a outra parede."
+    ],
+    "errosComuns": [
+      "Pisar no nose sem convicção, com o peso ainda para trás: o shape escapa para frente e você cai de costas na rampa.",
+      "Hesitar com um pé dentro e outro fora, perdendo o equilíbrio na borda antes de descer.",
+      "Olhar para os pés ou para o coping em vez de olhar para a base da rampa.",
+      "Tentar a primeira vez numa rampa alta ou muito vertical, sem progressão pelas rampas menores."
+    ],
+    "treino": "Progressão é tudo: primeiro desça rampas leves andando a partir do flat, depois drop-in na menor quarter da pista, com alguém do lado dando a mão se ajudar. Repita na mesma rampa até sair automático, sem pensar, e só então suba um tamanho de rampa por vez. Treinar cair de joelhos com joelheira, escorregando pela transição, tira boa parte do medo.",
+    "seguranca": "Capacete é obrigatório no aprendizado de drop-in e em qualquer transição, junto com joelheira e cotoveleira — queda de costas na rampa bate cabeça e quadril com força. Nunca tente sozinho numa rampa que você ainda não domina, confira se a base da rampa está livre e respeite a progressão de altura sem pular etapas.",
+    "faq": [
+      {"pergunta": "Por que caio de costas toda vez que tento?", "resposta": "Peso para trás na hora de pisar no nose. O movimento certo é pisar firme para baixo e inclinar o corpo para dentro da rampa, acompanhando a inclinação dela — quem tenta ficar reto em relação ao chão cai para trás."},
+      {"pergunta": "Posso segurar na mão de alguém nas primeiras vezes?", "resposta": "Pode e ajuda muito a perder o medo, desde que a pessoa esteja firme na borda e solte assim que você descer. Depois de algumas descidas segurando, faça sozinho na mesma rampa pequena antes de subir de tamanho."},
+      {"pergunta": "Qual rampa escolho para a primeira vez?", "resposta": "A menor e menos inclinada da pista, de preferência uma quarter baixinha com transição suave. Se a pista só tiver rampa grande, treine antes descendo rampas leves a partir do flat e peça ajuda a quem já anda de transição."}
+    ],
+    "proximas": ["manual", "boardslide", "50-50"]
+  }
+]
