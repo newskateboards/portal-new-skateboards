@@ -351,3 +351,18 @@ details{max-width:48rem;margin:.6rem auto}
 .live-credito a{color:var(--yellow);font-weight:700}
 .live-linha{margin-top:.35rem}
 .live-linha .badge-live{font-size:.72rem;padding:.12rem .55rem}
+
+/* ===== seletor de idioma PT/ES/EN ===== */
+.idiomas{display:flex;gap:.35rem;align-items:center}
+.idioma-btn{background:transparent;border:1px solid #ffffff55;color:#fff;border-radius:999px;
+  padding:.32rem .62rem;font:inherit;font-size:.78rem;font-weight:800;cursor:pointer;line-height:1}
+.idioma-btn:hover{background:#ffffff22}
+.idioma-btn.ativo{background:var(--yellow);color:var(--navy);border-color:var(--yellow)}
+.idioma-btn:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+.idiomas-mobile{display:none}
+@media(max-width:767px){
+  .idiomas-mobile{display:flex;grid-column:1/-1;justify-content:center;padding:.15rem 0 .55rem}
+}
+.idiomas-pagina{justify-content:center;padding:.2rem 0 .7rem}
+.aviso-idioma{color:var(--dim);font-size:.85rem;font-style:italic}
+html[lang="pt-BR"] .aviso-idioma{display:none}

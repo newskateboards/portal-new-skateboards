@@ -88,6 +88,7 @@ def nav(ativa="eventos"):
       <img src="/assets/logo-new.jpg" alt="New Skateboards" class="logo">
       <span class="logo-sub">Portal do skate brasileiro</span>
     </a>
+    <div class="idiomas-slot idiomas-pagina"></div>
   </div>
   <nav class="nav" aria-label="Seções do portal"><div class="nav-inner nav-pagina">{links}</div></nav>
 </header>"""
@@ -99,7 +100,8 @@ def rodape():
 <p><a href="/#eventos">Calendário de eventos</a> · <a href="/pistas/">Mapa de pistas</a> ·
 <a href="/#noticias">Notícias</a> · <a href="/#envie">Envie sua manobra</a> ·
 <a href="/#anuncie">Anuncie no Portal</a></p>
-</div></footer>"""
+</div></footer>
+<script src="/i18n.js?v=1"></script>"""
 
 
 def pagina(titulo, descricao, url, schema, corpo):
@@ -124,7 +126,7 @@ def pagina(titulo, descricao, url, schema, corpo):
 <link rel="icon" href="/assets/logo-new.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&amp;family=Archivo+Black&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=15">
+<link rel="stylesheet" href="/styles.css?v=16">
 <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
 </head>
 <body>

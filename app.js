@@ -132,6 +132,7 @@ async function paginaInicio(){
 async function paginaNoticias(){
   const d=await carregar(); const visiveis=d.noticias.slice(0,noticiasVisiveis);
   return `${titulo('Notícias de skate','Arquivo completo do Portal: as matérias novas entram no topo e as antigas continuam aqui')}
+  <p class="aviso-idioma centro">As notícias são publicadas em português, a língua da cena brasileira. A interface do Portal está no seu idioma.</p>
   <p class="centro"><button class="btn" id="btn-atualizar">↻ Atualizar notícias</button> <span class="data">Atualizado de hora em hora · ${d.noticias.length} matérias no arquivo</span></p>
   ${visiveis[0]?cardNoticia(visiveis[0],true):''}
   <div class="grade grade-3">${visiveis.slice(1).map(n=>cardNoticia(n)).join('')}</div>
@@ -147,6 +148,7 @@ async function paginaMateria(id){
   return `<article class="artigo"><p class="data"><a href="#inicio">Início</a> › <a href="#noticias">Notícias</a> › ${esc(n.category)}</p>
   <p><a href="#noticias">← Voltar</a></p><span class="badge">${esc(n.category)}</span>
   <p class="data">🕐 ${esc(n.publishedLabel||'Arquivo do Portal')}</p><p class="data">Fonte: ${esc(n.sourceName)}</p>
+  <p class="aviso-idioma">As notícias são publicadas em português, a língua da cena brasileira. A interface do Portal está no seu idioma.</p>
   <h1>${esc(n.title)}</h1><p class="resumo"><strong>${esc(n.summary)}</strong></p>
   <img class="foto" src="${esc(fotoNoticia(n))}" alt="${esc(n.title)}" style="object-position:${esc(n.imagePosition||'50% 50%')}"><p class="credito">${creditoNoticia(n)}</p>
   ${corpo}

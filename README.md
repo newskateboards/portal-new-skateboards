@@ -12,6 +12,7 @@ e busca `#pistas?q=&uf=SP&tipo=Bowl`.
 
 - `index.html` — SEO (title/description/OG/JSON-LD Organization+WebSite+FAQPage), conteúdo sem-JS
 - `styles.css` / `app.js` — visual navy `#0f1e3f`, amarelo `#f5c400`, Archivo/Archivo Black
+- `i18n.js` — seletor de idioma PT/ES/EN (ver seção abaixo)
 - `data/noticias.json` — arquivo de notícias (acumula, mais nova primeiro, antigas nunca apagadas)
 - `data/pistas.json` — 400 pistas / 241 cidades / 27 estados
 - `data/lojas.json` — 11 lojas com link oficial
@@ -59,6 +60,29 @@ Na rotina de hora em hora, em vez de sincronizar com o Marcos:
    O GitHub Pages atualiza sozinho em ~1 minuto. Nenhuma ação do Marcos.
 6. Avisar o Marcos só quando entrar notícia nova de verdade (regra atual),
    sem pedir sincronização.
+
+## Idiomas PT / ES / EN (seletor no topo, 29/12/2026)
+
+- Botões 🇧🇷 PT | 🇪🇸 ES | 🇺🇸 EN no topo (desktop e mobile, e nas páginas
+  geradas de pistas/eventos). Padrão PT, sem redirect por IP; a escolha fica
+  no `localStorage` (`portal-lang`) e vale ao navegar. `?lang=es|en|pt`
+  também funciona para compartilhar link já no idioma.
+- Como traduz: `i18n.js` tem dicionário de texto PT exato → ES/EN + padrões
+  regex para frases com nome/cidade/número interpolados. Traduz navegação,
+  títulos, botões, formulários (#envie, #anuncie, cadastro de pista/foto,
+  contato), guia, lojas, eventos (UI), rodapé, sucesso/erro e o template das
+  páginas geradas (ficha, FAQ, breadcrumbs). Conteúdo novo que o `app.js`
+  renderiza é traduzido na hora (MutationObserver).
+- O que fica em PT de propósito: título/resumo/corpo das notícias (com aviso
+  discreto traduzido na página de notícias e na matéria), nota/descrição de
+  evento, nome de pista/loja/cidade e endereço. **A rotina horária de
+  notícias não muda nada**: continua publicando em PT em `data/noticias.json`
+  do mesmo jeito; a interface em volta traduz sozinha.
+- String nova de interface no `app.js`/geradores: adicionar a tradução em
+  `i18n.js` (senão ela aparece em PT nos outros idiomas — nunca quebra).
+- SEO: não há URL própria por idioma, então **sem hreflang** (hreflang falso
+  prejudica). Canonical/sitemap seguem PT. Se um dia houver `/es/` e `/en/`
+  de verdade, aí sim entra hreflang recíproco.
 
 ## Formulários (Contato e Cadastro de pista)
 
