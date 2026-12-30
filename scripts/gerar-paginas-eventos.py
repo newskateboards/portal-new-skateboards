@@ -88,7 +88,7 @@ def nav(ativa="eventos"):
       <img src="/assets/logo-new.jpg" alt="New Skateboards" class="logo">
       <span class="logo-sub">Portal do skate brasileiro</span>
     </a>
-    <div class="idiomas-slot idiomas-pagina"></div>
+    <div class="topo-acoes-pagina"><div class="live-slot"><a class="live-topo estado-apagado" href="/#eventos" aria-label="Nenhuma transmissão ao vivo agora — ver calendário de eventos" title="Nenhuma transmissão ao vivo agora — ver calendário de eventos"><span class="live-ponto" aria-hidden="true"></span>AO VIVO</a></div><div class="idiomas-slot idiomas-pagina"></div></div>
   </div>
   <nav class="nav" aria-label="Seções do portal"><div class="nav-inner nav-pagina">{links}</div></nav>
 </header>"""
@@ -101,7 +101,8 @@ def rodape():
 <a href="/#noticias">Notícias</a> · <a href="/#envie">Envie sua manobra</a> ·
 <a href="/#anuncie">Anuncie no Portal</a></p>
 </div></footer>
-<script src="/i18n.js?v=1"></script>"""
+<script src="/i18n.js?v=2"></script>
+<script src="/live-topo.js?v=1"></script>"""
 
 
 def pagina(titulo, descricao, url, schema, corpo):
@@ -126,7 +127,7 @@ def pagina(titulo, descricao, url, schema, corpo):
 <link rel="icon" href="/assets/logo-new.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&amp;family=Archivo+Black&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=16">
+<link rel="stylesheet" href="/styles.css?v=17">
 <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
 </head>
 <body>
@@ -145,7 +146,7 @@ def bloco_live(e):
     if not live:
         return ""
     if ao_vivo(e):
-        return f"""<section class="faixa faixa-live" aria-label="Transmissão ao vivo">
+        return f"""<section class="faixa faixa-live" id="ao-vivo" aria-label="Transmissão ao vivo">
 <div class="live-cab"><span class="badge-live">● AO VIVO AGORA</span>
 <h2>{esc(e['title'])} — transmissão oficial</h2></div>
 <div class="live-player"><iframe src="{esc(embed_url(live))}" title="Transmissão oficial — {esc(e['title'])}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>

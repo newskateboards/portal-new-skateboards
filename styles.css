@@ -366,3 +366,31 @@ details{max-width:48rem;margin:.6rem auto}
 .idiomas-pagina{justify-content:center;padding:.2rem 0 .7rem}
 .aviso-idioma{color:var(--dim);font-size:.85rem;font-style:italic}
 html[lang="pt-BR"] .aviso-idioma{display:none}
+
+/* ===== indicador AO VIVO no topo (ideia do Marcos, 29/12) ===== */
+.topo-acoes{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;justify-content:flex-end}
+.topo-acoes-mobile{display:none}
+.topo-acoes-pagina{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;justify-content:center;padding:.2rem 0 .7rem}
+.topo-acoes-pagina .idiomas-pagina{padding:0}
+.live-slot{display:flex}
+.live-topo{display:inline-flex;align-items:center;gap:.45rem;border:1px solid #ffffff55;
+  color:#cdd6ee;background:#ffffff14;border-radius:999px;padding:.32rem .7rem;
+  font-size:.78rem;font-weight:900;letter-spacing:.06em;line-height:1;white-space:nowrap}
+.live-topo:hover{filter:brightness(1.2)}
+.live-topo:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+.live-ponto{width:.55rem;height:.55rem;border-radius:50%;background:#8a94ad;flex:0 0 auto}
+.live-topo.estado-programada{background:var(--yellow);border-color:var(--yellow);color:var(--navy)}
+.live-topo.estado-programada .live-ponto{background:#d90429}
+.live-topo.estado-programada:focus-visible{outline-color:#fff}
+.live-topo.estado-ao-vivo{background:#d90429;border-color:#d90429;color:#fff;
+  animation:pulso-live 1.6s ease-in-out infinite}
+.live-topo.estado-ao-vivo .live-ponto{background:#fff;animation:pulso-ponto 1.6s ease-in-out infinite}
+@keyframes pulso-ponto{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.45);opacity:.6}}
+@media(max-width:767px){
+  .topo-acoes-mobile{display:flex;grid-column:1/-1;align-items:center;justify-content:center;
+    gap:.5rem;flex-wrap:wrap;padding:.15rem 0 .55rem}
+  .topo-acoes-mobile .idiomas-mobile{display:flex;padding:0}
+}
+@media(prefers-reduced-motion:reduce){
+  .live-topo.estado-ao-vivo,.live-topo.estado-ao-vivo .live-ponto,.badge-live{animation:none}
+}

@@ -127,7 +127,7 @@ def cabecalho(titulo, descricao, canonical, og_image, schema):
 <link rel="icon" href="/assets/logo-new.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&amp;family=Archivo+Black&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=16">
+<link rel="stylesheet" href="/styles.css?v=17">
 <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
 </head>
 <body>
@@ -137,7 +137,7 @@ def cabecalho(titulo, descricao, canonical, og_image, schema):
       <img src="/assets/logo-new.jpg" alt="New Skateboards" class="logo">
       <span class="logo-sub">Portal do skate brasileiro</span>
     </a>
-    <div class="idiomas-slot idiomas-pagina"></div>
+    <div class="topo-acoes-pagina"><div class="live-slot"><a class="live-topo estado-apagado" href="/#eventos" aria-label="Nenhuma transmissão ao vivo agora — ver calendário de eventos" title="Nenhuma transmissão ao vivo agora — ver calendário de eventos"><span class="live-ponto" aria-hidden="true"></span>AO VIVO</a></div><div class="idiomas-slot idiomas-pagina"></div></div>
   </div>
   <nav class="nav" aria-label="Seções do portal"><div class="nav-inner nav-pagina">{nav}</div></nav>
 </header>
@@ -163,7 +163,8 @@ def rodape():
     </div>
   </div>
 </footer>
-<script src="/i18n.js?v=1"></script>
+<script src="/i18n.js?v=2"></script>
+<script src="/live-topo.js?v=1"></script>
 </body>
 </html>
 """

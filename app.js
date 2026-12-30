@@ -83,7 +83,7 @@ function eventoAoVivo(e,agora=new Date()){const l=e.live;if(!l||!liveEmbedUrl(e)
  return agora>=ini&&agora<=fim;}
 function faixaLive(eventos){const e=eventos.find(x=>eventoAoVivo(x));if(!e)return '';
  const l=e.live;
- return `<section class="faixa faixa-live" aria-label="Transmissão ao vivo"><div class="live-cab"><span class="badge-live">● AO VIVO AGORA</span>
+ return `<section class="faixa faixa-live" id="ao-vivo" aria-label="Transmissão ao vivo"><div class="live-cab"><span class="badge-live">● AO VIVO AGORA</span>
  <h2>${esc(e.title)}</h2><p>${esc(dataEvento(e))} · ${esc(e.place)} · ${esc(e.city)}${e.uf?' · '+esc(e.uf):''}</p></div>
  <div class="live-player"><iframe src="${esc(liveEmbedUrl(e))}" title="Transmissão oficial — ${esc(e.title)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
  <p class="live-credito">Transmissão oficial de <strong>${esc(l.channelName||e.sourceName)}</strong> — o player é do canal organizador.

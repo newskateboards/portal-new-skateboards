@@ -199,6 +199,15 @@ transmissão pirata/de terceiro. Na dúvida sobre ser oficial, não embute.
   programada com embed válido) ganha faixa "AO VIVO AGORA" na home e em
   `#eventos`, player 16:9 responsivo. Sem live: nenhum player; evento com
   transmissão programada mostra "transmissão oficial aqui no dia" na lista.
+- Indicador AO VIVO no topo (`live-topo.js`, ideia do Marcos 29/12):
+  pill no header da home e das páginas geradas (pistas/eventos), ao lado
+  do seletor de idioma, lendo `data/eventos.json` a cada 5 min. Estados:
+  apagado/cinza sem transmissão (clique → `/#eventos`, nunca botão morto);
+  âmbar "HOJE · HH:MM" com live oficial programada em até 24h (clique →
+  página do evento); vermelho pulsante com transmissão oficial rolando
+  (clique → `/eventos/<slug>/#ao-vivo`, direto no player). Só acende com
+  embed ou `watchUrl` oficial; respeita `prefers-reduced-motion`;
+  PT/ES/EN (AO VIVO / EN VIVO / LIVE).
 - Páginas SEO por evento: `python3 scripts/gerar-paginas-eventos.py` gera
   `/eventos/` + `/eventos/<slug>/` (ficha, onde assistir, FAQ, schema
   SportsEvent, pistas da cidade, outros eventos). Rodar junto do
