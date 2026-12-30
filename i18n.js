@@ -663,6 +663,31 @@ Object.assign(I18N_EN,{
 'Professor de skate':'Skate teacher','Falar com o professor ›':'Talk to the teacher ›',
 'Você dá aula de skate?':'Do you teach skateboarding?','Quer aprender sozinho primeiro?':'Want to learn on your own first?',
 });
+/* ===== catálogo de manobras expandido (29/12/2026) ===== */
+Object.assign(I18N_ES,{
+'Base e flatground':'Base y flatground','Grinds e slides':'Grinds y slides',
+'Transição, bowl e vert':'Transición, bowl y vert','Street e obstáculos':'Street y obstáculos',
+'Andar, frear, ollie, flips e giros no chão liso: a fundação de todo o resto.':'Andar, frenar, ollie, flips y giros en suelo liso: la base de todo lo demás.',
+'Truck e shape deslizando em borda e corrimão, do 50-50 ao hurricane.':'Truck y tabla deslizando en bordes y barandas, del 50-50 al hurricane.',
+'Mini ramp, bowl e vert: coping, stalls, grabs e aéreos com progressão e capacete.':'Mini ramp, bowl y vert: coping, stalls, grabs y aéreos con progresión y casco.',
+'Escada, gap, hubba, corrimão e parede: obstáculos reais, tamanho por tamanho.':'Escaleras, gaps, hubbas, barandas y paredes: obstáculos reales, tamaño por tamaño.',
+'Regra da casa: manobra nova se aprende em progressão — parado, andando devagar, depois na velocidade. E capacete em transição não é vergonha, é inteligência.':'Regla de la casa: un truco nuevo se aprende en progresión — parado, rodando despacio y después con velocidad. Y el casco en transición no es vergüenza, es inteligencia.',
+'Buscar manobra: kickflip, grind, bowl…':'Buscar truco: kickflip, grind, bowl…','Buscar manobra':'Buscar truco',
+'Nenhuma manobra com esse nome ainda. Tenta “ollie”, “grind” ou “air” — ou manda a sugestão pelo':'Todavía no hay un truco con ese nombre. Prueba “ollie”, “grind” o “air” — o manda la sugerencia por el',
+'contato':'contacto',
+});
+Object.assign(I18N_EN,{
+'Base e flatground':'Basics and flatground','Grinds e slides':'Grinds and slides',
+'Transição, bowl e vert':'Transition, bowl and vert','Street e obstáculos':'Street and obstacles',
+'Andar, frear, ollie, flips e giros no chão liso: a fundação de todo o resto.':'Pushing, stopping, ollies, flips and spins on flat ground: the foundation for everything else.',
+'Truck e shape deslizando em borda e corrimão, do 50-50 ao hurricane.':'Trucks and deck sliding on ledges and rails, from 50-50 to hurricane.',
+'Mini ramp, bowl e vert: coping, stalls, grabs e aéreos com progressão e capacete.':'Mini ramp, bowl and vert: coping, stalls, grabs and airs with progression and a helmet.',
+'Escada, gap, hubba, corrimão e parede: obstáculos reais, tamanho por tamanho.':'Stairs, gaps, hubbas, handrails and walls: real obstacles, one size at a time.',
+'Regra da casa: manobra nova se aprende em progressão — parado, andando devagar, depois na velocidade. E capacete em transição não é vergonha, é inteligência.':'House rule: learn a new trick in progression — stationary, rolling slowly, then at speed. And a helmet in transition is not shame, it is intelligence.',
+'Buscar manobra: kickflip, grind, bowl…':'Search tricks: kickflip, grind, bowl…','Buscar manobra':'Search tricks',
+'Nenhuma manobra com esse nome ainda. Tenta “ollie”, “grind” ou “air” — ou manda a sugestão pelo':'No trick with that name yet. Try “ollie”, “grind” or “air” — or send the suggestion via',
+'contato':'contact',
+});
 const I18N_MESES={janeiro:['enero','January'],fevereiro:['febrero','February'],março:['marzo','March'],
  abril:['abril','April'],maio:['mayo','May'],junho:['junio','June'],julho:['julio','July'],
  agosto:['agosto','August'],setembro:['septiembre','September'],outubro:['octubre','October'],
@@ -689,6 +714,9 @@ function i18nData(texto,lang){
 }
 const I18N_PADROES=[
  [/^Como fazer (.+)$/,'Cómo hacer $1','How to do $1'],
+ [/^(\d+) tutoriais passo a passo, organizados por categoria e nível: do primeiro empurrão ao invert, com os erros que travam todo mundo e como treinar sem se machucar à toa\.$/,'$1 tutoriales paso a paso, organizados por categoría y nivel: del primer empuje al invert, con los errores que frenan a todos y cómo entrenar sin lastimarte.','$1 step-by-step tutorials, organized by category and level: from the first push to the invert, with the mistakes that stall everyone and how to practice without getting hurt for nothing.'],
+ [/^(Base e flatground|Grinds e slides|Transição, bowl e vert|Street e obstáculos) \((\d+)\)$/,'$1 ($2)','$1 ($2)'],
+ [/^(\d+) manobra\(s\) encontrada\(s\)$/,'$1 truco(s) encontrado(s)','$1 trick(s) found'],
  [/^Aprender (.+) ›$/,'Aprender $1 ›','Learn $1 ›'],
  [/^Nível: (.+)$/,'Nivel: $1','Level: $1'],
  [/^Manobras de nível (.+)$/,'Trucos de nivel $1','$1 level tricks'],

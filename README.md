@@ -240,10 +240,14 @@ não hash). Strings traduzidas em `i18n.js` (ES/EN). Sitemap inclui `/sobre/`.
 Aprovado pelo Marcos ("consegue colocar tudo isso aí?"). Páginas estáticas
 geradas por `scripts/gerar-paginas-conteudo.py` a partir de JSON em `data/`:
 
-- `/manobras/` + `/manobras/<slug>/` — 14 tutoriais (ollie ao drop-in) de
-  `data/manobras.json`: nível, pré-requisitos, base, passo a passo, erros
-  comuns, treino, segurança, FAQ, schema HowTo/FAQ. Texto próprio; sem vídeo
-  de terceiro (só embed oficial se um dia entrar).
+- `/manobras/` + `/manobras/<slug>/` — 78 tutoriais de `data/manobras.json`
+  (expandido 29/12/2026 a pedido do Marcos, "colocar todas que puder"),
+  organizados por categoria (Base e flatground 31, Grinds e slides 18,
+  Transição/bowl/vert 19, Street e obstáculos 10) e nível, com busca no
+  índice: pré-requisitos linkados, base, passo a passo, erros comuns, treino,
+  segurança, FAQ, schema HowTo/FAQ. Texto próprio; sem vídeo de terceiro
+  (só embed oficial se um dia entrar). Manobra nova = item no JSON com
+  `categoria` + rodar o gerador e o sitemap.
 - `/guia-montar-skate/` — guia completo de montagem (shape por idade/pé,
   truck, rodas, rolamentos, lixa, faixas de preço em R$ com ressalva,
   checklist, FAQ). O `#guia` da home continua existindo e aponta pra cá.

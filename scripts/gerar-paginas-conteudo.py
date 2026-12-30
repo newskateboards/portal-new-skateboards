@@ -85,7 +85,7 @@ def rodape():
     </div>
   </div>
 </footer>
-<script src="/i18n.js?v=5"></script>
+<script src="/i18n.js?v=6"></script>
 <script src="/live-topo.js?v=1"></script>
 </body>
 </html>
@@ -127,41 +127,76 @@ def faixa_envie():
 
 
 # ---------------------------------------------------------------- manobras
+CATEGORIAS = [
+    ("Base e flatground", "base-e-flatground",
+     "Andar, frear, ollie, flips e giros no chão liso: a fundação de todo o resto."),
+    ("Grinds e slides", "grinds-e-slides",
+     "Truck e shape deslizando em borda e corrimão, do 50-50 ao hurricane."),
+    ("Transição, bowl e vert", "transicao-bowl-e-vert",
+     "Mini ramp, bowl e vert: coping, stalls, grabs e aéreos com progressão e capacete."),
+    ("Street e obstáculos", "street-e-obstaculos",
+     "Escada, gap, hubba, corrimão e parede: obstáculos reais, tamanho por tamanho."),
+]
+
+
 def gerar_manobras(manobras):
     por_slug = {m["slug"]: m for m in manobras}
     niveis = ["Iniciante", "Intermediário", "Avançado"]
+    ordem_nivel = {n: i for i, n in enumerate(niveis)}
     mig, mig_s = migalhas([("Início", "/"), ("Manobras", None)])
-    cards = ""
-    for nivel in niveis:
-        do_nivel = [m for m in manobras if m.get("nivel") == nivel]
-        if not do_nivel:
+    total = len(manobras)
+    nav_cat = "".join(
+        f'<a class="btn btn-outline" href="#{ancora}">{esc(nome)} ({sum(1 for m in manobras if m.get("categoria") == nome)})</a> '
+        for nome, ancora, _ in CATEGORIAS)
+    secoes = ""
+    for nome_cat, ancora, desc_cat in CATEGORIAS:
+        da_cat = sorted((m for m in manobras if m.get("categoria") == nome_cat),
+                        key=lambda m: ordem_nivel.get(m.get("nivel"), 9))
+        if not da_cat:
             continue
-        cards += f"<h2>Manobras de nível {nivel.lower()}</h2><div class=\"grade grade-3\">"
-        for m in do_nivel:
-            cards += f"""<article class="card"><div class="card-corpo">
+        secoes += (f'<section class="secao-manobras" id="{ancora}"><h2>{esc(nome_cat)}</h2>'
+                   f'<p>{esc(desc_cat)}</p><div class="grade grade-3">')
+        for m in da_cat:
+            busca = f"{m['nome']} {m.get('nomeEn','')} {m['nivel']} {nome_cat}".lower()
+            secoes += f"""<article class="card card-manobra" data-busca="{esc(busca)}"><div class="card-corpo">
 <span class="badge">{esc(m['nivel'])}</span>
 <h3><a href="/manobras/{esc(m['slug'])}/">Como fazer {esc(m['nome'])}</a></h3>
 <p class="resumo">{esc(m['resumo'])}</p>
 <p class="btn-centro"><a class="btn" href="/manobras/{esc(m['slug'])}/">Aprender {esc(m['nome'])} ›</a></p>
 </div></article>"""
-        cards += "</div>"
+        secoes += "</div></section>"
     titulo = "Como fazer manobras de skate — tutoriais passo a passo | Portal New Skateboards"
-    desc = ("Tutoriais de manobras de skate passo a passo: ollie, kickflip, heelflip, "
-            "360 flip, boardslide, drop-in e mais, do iniciante ao avançado, com erros "
-            "comuns e treino seguro.")
+    desc = (f"{total} tutoriais de manobras de skate passo a passo: flatground, flips, "
+            "grinds, slides, transição, bowl, escada e corrimão, do iniciante ao "
+            "avançado, com erros comuns e treino seguro.")
     schema = {"@context": "https://schema.org", "@graph": [mig_s,
               {"@type": "ItemList", "name": "Tutoriais de manobras de skate",
+               "numberOfItems": total,
                "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": m["nome"],
                                     "url": f"{BASE}/manobras/{m['slug']}/"}
                                    for i, m in enumerate(manobras)]}]}
     corpo = f"""{mig}
 <section class="conteudo-hero"><h1>Como fazer manobras de skate</h1>
-<p>Do primeiro ollie ao 360 flip: passo a passo de verdade, na ordem certa de aprendizado, com os erros que travam todo mundo e como treinar sem se machucar à toa.</p>
-<p>Regra da casa: manobra nova se aprende em progressão — parado, andando devagar, depois na velocidade. E capacete em transição não é vergonha, é inteligência.</p></section>
-{cards}
+<p>{total} tutoriais passo a passo, organizados por categoria e nível: do primeiro empurrão ao invert, com os erros que travam todo mundo e como treinar sem se machucar à toa.</p>
+<p>Regra da casa: manobra nova se aprende em progressão — parado, andando devagar, depois na velocidade. E capacete em transição não é vergonha, é inteligência.</p>
+<p style="margin:1rem 0"><input id="busca-manobra" type="search" placeholder="Buscar manobra: kickflip, grind, bowl…" aria-label="Buscar manobra" style="width:100%;max-width:34rem;padding:.85rem 1rem;border-radius:999px;border:3px solid var(--yellow);font:inherit;font-weight:700"></p>
+<p id="busca-resultado" aria-live="polite"></p>
+<p>{nav_cat}</p></section>
+{secoes}
+<p id="busca-vazia" class="caixa-alerta" hidden>Nenhuma manobra com esse nome ainda. Tenta “ollie”, “grind” ou “air” — ou manda a sugestão pelo <a href="/#contato">contato</a>.</p>
+<script>
+(function(){{var campo=document.getElementById('busca-manobra');if(!campo)return;
+function norm(t){{return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}}
+campo.addEventListener('input',function(){{var q=norm(campo.value.trim());var vis=0;
+document.querySelectorAll('.card-manobra').forEach(function(c){{var ok=!q||norm(c.dataset.busca).indexOf(q)>-1;c.style.display=ok?'':'none';if(ok)vis++;}});
+document.querySelectorAll('.secao-manobras').forEach(function(sec){{var algum=[].some.call(sec.querySelectorAll('.card-manobra'),function(c){{return c.style.display!=='none';}});sec.style.display=algum?'':'none';}});
+document.getElementById('busca-vazia').hidden=vis>0;
+document.getElementById('busca-resultado').textContent=q?vis+' manobra(s) encontrada(s)':'';}});}})();
+</script>
 {faixa_envie()}"""
     gravar("/manobras/", cabecalho(titulo, desc, BASE + "/manobras/", schema, "manobras") + corpo + rodape())
 
+    ancora_cat = {nome: ancora for nome, ancora, _ in CATEGORIAS}
     for m in manobras:
         mig, mig_s = migalhas([("Início", "/"), ("Manobras", "/manobras/"), (m["nome"], None)])
         pre = []
@@ -190,10 +225,13 @@ def gerar_manobras(manobras):
                    "step": [{"@type": "HowToStep", "position": i + 1, "text": p}
                             for i, p in enumerate(m.get("passos", []))]},
                   faq_schema(m.get("faq", []))]}
+        cat = m.get("categoria", "")
+        selo_cat = (f'<span class="selo-info"><a href="/manobras/#{ancora_cat[cat]}">{esc(cat)}</a></span>'
+                    if cat in ancora_cat else "")
         corpo = f"""{mig}
 <section class="conteudo-hero"><h1>Como fazer {esc(m['nome'])}</h1><p>{esc(m['resumo'])}</p></section>
 <article class="conteudo-texto">
-<div class="selos-manobra"><span class="selo-nivel">Nível: {esc(m['nivel'])}</span>
+<div class="selos-manobra"><span class="selo-nivel">Nível: {esc(m['nivel'])}</span>{selo_cat}
 {f'<span class="selo-info">Antes, domine: {", ".join(pre)}</span>' if pre else ''}</div>
 <h2>Base e posição dos pés</h2><p>{esc(m.get('base',''))}</p>
 <h2>Passo a passo</h2><ol>{passos}</ol>
@@ -201,7 +239,7 @@ def gerar_manobras(manobras):
 <h2>Como treinar</h2><p>{esc(m.get('treino',''))}</p>
 <div class="caixa-alerta"><strong>Segurança:</strong> {esc(m.get('seguranca',''))}</div>
 {faq_html(m.get('faq', []))}
-<p>Treina numa <a href="/pistas/">pista perto de você</a>, filma o processo e <a href="/#envie">manda pra New</a> quando sair — ou quando a queda for boa demais pra guardar.</p>
+<p>Treina numa <a href="/pistas/">pista perto de você</a>, filma o processo e <a href="/#envie">manda pra New</a> quando sair — ou quando a queda for boa demais pra guardar. Veja também todas as <a href="/manobras/">manobras do catálogo</a>.</p>
 </article>
 {bloco_prox}
 {faixa_envie()}"""
