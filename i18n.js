@@ -898,6 +898,18 @@ try{const q=new URLSearchParams(location.search).get('lang');
   const salvo=q||localStorage.getItem('portal-lang');
   if(['pt','es','en'].includes(salvo))I18N_LANG=salvo;}catch(e){}
 
+/* ===== navegação reorganizada: 7 itens (29/12/2026) ===== */
+Object.assign(I18N_ES,{
+'Eventos':'Eventos','Pistas por cidade':'Pistas por ciudad','Cadastrar pista ou foto':'Registrar pista o foto',
+'Calendário e ao vivo':'Calendario y en vivo','Guia do Portal':'Guía del Portal','Onde comprar':'Dónde comprar',
+'Explore':'Explora','Participe':'Participa','Mapa do Portal':'Mapa del Portal'
+});
+Object.assign(I18N_EN,{
+'Eventos':'Events','Pistas por cidade':'Skateparks by city','Cadastrar pista ou foto':'Add a park or photo',
+'Calendário e ao vivo':'Calendar and live','Guia do Portal':'Portal guide','Onde comprar':'Where to buy',
+'Explore':'Explore','Participe':'Get involved','Mapa do Portal':'Portal map'
+});
+
 const I18N_TRECHOS=[
  ['iluminação para o rolê noturno','iluminación para la sesión nocturna','lighting for night sessions'],
  ['sem iluminação — o rolê é de dia','sin iluminación — la sesión es de día','no lighting — daytime sessions only'],
@@ -996,3 +1008,4 @@ function i18nIniciar(){
 window.PortalI18n={lang:I18N_LANG,aplicar:i18nAplicar,t:t=>i18nTraduzirTexto(t,I18N_LANG)};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',i18nIniciar);
 else i18nIniciar();
+

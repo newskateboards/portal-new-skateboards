@@ -258,9 +258,16 @@ geradas por `scripts/gerar-paginas-conteudo.py` a partir de JSON em `data/`:
   `data/resultados.json` (mais recente primeiro, sem duplicar slug) e rodar
   `python3 scripts/gerar-paginas-conteudo.py && python3 scripts/gerar-sitemap.py`
   antes do push. Nunca inventar pódio/nota; sem nota oficial, omitir `nota`.
-- Navegação: menu principal tem submenu **Aprenda ▾** (Manobras, Como
-  montar seu skate, Professores) na home e nas páginas geradas — Marcos não
-  achou Professores só no rodapé (29/12). Não voltar Professores pra só rodapé.
+- Navegação (reorganizada 29/12, menu tinha 13 itens): topo com **7 itens**
+  — Início, Notícias, **Pistas ▾** (Mapa das pistas, Pistas por cidade,
+  Cadastrar pista ou foto), **Eventos ▾** (Calendário e ao vivo, Resultados),
+  **Aprenda ▾** (Manobras, Como montar seu skate, Professores, Guia do
+  Portal), **Lojas ▾** (Onde comprar, Anuncie no Portal) e Envie sua manobra.
+  Vídeos/Sobre/Contato ficam no rodapé agrupado (Portal/Explore/Participe).
+  Fonte única: `scripts/navegacao.py` (geradores) espelhada em `app.js`
+  (home); interação em `navegacao.js` (dropdown desktop, acordeão mobile,
+  aria-expanded/Escape). Não voltar Professores pra só rodapé nem recriar
+  lista longa no topo.
 - `/professores/` — professores/escolinhas de `data/professores.json`
   (começou vazio, sem cadastro inventado). Cadastro real entra pelo
   formulário Anuncie (tipo professor/escolinha): conferir, acrescentar

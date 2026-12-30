@@ -11,23 +11,16 @@ import json
 import shutil
 from pathlib import Path
 
+from navegacao import menu_html, rodape_html
+
 RAIZ = Path(__file__).resolve().parent.parent
 BASE = "https://portalnewskate.com.br"
-NAV = [("inicio", "Início", "/#inicio"), ("pistas", "Mapa das pistas", "/#pistas"),
-       ("noticias", "Notícias", "/#noticias"), ("eventos", "Próximos eventos", "/#eventos"),
-       ("manobras", "Manobras", "/manobras/"), ("resultados", "Resultados", "/resultados/"),
-       ("lojas", "Lojas", "/#lojas"), ("guia", "Guia", "/#guia"), ("videos", "Vídeos", "/#videos"),
-       ("envie", "Envie sua manobra", "/#envie"), ("anuncie", "Anuncie no Portal", "/#anuncie"),
-       ("sobre", "Sobre", "/sobre/"), ("contato", "Contato", "/#contato")]
-
-
 def esc(s):
     return html.escape(str(s if s is not None else ""), quote=True)
 
 
 def cabecalho(titulo, descricao, canonical, schema, ativa=""):
-    grupo = '<span class="nav-grupo"><button type="button" class="nav-grupo-btn{ativa}" aria-haspopup="true">Aprenda <span aria-hidden="true">▾</span></button><span class="nav-sub"><a href="/manobras/">Manobras</a><a href="/guia-montar-skate/">Como montar seu skate</a><a href="/professores/">Professores</a></span></span>'.replace("{ativa}", " ativa" if ativa in ("manobras", "guia-montar", "professores") else "")
-    nav = "".join(grupo if r == "manobras" else f'<a href="{u}"{" class=ativa" if r == ativa else ""}>{n}</a>' for r, n, u in NAV)
+    nav = menu_html(ativa)
     return f"""<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -49,7 +42,7 @@ def cabecalho(titulo, descricao, canonical, schema, ativa=""):
 <link rel="icon" href="/assets/logo-new.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&amp;family=Archivo+Black&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=21">
+<link rel="stylesheet" href="/styles.css?v=22">
 <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
 </head>
 <body>
@@ -68,8 +61,7 @@ def cabecalho(titulo, descricao, canonical, schema, ativa=""):
 
 
 def rodape():
-    nav = "".join(f'<p><a href="{u}">{n}</a></p>' for _, n, u in NAV)
-    nav += '<p><a href="/guia-montar-skate/">Como montar seu skate</a></p><p><a href="/professores/">Professores e escolinhas</a></p>'
+    nav = rodape_html()
     return f"""</main>
 <footer class="rodape">
   <div class="container rodape-grid">
@@ -86,7 +78,8 @@ def rodape():
     </div>
   </div>
 </footer>
-<script src="/i18n.js?v=7"></script>
+<script src="/i18n.js?v=8"></script>
+<script src="/navegacao.js?v=1"></script>
 <script src="/live-topo.js?v=1"></script>
 </body>
 </html>

@@ -459,21 +459,37 @@ html[lang="pt-BR"] .aviso-idioma{display:none}
 .tempo-veredito{font-weight:800;margin:.8rem 0 .2rem}
 .tempo-carregando{color:var(--dim);font-weight:700}
 
-/* menu Aprenda: Manobras + Como montar + Professores (visibilidade 29/12) */
+/* ===== navegação principal: 7 itens (reorganização 29/12) ===== */
+.nav-inner{align-items:stretch}
+.nav-item,.nav-grupo-btn{display:flex;align-items:center;justify-content:center;min-height:44px}
+.nav-cta{color:var(--yellow)!important}
+.nav-cta.ativa{color:var(--navy)!important}
 .nav-grupo{position:relative;display:inline-flex}
 .nav-grupo-btn{background:none;border:0;cursor:pointer;color:#fff;font:inherit;font-weight:800;text-transform:uppercase;font-size:.78rem;padding:.8rem .55rem}
 .nav-grupo-btn.ativa{background:var(--yellow);color:var(--navy)}
+.nav-grupo-btn:focus-visible,.nav a:focus-visible{outline:2px solid var(--yellow);outline-offset:-2px}
 .nav-sub{position:absolute;top:100%;left:50%;transform:translate(-50%,.4rem);min-width:16rem;background:var(--navy);border-top:4px solid var(--yellow);box-shadow:0 18px 40px rgba(0,0,0,.55);display:grid;opacity:0;visibility:hidden;transition:opacity .15s ease,transform .15s ease,visibility .15s;z-index:40}
-.nav-grupo:hover .nav-sub,.nav-grupo:focus-within .nav-sub{opacity:1;visibility:visible;transform:translate(-50%,0)}
-.nav-sub a{text-align:left;white-space:nowrap;border-bottom:1px solid rgba(255,255,255,.12)}
+.nav-grupo:hover .nav-sub,.nav-grupo:focus-within .nav-sub,.nav-grupo.aberto .nav-sub{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.nav-sub a{text-align:left;white-space:nowrap;border-bottom:1px solid rgba(255,255,255,.12);min-height:44px;display:flex;align-items:center}
 .nav-sub a:last-child{border-bottom:0}
 .nav-sub a:hover,.nav-sub a:focus-visible{background:rgba(255,255,255,.1);color:var(--yellow)}
+.rodape-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.rodape-grupo{display:grid;align-content:start;gap:.15rem}
+.rodape-grupo strong{color:#fff;text-transform:uppercase;font-size:.78rem;letter-spacing:.08em;margin-bottom:.3rem}
 @media(max-width:767px){
-  .nav-pagina .nav-sub{left:0;transform:translateY(.4rem)}
-  .nav-pagina .nav-grupo:hover .nav-sub,.nav-pagina .nav-grupo:focus-within .nav-sub{transform:translateY(0)}
-  .nav.aberta .nav-grupo{grid-column:1/-1;display:grid}
-  .nav.aberta .nav-grupo-btn{background:rgba(255,255,255,.1);border-radius:4px;min-height:44px}
-  .nav.aberta .nav-sub{position:static;transform:none;opacity:1;visibility:visible;box-shadow:none;min-width:0;grid-template-columns:repeat(3,1fr)}
-  .nav.aberta .nav-sub a{white-space:normal;font-size:.72rem;padding:.65rem .3rem;text-align:center;border-bottom:0}
+  .nav-pagina{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;padding:.5rem 1rem 1rem}
+  .nav-pagina>.nav-item,.nav-pagina>.nav-grupo-btn{background:rgba(255,255,255,.1);border-radius:4px}
+  .nav-grupo{grid-column:1/-1;display:grid}
+  .nav-grupo-btn{background:rgba(255,255,255,.1);border-radius:4px;min-height:44px;width:100%}
+  .nav-sub{position:static;transform:none;opacity:1;visibility:visible;box-shadow:none;min-width:0;display:none;border-top:0;background:rgba(255,255,255,.06);border-radius:0 0 4px 4px}
+  .nav-grupo.aberto .nav-sub{display:grid;transform:none}
+  .nav-grupo:hover .nav-sub,.nav-grupo:focus-within .nav-sub{transform:none}
+  .nav-sub a{white-space:normal;font-size:.78rem;padding:.65rem .8rem;text-align:left}
+  .rodape-nav{grid-template-columns:1fr 1fr}
 }
 @media(prefers-reduced-motion:reduce){.nav-sub{transition:none}}
+/* rodapé agrupado cabe na coluna Portal sem apertar */
+@media(min-width:768px){.rodape-grid{grid-template-columns:1.3fr 2fr 1fr}}
+.rodape-nav{gap:.8rem}
+.rodape-grupo a{font-size:.92rem}
+@media(max-width:767px){.nav-pagina>.nav-cta,.nav.aberta .nav-cta{grid-column:1/-1}}

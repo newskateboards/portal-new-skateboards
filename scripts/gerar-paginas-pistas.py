@@ -21,6 +21,8 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from urllib.parse import quote_plus
 
+from navegacao import menu_html, rodape_html
+
 RAIZ = Path(__file__).resolve().parent.parent
 BASE = "https://portalnewskate.com.br"
 NOMES_UF = {
@@ -97,20 +99,10 @@ PREP_UF = {"AC": "No", "AL": "Em", "AP": "No", "AM": "No", "BA": "Na", "CE": "No
            "MG": "Em", "PA": "No", "PB": "Na", "PR": "No", "PE": "Em", "PI": "No",
            "RJ": "No", "RN": "No", "RS": "No", "RO": "Em", "RR": "Em", "SC": "Em",
            "SP": "Em", "SE": "Em", "TO": "No"}
-NAV = [("inicio", "Início"), ("pistas", "Mapa das pistas"), ("noticias", "Notícias"),
-       ("eventos", "Próximos eventos"), ("manobras", "Manobras"), ("resultados", "Resultados"),
-       ("lojas", "Lojas"), ("guia", "Guia"),
-       ("videos", "Vídeos"), ("envie", "Envie sua manobra"), ("anuncie", "Anuncie no Portal"),
-       ("sobre", "Sobre"), ("contato", "Contato")]
-EXTERNAS = {"sobre": "/sobre/", "manobras": "/manobras/", "resultados": "/resultados/"}
 
 
 def cabecalho(titulo, descricao, canonical, og_image, schema):
-    grupo = '<span class="nav-grupo"><button type="button" class="nav-grupo-btn{ativa}" aria-haspopup="true">Aprenda <span aria-hidden="true">▾</span></button><span class="nav-sub"><a href="/manobras/">Manobras</a><a href="/guia-montar-skate/">Como montar seu skate</a><a href="/professores/">Professores</a></span></span>'.replace("{ativa}", "")
-    nav = "".join(
-        grupo if r == "manobras" else
-        f'<a href="{EXTERNAS[r]}">{n}</a>' if r in EXTERNAS else
-        f'<a href="/#{r}"{" class=ativa" if r == "pistas" else ""}>{n}</a>' for r, n in NAV)
+    nav = menu_html("pistas")
     return f"""<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -132,7 +124,7 @@ def cabecalho(titulo, descricao, canonical, og_image, schema):
 <link rel="icon" href="/assets/logo-new.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&amp;family=Archivo+Black&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=21">
+<link rel="stylesheet" href="/styles.css?v=22">
 <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
 </head>
 <body>
@@ -151,9 +143,7 @@ def cabecalho(titulo, descricao, canonical, og_image, schema):
 
 
 def rodape():
-    nav = "".join(f'<p><a href="{EXTERNAS[r]}">{n}</a></p>' if r in EXTERNAS
-                  else f'<p><a href="/#{r}">{n}</a></p>' for r, n in NAV)
-    nav += '<p><a href="/guia-montar-skate/">Como montar seu skate</a></p><p><a href="/professores/">Professores e escolinhas</a></p>'
+    nav = rodape_html()
     return f"""</main>
 <footer class="rodape">
   <div class="container rodape-grid">
@@ -170,7 +160,8 @@ def rodape():
     </div>
   </div>
 </footer>
-<script src="/i18n.js?v=7"></script>
+<script src="/i18n.js?v=8"></script>
+<script src="/navegacao.js?v=1"></script>
 <script src="/live-topo.js?v=1"></script>
 <script src="/tempo.js?v=1"></script>
 </body>

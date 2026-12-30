@@ -1,0 +1,92 @@
+#!/usr/bin/env python3
+"""Navegação principal compartilhada do Portal New Skateboards.
+
+Arquitetura aprovada em 29/12/2026: no máximo 7 itens no topo.
+Início · Notícias · Pistas ▾ · Eventos ▾ · Aprenda ▾ · Lojas ▾ ·
+Envie sua manobra. O restante fica nos submenus ou no rodapé agrupado.
+Home (app.js) espelha esta estrutura; não voltar para a lista longa.
+"""
+
+GRUPOS_ATIVOS = {
+    "pistas": {"pistas"},
+    "eventos": {"eventos", "resultados"},
+    "aprenda": {"manobras", "guia-montar", "professores", "guia"},
+    "lojas": {"lojas", "anuncie"},
+}
+
+
+def _grupo(chave, rotulo, links, ativa):
+    aberto = chave in GRUPOS_ATIVOS and ativa in GRUPOS_ATIVOS[chave]
+    classe = " ativa" if aberto else ""
+    itens = "".join(
+        f'<a href="{url}"{" aria-current=\"page\"" if chave_link == ativa else ""}>{nome}</a>'
+        for chave_link, nome, url in links
+    )
+    return (
+        f'<span class="nav-grupo" data-nav-grupo="{chave}">'
+        f'<button type="button" class="nav-grupo-btn{classe}" aria-haspopup="true" '
+        f'aria-expanded="false" aria-controls="submenu-{chave}">{rotulo} '
+        f'<span aria-hidden="true">▾</span></button>'
+        f'<span class="nav-sub" id="submenu-{chave}">{itens}</span></span>'
+    )
+
+
+def menu_html(ativa=""):
+    """Retorna os 7 itens principais. `ativa` é a chave da página/seção."""
+    def simples(chave, nome, url, classe_extra=""):
+        ativa_cls = " ativa" if chave == ativa else ""
+        atual = ' aria-current="page"' if chave == ativa else ""
+        return f'<a href="{url}" class="nav-item{classe_extra}{ativa_cls}"{atual}>{nome}</a>'
+
+    return "".join([
+        simples("inicio", "Início", "/#inicio"),
+        simples("noticias", "Notícias", "/#noticias"),
+        _grupo("pistas", "Pistas", [
+            ("pistas", "Mapa das pistas", "/#pistas"),
+            ("pistas-cidades", "Pistas por cidade", "/pistas/"),
+            ("cadastrar-pista", "Cadastrar pista ou foto", "/#pistas?foto=1"),
+        ], ativa),
+        _grupo("eventos", "Eventos", [
+            ("eventos", "Calendário e ao vivo", "/#eventos"),
+            ("resultados", "Resultados", "/resultados/"),
+        ], ativa),
+        _grupo("aprenda", "Aprenda", [
+            ("manobras", "Manobras", "/manobras/"),
+            ("guia-montar", "Como montar seu skate", "/guia-montar-skate/"),
+            ("professores", "Professores", "/professores/"),
+            ("guia", "Guia do Portal", "/#guia"),
+        ], ativa),
+        _grupo("lojas", "Lojas", [
+            ("lojas", "Onde comprar", "/#lojas"),
+            ("anuncie", "Anuncie no Portal", "/#anuncie"),
+        ], ativa),
+        simples("envie", "Envie sua manobra", "/#envie", " nav-cta"),
+    ])
+
+
+def rodape_html():
+    """Rodapé agrupado: nenhuma página importante some da navegação."""
+    grupos = [
+        ("Portal", [
+            ("Início", "/#inicio"), ("Notícias", "/#noticias"),
+            ("Vídeos", "/#videos"), ("Sobre", "/sobre/"),
+            ("Contato", "/#contato"),
+        ]),
+        ("Explore", [
+            ("Mapa das pistas", "/#pistas"), ("Pistas por cidade", "/pistas/"),
+            ("Calendário e ao vivo", "/#eventos"), ("Resultados", "/resultados/"),
+            ("Manobras", "/manobras/"),
+            ("Como montar seu skate", "/guia-montar-skate/"),
+            ("Professores e escolinhas", "/professores/"),
+        ]),
+        ("Participe", [
+            ("Envie sua manobra", "/#envie"), ("Lojas", "/#lojas"),
+            ("Anuncie no Portal", "/#anuncie"), ("Guia do Portal", "/#guia"),
+        ]),
+    ]
+    return '<nav class="rodape-nav" aria-label="Mapa do Portal">' + "".join(
+        f'<span class="rodape-grupo"><strong>{titulo}</strong>' +
+        "".join(f'<a href="{url}">{nome}</a>' for nome, url in links) +
+        "</span>"
+        for titulo, links in grupos
+    ) + "</nav>"

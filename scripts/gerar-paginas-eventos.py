@@ -18,6 +18,8 @@ import shutil
 from datetime import datetime, timezone
 from pathlib import Path
 
+from navegacao import menu_html, rodape_html
+
 RAIZ = Path(__file__).resolve().parent.parent
 BASE = "https://portalnewskate.com.br"
 MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho",
@@ -77,15 +79,7 @@ def ao_vivo(e, agora=None):
 
 
 def nav(ativa="eventos"):
-    abas = [("inicio", "Início"), ("pistas", "Mapa das pistas"), ("noticias", "Notícias"),
-            ("eventos", "Próximos eventos"), ("manobras", "Manobras"), ("resultados", "Resultados"),
-            ("lojas", "Lojas"), ("guia", "Guia"),
-            ("videos", "Vídeos"), ("envie", "Envie sua manobra"),
-            ("anuncie", "Anuncie no Portal"), ("sobre", "Sobre"), ("contato", "Contato")]
-    externas = {"sobre": "/sobre/", "manobras": "/manobras/", "resultados": "/resultados/"}
-    grupo = '<span class="nav-grupo"><button type="button" class="nav-grupo-btn{ativa}" aria-haspopup="true">Aprenda <span aria-hidden="true">▾</span></button><span class="nav-sub"><a href="/manobras/">Manobras</a><a href="/guia-montar-skate/">Como montar seu skate</a><a href="/professores/">Professores</a></span></span>'.replace("{ativa}", "")
-    links = "".join(grupo if i == "manobras" else f'<a href="{externas[i]}">{n}</a>' if i in externas else
-                    f'<a href="/#{i}"{" class=ativa" if i == ativa else ""}>{n}</a>' for i, n in abas)
+    links = menu_html(ativa)
     return f"""<header class="topo">
   <div class="topo-inner topo-inner-pagina">
     <a href="/" class="logo-wrap" aria-label="Portal New Skateboards — início">
@@ -99,13 +93,12 @@ def nav(ativa="eventos"):
 
 
 def rodape():
-    return """<footer class="rodape"><div class="container">
+    return f"""<footer class="rodape"><div class="container">
 <p><strong>Portal New Skateboards</strong> — notícias, pistas, eventos e vídeos de skate todo dia.</p>
-<p><a href="/#eventos">Calendário de eventos</a> · <a href="/pistas/">Mapa de pistas</a> ·
-<a href="/#noticias">Notícias</a> · <a href="/#envie">Envie sua manobra</a> ·
-<a href="/#anuncie">Anuncie no Portal</a> · <a href="/sobre/">Sobre</a> · <a href="/manobras/">Manobras</a> · <a href="/resultados/">Resultados</a> · <a href="/guia-montar-skate/">Como montar seu skate</a> · <a href="/professores/">Professores</a></p>
+{rodape_html()}
 </div></footer>
-<script src="/i18n.js?v=7"></script>
+<script src="/i18n.js?v=8"></script>
+<script src="/navegacao.js?v=1"></script>
 <script src="/live-topo.js?v=1"></script>"""
 
 
@@ -131,7 +124,7 @@ def pagina(titulo, descricao, url, schema, corpo):
 <link rel="icon" href="/assets/logo-new.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&amp;family=Archivo+Black&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=21">
+<link rel="stylesheet" href="/styles.css?v=22">
 <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
 </head>
 <body>
