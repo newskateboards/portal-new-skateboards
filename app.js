@@ -134,6 +134,7 @@ async function paginaMateria(id){
 async function paginaPistas(params){
   const d=await carregar();
   const q=params.get('q')||'', uf=params.get('uf')||'', tipo=params.get('tipo')||'';
+  const fotoPista=params.get('foto')==='1', nomeFoto=params.get('nome')||'', cidadeFoto=params.get('cidade')||'', ufFoto=params.get('ufpista')||'';
   const tipos=[...new Set(d.pistas.map(p=>p.type))].sort();
   const filtradas=d.pistas.filter(p=>(!uf||p.uf===uf)&&(!tipo||p.type===tipo)&&(!q||norm([p.name,p.city,p.uf,p.address].join(' ')).includes(norm(q))));
   const contagem=u=>d.pistas.filter(p=>p.uf===u).length;
@@ -145,17 +146,23 @@ async function paginaPistas(params){
   <p class="centro contador">${filtradas.length} pistas de skate encontradas</p>
   <p class="centro"><a class="btn btn-cadastrar" href="#pistas" data-rolar="cadastro-pista">+ Cadastrar a pista da sua cidade</a></p>
   ${filtradas.length?`<div class="grade grade-3">${filtradas.map(cardPista).join('')}</div>`:'<p class="centro">Nenhuma pista encontrada com esses filtros. Tenta outra cidade ou estado.</p>'}
-  <section class="cadastro" id="cadastro-pista"><p class="categoria">+ Comunidade</p><h2>Cadastre a pista da sua cidade</h2><p class="resumo">Indica a pista que falta no mapa.</p>
+  <section class="cadastro" id="cadastro-pista"><p class="categoria">+ Comunidade</p><h2>${fotoPista?'Manda a foto dessa pista':'Cadastre a pista da sua cidade'}</h2><p class="resumo">${fotoPista?`Tem foto real da <strong>${esc(nomeFoto)}</strong> (${esc(cidadeFoto)}/${esc(ufFoto)})? Anexa aqui: a gente confere, credita você e troca a foto ilustrativa pela sua.`:'Indica a pista que falta no mapa — ou manda a foto real de uma pista que ainda está com foto ilustrativa.'}</p>
+  ${params.get('enviada')==='1'?'<p class="resumo"><strong>Recebido!</strong> Obrigado por fortalecer a cena — a gente confere e publica com crédito.</p>':''}
   <div class="cadastro-grid"><img class="cadastro-mascote" src="assets/personagem-cadastro-pista.webp" alt="Juiz da New Skateboards rindo e convidando a cadastrar sua pista"><div>
-  <form class="form" id="form-cadastro-pista">
-  <label>Nome da pista *<input name="nome" required></label>
-  <label>Cidade *<input name="cidade" required></label>
-  <label>Estado (UF) *<select name="uf" required><option value="">Selecione</option>${UFS.map(u=>`<option>${u}</option>`).join('')}</select></label>
+  <form class="form" id="form-cadastro-pista" action="https://formsubmit.co/2dcecad32812f257c5c5c2d5255005e1" method="POST" enctype="multipart/form-data">
+  <input type="hidden" name="_subject" id="cadastro-assunto" value="Cadastro de pista — Portal">
+  <input type="hidden" name="_next" value="https://portalnewskate.com.br/#pistas?enviada=1">
+  <input type="hidden" name="_template" value="table">
+  <label>Nome da pista *<input name="nome" required value="${esc(nomeFoto)}"></label>
+  <label>Cidade *<input name="cidade" required value="${esc(cidadeFoto)}"></label>
+  <label>Estado (UF) *<select name="uf" required><option value="">Selecione</option>${UFS.map(u=>`<option ${u===ufFoto?'selected':''}>${u}</option>`).join('')}</select></label>
   <label>Endereço / bairro<input name="endereco"></label>
   <label>Tipo<select name="tipo">${['Street','Bowl','Park','Street+Bowl','Vert','Mini ramp','DIY-Street','Indoor'].map(t=>`<option>${t}</option>`).join('')}</select></label>
-  <label>Seu nome (opcional)<input name="seunome"></label>
-  <label>Descrição<textarea name="descricao" rows="3"></textarea></label>
-  <button class="btn" type="submit">Cadastrar pista</button><p id="cadastro-msg" role="status"></p></form></div></div></section>`;
+  <label>Seu nome / @ (para o crédito da foto)<input name="seunome" placeholder="Ex.: @seuinstagram"></label>
+  <label>Foto real da pista (até 10 MB)<input type="file" name="attachment" id="cadastro-foto" accept="image/*"></label>
+  <label>Descrição<textarea name="descricao" rows="3" placeholder="${fotoPista?'Conta quando tirou a foto e qualquer detalhe da pista…':''}"></textarea></label>
+  <label class="check-autorizacao"><input type="checkbox" name="autorizacao_foto" value="Autorizo o Portal New Skateboards a publicar a foto enviada, com crédito ao meu nome/@" required> Autorizo o Portal a publicar a foto que eu enviar, com crédito ao meu nome/@. A foto é minha ou tenho direito de enviá-la. *</label>
+  <button class="btn" type="submit">${fotoPista?'Enviar foto da pista':'Cadastrar pista'}</button><p id="cadastro-msg" role="status"></p></form></div></div></section>`;
 }
 async function paginaEventos(params){const d=await carregar();
  const futuros=eventosFuturos(d.eventos),passados=eventosPassados(d.eventos);
@@ -393,10 +400,14 @@ function ligarFormularios(){
     msg.textContent='Enviando seu cadastro… não fecha a página.';});
   document.querySelectorAll('[data-rolar]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.getElementById(a.dataset.rolar)?.scrollIntoView({behavior:'smooth'});}));
   const cadastro=document.getElementById('form-cadastro-pista');
-  if(cadastro) cadastro.addEventListener('submit',e=>{e.preventDefault();const f=new FormData(cadastro);
-    const corpo=encodeURIComponent(`Pista: ${f.get('nome')}\nCidade/UF: ${f.get('cidade')}/${f.get('uf')}\nEndereço: ${f.get('endereco')}\nTipo: ${f.get('tipo')}\nEnviado por: ${f.get('seunome')}\nDescrição: ${f.get('descricao')}`);
-    document.getElementById('cadastro-msg').textContent='Abrindo seu e-mail para enviar o cadastro… A pista entra no guia depois da conferência.';
-    location.href=`mailto:bonuscriativo@gmail.com?subject=${encodeURIComponent('[Portal] Cadastro de pista: '+f.get('nome'))}&body=${corpo}`;});
+  if(cadastro) cadastro.addEventListener('submit',e=>{const f=new FormData(cadastro);
+    const foto=document.getElementById('cadastro-foto').files[0];
+    if(foto&&foto.size>10*1024*1024){e.preventDefault();
+      document.getElementById('cadastro-msg').textContent='Essa foto passa de 10 MB. Reduz ela ou manda uma versão menor que a gente recebe.';return;}
+    document.getElementById('cadastro-assunto').value=(foto?'Foto de pista — ':'Cadastro de pista — ')+f.get('nome')+' ('+f.get('cidade')+'/'+f.get('uf')+')';
+    document.getElementById('cadastro-msg').textContent='Enviando… não fecha a página.';});
+  if(location.hash.includes('foto=1')||location.hash.includes('enviada=1'))
+    document.getElementById('cadastro-pista')?.scrollIntoView();
 }
 document.getElementById('btn-menu').addEventListener('click',e=>{
   const nav=document.getElementById('nav');const aberta=nav.classList.toggle('aberta');

@@ -137,3 +137,22 @@ git add -A && git commit -m "Pistas: regenera páginas SEO" && git push
 
 `sitemap.xml` lista só URLs canônicas reais (home + `/pistas/...`); rotas por
 hash não entram porque fragmento não é indexável.
+
+### Coordenadas e fotos reais (29/12/2026, pedido do Marcos)
+
+- 396/400 pistas com coordenada: 384 ponto exato e 12 ponto aproximado
+  (`coordPrecision: "approx"` — centro da praça/parque/complexo, identificado
+  como aproximado na ficha, no texto e no FAQ; nunca fingir precisão).
+  Sem coordenada: São José dos Campos, Juiz de Fora e Vila Velha (entradas
+  genéricas sem fonte que eleja a pista principal — candidatas já catalogadas
+  separadamente) e Ji-Paraná (pista em obra, entrega prevista 2027).
+- Foto real só com direito de uso claro: Wikimedia Commons (licença livre,
+  crédito autor/licença/fonte na página), fonte oficial pública ou material
+  próprio/comunidade autorizada. Nunca Google Imagens/Instagram/Facebook.
+  26/400 com foto real; o resto é ilustrativa identificada.
+- Fluxo comunidade: página de pista com foto ilustrativa tem chamada
+  "Tem foto dessa pista?" → `/#pistas?foto=1&nome=...&cidade=...&ufpista=...`
+  com formulário pré-preenchido (FormSubmit, anexo até 10 MB, checkbox de
+  autorização + crédito). Foto recebida: conferir se é a pista, otimizar
+  WebP, gravar em `assets/parks/`, atualizar `data/pistas.json`
+  (`photoIllustrative: false`, `photoCredit`, `photoCreditUrl`) e regenerar.

@@ -337,3 +337,5 @@ details{max-width:48rem;margin:.6rem auto}
 .resumo-cidade{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:.8rem 1rem}
 .lista-proximas{line-height:1.9;padding-left:1.1rem;margin:.2rem 0 1.2rem}
 .lista-proximas a{font-weight:700;text-decoration:underline}
+.chamada-foto{background:#fff7d6;border:1px solid #f2d24b;border-radius:12px;padding:.9rem 1rem;margin:.8rem 0}
+.chamada-foto .btn{margin-left:.4rem;white-space:nowrap}

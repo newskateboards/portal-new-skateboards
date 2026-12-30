@@ -127,7 +127,7 @@ def cabecalho(titulo, descricao, canonical, og_image, schema):
 <link rel="icon" href="/assets/logo-new.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&amp;family=Archivo+Black&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=13">
+<link rel="stylesheet" href="/styles.css?v=14">
 <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
 </head>
 <body>
@@ -432,7 +432,9 @@ def main():
             if p.get("startDate"):
                 ficha_itens.append(("Desde", str(p["startDate"])[:4]))
             if p.get("lat") is not None:
-                ficha_itens.append(("Localização no mapa", "ponto exato confirmado"))
+                ficha_itens.append(("Localização no mapa",
+                                    "ponto aproximado (praça/parque)" if p.get("coordPrecision") == "approx"
+                                    else "ponto exato confirmado"))
             ficha_itens.append(("Foto", "Foto real da pista" if not p.get("photoIllustrative") else "Foto ilustrativa"))
             ficha = ('<table class="ficha-pista"><caption>Ficha da pista</caption>'
                      + "".join(f"<tr><th scope=\"row\">{esc(k)}</th><td>{esc(v)}</td></tr>" for k, v in ficha_itens)
@@ -464,7 +466,7 @@ def main():
                 paragrafos.append(f"<p><strong>Endereço:</strong> {esc(p['address'])} — {esc(cidade)}/{uf}. "
                                   "Usa os botões abaixo para abrir no mapa ou traçar a rota de onde você estiver.</p>")
             elif p.get("lat") is not None:
-                paragrafos.append(f"<p>O ponto exato da {esc(nome)} está marcado no mapa abaixo"
+                paragrafos.append(f"<p>O {'ponto aproximado' if p.get('coordPrecision') == 'approx' else 'ponto exato'} da {esc(nome)} está marcado no mapa abaixo"
                                   + (f", no bairro {esc(bairro)}" if bairro else "")
                                   + f", em {esc(cidade)}/{uf} — usa o botão de rota para chegar. "
                                   "Se você conhece o endereço completo, ajuda a cena: "
@@ -519,7 +521,9 @@ def main():
             faq_pista = [(f"Onde fica a {nome}?",
                           (f"Fica em {p['address']}, {cidade}/{uf}." if p.get("address")
                            else f"Fica em {cidade}/{uf}" + (f", no bairro {bairro}." if bairro else ".")
-                           + (" O ponto exato está no mapa desta página." if p.get("lat") is not None
+                           + ((" O ponto aproximado (praça/parque) está no mapa desta página."
+                                if p.get("coordPrecision") == "approx"
+                                else " O ponto exato está no mapa desta página.") if p.get("lat") is not None
                               else " Confere o ponto no mapa desta página antes de ir.")))]
             if p.get("fee") in ("yes", "no"):
                 faq_pista.append((f"A {nome} é gratuita?",
@@ -532,6 +536,14 @@ def main():
                               f"É uma pista do tipo {p['type'].lower()}. {tipo_texto(p['type'])}"))
             bloco_faq = (f"<h2>Perguntas frequentes</h2>"
                          + "".join(f"<h3>{esc(q)}</h3><p>{esc(a)}</p>" for q, a in faq_pista))
+            chamada_foto = ""
+            if p.get("photoIllustrative"):
+                link_foto = ("/#pistas?foto=1&nome=" + quote_plus(nome)
+                             + "&cidade=" + quote_plus(cidade) + "&ufpista=" + uf)
+                chamada_foto = (f'<p class="centro chamada-foto"><strong>Tem foto dessa pista?</strong> '
+                                f'A foto acima é ilustrativa. Manda uma foto real da {esc(nome)} que a gente '
+                                f'publica aqui com o seu crédito. '
+                                f'<a class="btn btn-amarelo" href="{esc(link_foto)}">📸 Mandar foto da pista</a></p>')
             credito_osm = ('<p class="credito">Localização e ficha: dados © '
                            '<a href="https://www.openstreetmap.org/copyright" target="_blank" '
                            'rel="noopener">OpenStreetMap</a> (ODbL), conferidos no cadastro do Portal.</p>'
@@ -542,6 +554,7 @@ def main():
 <p>Pista de skate {esc(p['type'].lower())} em {esc(cidade)} · {uf}</p></div>
 <figure class="foto-pista"><img src="{esc(foto)}" alt="{esc(nome)} — pista de skate em {esc(cidade)}/{uf}" loading="lazy">
 <figcaption><span class="selo-foto">{selo}</span>{credito}</figcaption></figure>
+{chamada_foto}
 {ficha}
 {''.join(paragrafos)}
 <p class="botoes-pista botoes-pagina">
