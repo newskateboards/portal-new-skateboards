@@ -227,7 +227,7 @@ transmissão pirata/de terceiro. Na dúvida sobre ser oficial, não embute.
 ## Página Sobre / Nossa história (/sobre/)
 
 Criada em 29/12/2026 a pedido do Marcos: história real da New Skateboards
-(nasceu em 2026; criador Marcos Rodrigues de Lima, São Miguel Paulista/SP;
+(nasceu em 2026; criador Marcos Rodrigues de Lima, São Paulo/SP;
 andou de skate, machucou-se e parou, começou postando vídeos de manobras),
 retrato do fundador (`assets/marcos-fundador.webp`), personagem, números,
 missão e CTAs. Página estática indexável com schema AboutPage/Organization
