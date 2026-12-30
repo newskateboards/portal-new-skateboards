@@ -70,7 +70,30 @@ function eventosFuturos(eventos){const hoje=new Date();hoje.setHours(0,0,0,0);
 function eventosPassados(eventos){const hoje=new Date();hoje.setHours(0,0,0,0);
  return eventos.filter(e=>e.end&&new Date(e.end+'T23:59:59')<hoje)
   .sort((a,b)=>b.end.localeCompare(a.end));}
-function listaEventos(eventos){return `<div class="lista">${eventos.map(e=>`<div class="lista-item"><span class="evento-data">📅 ${esc(dataEvento(e))}</span><div><strong>${esc(e.title)}</strong> <span class="badge badge-evento">${esc(e.category||'Evento')}</span><div class="resumo">📍 ${esc(e.place)} · ${esc(e.city)}${e.uf?' · '+esc(e.uf):''}</div>${e.note?`<div class="resumo">${esc(e.note)}</div>`:''}${e.sourceUrl?`<div class="credito">Fonte: <a href="${esc(e.sourceUrl)}" target="_blank" rel="noopener">${esc(e.sourceName||'organização')}</a></div>`:''}</div></div>`).join('')}</div>`}
+/* ===== transmissões ao vivo oficiais (embed do canal organizador) =====
+   Regra: só embed oficial YouTube/Twitch do organizador. Sem live, sem player. */
+function liveEmbedUrl(e){const l=e.live;if(!l||!l.embedId)return null;
+ if(l.platform==='youtube'&&/^[\w-]{6,20}$/.test(l.embedId))return `https://www.youtube-nocookie.com/embed/${l.embedId}?rel=0`;
+ if(l.platform==='twitch'&&/^[\w-]{2,40}$/.test(l.embedId))return `https://player.twitch.tv/?channel=${l.embedId}&parent=portalnewskate.com.br&parent=www.portalnewskate.com.br`;
+ return null;}
+function eventoAoVivo(e,agora=new Date()){const l=e.live;if(!l||!liveEmbedUrl(e))return false;
+ if(l.status==='ao-vivo')return true;
+ if(l.status!=='programada'||!l.startsAt)return false;
+ const ini=new Date(l.startsAt),fim=l.endsAt?new Date(l.endsAt):new Date(ini.getTime()+12*3600e3);
+ return agora>=ini&&agora<=fim;}
+function faixaLive(eventos){const e=eventos.find(x=>eventoAoVivo(x));if(!e)return '';
+ const l=e.live;
+ return `<section class="faixa faixa-live" aria-label="Transmissão ao vivo"><div class="live-cab"><span class="badge-live">● AO VIVO AGORA</span>
+ <h2>${esc(e.title)}</h2><p>${esc(dataEvento(e))} · ${esc(e.place)} · ${esc(e.city)}${e.uf?' · '+esc(e.uf):''}</p></div>
+ <div class="live-player"><iframe src="${esc(liveEmbedUrl(e))}" title="Transmissão oficial — ${esc(e.title)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+ <p class="live-credito">Transmissão oficial de <strong>${esc(l.channelName||e.sourceName)}</strong> — o player é do canal organizador.
+ ${l.watchUrl?`<a href="${esc(l.watchUrl)}" target="_blank" rel="noopener">Assistir no canal oficial ›</a>`:''}
+ ${e.slug?` · <a href="/eventos/${esc(e.slug)}/">Página do evento</a>`:''}</p></section>`;}
+function linhaLive(e){const l=e.live;if(!l)return '';
+ if(eventoAoVivo(e))return `<div class="resumo live-linha"><span class="badge-live">● AO VIVO</span> transmissão oficial de ${esc(l.channelName||e.sourceName)} rolando agora${e.slug?` — <a href="/eventos/${esc(e.slug)}/">assistir aqui</a>`:''}</div>`;
+ if(l.status==='programada')return `<div class="resumo live-linha">📺 Transmissão oficial aqui no dia do evento${l.channelName?` · canal: ${esc(l.channelName)}`:''}${e.slug?` — <a href="/eventos/${esc(e.slug)}/">onde assistir</a>`:''}</div>`;
+ return '';}
+function listaEventos(eventos){return `<div class="lista">${eventos.map(e=>`<div class="lista-item"><span class="evento-data">📅 ${esc(dataEvento(e))}</span><div><strong>${e.slug?`<a href="/eventos/${esc(e.slug)}/">${esc(e.title)}</a>`:esc(e.title)}</strong> <span class="badge badge-evento">${esc(e.category||'Evento')}</span><div class="resumo">📍 ${esc(e.place)} · ${esc(e.city)}${e.uf?' · '+esc(e.uf):''}</div>${e.note?`<div class="resumo">${esc(e.note)}</div>`:''}${linhaLive(e)}${e.sourceUrl?`<div class="credito">Fonte: <a href="${esc(e.sourceUrl)}" target="_blank" rel="noopener">${esc(e.sourceName||'organização')}</a></div>`:''}</div></div>`).join('')}</div>`}
 
 async function paginaInicio(){
   const d=await carregar();
@@ -81,6 +104,7 @@ async function paginaInicio(){
   <select name="uf" aria-label="Localização"><option value="">Localização</option>${UFS.map(u=>`<option>${u}</option>`).join('')}</select>
   <select name="tipo" aria-label="Categoria"><option value="">Todas categorias</option>${['Street','Bowl','Park','Vert','Indoor','DIY'].map(t=>`<option>${t}</option>`).join('')}</select>
   <button class="btn btn-pesquisar" type="submit">🔍 Pesquisar</button></form></div></section>
+  ${faixaLive(d.eventos)}
   ${titulo('Notícias de skate','As matérias mais recentes do arquivo do Portal')}
   ${d.noticias[0]?cardNoticia(d.noticias[0],true):''}
   <div class="grade grade-4">${d.noticias.slice(1,9).map(n=>cardNoticia(n)).join('')}</div>
@@ -174,8 +198,9 @@ async function paginaEventos(params){const d=await carregar();
  if(prox){const hoje=new Date();hoje.setHours(0,0,0,0);
   const dias=Math.round((new Date(prox.start+'T00:00:00')-hoje)/86400000);
   contagem=`<section class="faixa faixa-evento"><div><p class="categoria">⏳ Próximo evento</p><h2>${esc(prox.title)}</h2><p>${esc(dataEvento(prox))} · ${esc(prox.city)}${prox.uf?' · '+esc(prox.uf):''}</p><p class="contagem-evento">${dias<=0?'É hoje!':dias===1?'Falta 1 dia':'Faltam '+dias+' dias'}</p></div></section>`;}
+ const live=faixaLive(d.eventos);
  return `${titulo('Campeonatos e eventos de skate','Só entram datas confirmadas pelas organizações · calendário atualizado toda semana')}
- ${contagem}
+ ${live||contagem}
  <div class="chips"><a class="chip ${!cat?'ativa':''}" href="#eventos">Todos</a>${cats.map(c=>`<a class="chip ${cat===c?'ativa':''}" href="#eventos?cat=${encodeURIComponent(c)}">${esc(c)}</a>`).join('')}</div>
  <p class="centro contador">${lista.length} eventos confirmados</p>
  ${lista.length?listaEventos(lista):'<p class="centro">Nenhum evento confirmado nessa categoria por enquanto.</p>'}

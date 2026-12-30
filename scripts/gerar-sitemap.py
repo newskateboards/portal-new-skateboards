@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Regenera sitemap.xml com URLs canônicas reais: home + páginas de pistas.
+"""Regenera sitemap.xml com URLs canônicas reais: home + pistas + eventos.
 
 Uso: python3 scripts/gerar-sitemap.py [base_url]
 base_url padrão: https://portalnewskate.com.br
@@ -12,11 +12,12 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 base = (sys.argv[1] if len(sys.argv) > 1 else "https://portalnewskate.com.br").rstrip("/")
 urls = [f"{base}/"]
-pistas_dir = RAIZ / "pistas"
-if pistas_dir.exists():
-    for index in sorted(pistas_dir.rglob("index.html")):
-        rel = index.parent.relative_to(RAIZ).as_posix()
-        urls.append(f"{base}/{rel}/")
+for pasta in ("pistas", "eventos"):
+    pasta_dir = RAIZ / pasta
+    if pasta_dir.exists():
+        for index in sorted(pasta_dir.rglob("index.html")):
+            rel = index.parent.relative_to(RAIZ).as_posix()
+            urls.append(f"{base}/{rel}/")
 xml = ['<?xml version="1.0" encoding="UTF-8"?>',
        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
 xml += [f"  <url><loc>{u}</loc></url>" for u in urls]

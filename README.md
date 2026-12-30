@@ -156,3 +156,37 @@ hash não entram porque fragmento não é indexável.
   autorização + crédito). Foto recebida: conferir se é a pista, otimizar
   WebP, gravar em `assets/parks/`, atualizar `data/pistas.json`
   (`photoIllustrative: false`, `photoCredit`, `photoCreditUrl`) e regenerar.
+
+## Transmissões ao vivo de eventos (embed oficial)
+
+Aprovado pelo Marcos em 29/12/2026. **Regra de direito dura:** só embed
+oficial do YouTube/Twitch do canal organizador (SLS, STU, CBSk, World Skate,
+X Games, federação/prefeitura/organizador), com crédito do canal e link
+"assistir no canal oficial". Nunca baixar, reupar, restream ou embutir
+transmissão pirata/de terceiro. Na dúvida sobre ser oficial, não embute.
+
+- `data/eventos.json`: cada evento tem `slug` e `live` (`null` em curso
+  presencial) com `status` (`sem-transmissao`/`programada`/`ao-vivo`/
+  `encerrada`), `platform` (`youtube`/`twitch`/`site-oficial`),
+  `channelName` (crédito obrigatório), `channelUrl`, `watchUrl`, `embedId`
+  (só YouTube/Twitch oficial), `startsAt`/`endsAt` ISO com fuso, `note`,
+  `sourceUrl` da confirmação. `scripts/validar-eventos.py` impõe essas regras.
+- Front (`app.js`): evento ao vivo (status `ao-vivo` ou dentro da janela
+  programada com embed válido) ganha faixa "AO VIVO AGORA" na home e em
+  `#eventos`, player 16:9 responsivo. Sem live: nenhum player; evento com
+  transmissão programada mostra "transmissão oficial aqui no dia" na lista.
+- Páginas SEO por evento: `python3 scripts/gerar-paginas-eventos.py` gera
+  `/eventos/` + `/eventos/<slug>/` (ficha, onde assistir, FAQ, schema
+  SportsEvent, pistas da cidade, outros eventos). Rodar junto do
+  `gerar-sitemap.py` sempre que `eventos.json` mudar — inclusive na rotina
+  semanal `portal-eventos-semanal`, que também deve apurar `live` dos
+  eventos novos/próximos (só com fonte oficial).
+- Rotina `portal-live-eventos` (diária de manhã, custo mínimo): lê
+  `eventos.json`; sem evento hoje/amanhã nem live próxima, silêncio total.
+  Em dia de evento, confere o canal oficial, atualiza `live`, valida, gera
+  páginas/sitemap, push sozinho e avisa o Marcos quando live grande começar.
+- Apuração 29/12/2026: só o Tampa Pro 2027 tem webcast oficial anunciado
+  (Skatepark of Tampa, sáb/dom 12h ET) — `programada`, embed entra quando o
+  canal divulgar. Rei do Disco, DIY World Tour (SP/Floripa), SLS Awards,
+  Belco, World Skate Ostia/Roma e Mystic: transmissão oficial ainda não
+  anunciada (`sem-transmissao`), a conferir perto da data.
