@@ -21,6 +21,8 @@ Regras (as mesmas do portal atual):
   sem foto verificável, imageUrl null (o site mostra foto ilustrativa).
 """
 import json, re, sys, unicodedata
+from datetime import datetime
+from zoneinfo import ZoneInfo
 from pathlib import Path
 from urllib.parse import urlparse, parse_qsl, urlencode
 
@@ -65,8 +67,13 @@ def main():
     m = re.match(r"(\d+) de (\w+) de (\d+)", nova.get("publishedLabel") or "")
     if m and not nova.get("publishedAt"):
         nova["publishedAt"] = f"{m.group(3)}-{meses[m.group(2)]:02d}-{int(m.group(1)):02d}"
+    # addedAt = instante em que a notícia ENTRA no Portal (não a data da fonte).
+    # É ele que manda na ordem: notícia recém-publicada fica sempre no topo,
+    # mesmo se a fonte publicou dias antes (bug 30/12: Glicerão, fonte de 28/12,
+    # entrou em 7º lugar porque a ordem usava publishedAt).
+    nova["addedAt"] = datetime.now(ZoneInfo("America/Sao_Paulo")).isoformat(timespec="seconds")
     arquivo = [nova] + arquivo
-    arquivo.sort(key=lambda n: (n.get("publishedAt") or "", n.get("id", 0)), reverse=True)
+    arquivo.sort(key=lambda n: (n.get("addedAt") or n.get("publishedAt") or "", n.get("id", 0)), reverse=True)
     arquivo = arquivo[:TETO]
     ARQUIVO.write_text(json.dumps(arquivo, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"OK: notícia id {nova['id']} acrescentada. Arquivo com {len(arquivo)} matérias (antigas preservadas).")

@@ -52,6 +52,10 @@ Na rotina de hora em hora, em vez de sincronizar com o Marcos:
    `python3 scripts/adicionar-noticia.py noticia-nova.json`
    O script faz dedupe por URL normalizada e por mesma história, mantém as
    antigas e aplica o teto de 120 matérias. Exit 2 = duplicada, nada muda.
+   ORDEM (bug corrigido 30/12): o script grava `addedAt` (instante de entrada
+   no Portal) e a lista ordena por ele — notícia nova fica sempre no topo,
+   mesmo se a fonte publicou dias antes (`publishedAt` é só a data exibida).
+   O front busca `noticias.json` com `cache:'no-cache'` (revalida ETag).
 3. Foto: baixar a og:image da fonte para `assets/news/` e referenciar no
    campo `imageUrl` (crédito da fonte aparece no card/matéria). Sem foto
    verificável, `imageUrl: null` (o site mostra foto ilustrativa identificada).

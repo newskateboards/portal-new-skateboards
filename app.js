@@ -17,8 +17,13 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const norm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 async function carregar(){
   if(DADOS) return DADOS;
-  const [noticias,pistas,lojas,eventos]=await Promise.all(['data/noticias.json','data/pistas.json','data/lojas.json','data/eventos.json'].map(u=>fetch(u).then(r=>r.json())));
-  noticias.sort((a,b)=>String(b.publishedAt||'').localeCompare(String(a.publishedAt||''))||b.id-a.id);
+  // notícias: no-cache revalida com o servidor (ETag) — navegador nunca mostra
+  // arquivo velho; as demais bases seguem no cache normal (performance).
+  const [noticias,pistas,lojas,eventos]=await Promise.all([
+    fetch('data/noticias.json',{cache:'no-cache'}).then(r=>r.json()),
+    ...['data/pistas.json','data/lojas.json','data/eventos.json'].map(u=>fetch(u).then(r=>r.json()))]);
+  // ordem = entrada no Portal (addedAt), não data da fonte (publishedAt)
+  noticias.sort((a,b)=>String(b.addedAt||b.publishedAt||'').localeCompare(String(a.addedAt||a.publishedAt||''))||b.id-a.id);
   DADOS={noticias,pistas,lojas,eventos}; return DADOS;
 }
 function titulo(t,sub){return `<div class="titulo-secao"><h2>${esc(t)}</h2><div class="regua"></div>${sub?`<p>${esc(sub)}</p>`:''}</div>`}
