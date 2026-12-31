@@ -14,7 +14,7 @@ e busca `#pistas?q=&uf=SP&tipo=Bowl`.
 - `styles.css` / `app.js` — visual navy `#0f1e3f`, amarelo `#f5c400`, Archivo/Archivo Black
 - `i18n.js` — seletor de idioma PT/ES/EN (ver seção abaixo)
 - `data/noticias.json` — arquivo de notícias (acumula, mais nova primeiro, antigas nunca apagadas)
-- `data/pistas.json` — 400 pistas / 241 cidades / 27 estados
+- `data/pistas.json` — 1.616 pistas / 717 cidades / 27 estados (31/12/2026)
 - `data/lojas.json` — 11 lojas com link oficial
 - `data/eventos.json` — calendário confirmado
 - `assets/` — logo real, mascote, fotos
@@ -189,7 +189,7 @@ Menu Pistas ▾ tem "Onde andar por cidade". Regenerar junto das pistas:
 Sitemap: 810 URLs (31/12/2026).
 Páginas legais (31/12/2026, preparação AdSense): `/privacidade/` e
 `/termos/` geradas por `scripts/gerar-paginas-legais.py`, linkadas no
-rodapé de todas as páginas (navegacao.py + app.js). Sitemap: 812 URLs.
+rodapé de todas as páginas (navegacao.py + app.js). Sitemap: 812 URLs (antes da expansão de pistas).
 
 ### Coordenadas e fotos reais (29/12/2026, pedido do Marcos)
 
@@ -333,3 +333,16 @@ mosaico, sem retângulo/placa (Marcos rejeitou a placa em 31/12):
 `assets/logo-transparente.webp` gerado por
 `scripts/gerar-logo-transparente.py` do logo real (remove só o fundo navy,
 sem deformar/recolorir); `logo-new.jpg` segue só em og:image/favicon/contato.
+
+Expansão total de pistas (31/12/2026, pedido do Marcos — "todas as pistas
+que achar, todas mesmo", meta passar das 1.535 da Central do Skate sem
+copiar base de concorrente): `scripts/importar-pistas-osm.py` importou
+1.216 pistas novas do OpenStreetMap (sport=skateboard, ODbL) com cidade/UF
+por ponto-em-polígono na malha municipal do IBGE e bairro OSM <1,5 km;
+descartes registrados (access=private, superfície não-pista, duplicatas
+<100 m/<50 m, já catalogadas). Nome ausente/genérico vira nome descritivo
+do Portal com bairro/cidade, dito na nota — nunca nome oficial fingido.
+Foto ilustrativa identificada do pool; foto real segue 42 (fluxo
+comunidade). Resultado: **1.616 pistas / 717 cidades / 27 estados**,
+guias de cidade 33→123, sitemap 812→2.594 URLs. Fontes complementares
+(prefeitura/imprensa) entram em levas seguintes com sourceUrl por pista.
