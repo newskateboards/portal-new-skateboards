@@ -189,7 +189,7 @@ hash não entram porque fragmento não é indexável.
 - Foto real só com direito de uso claro: Wikimedia Commons (licença livre,
   crédito autor/licença/fonte na página), fonte oficial pública ou material
   próprio/comunidade autorizada. Nunca Google Imagens/Instagram/Facebook.
-  26/400 com foto real; o resto é ilustrativa identificada.
+  42/400 com foto real (30/12/2026: +16 fotos reais de pistas de 13 capitais — AC, AP, AM, DF, GO, MT, MG, PB, PE, PI, RN, RO — de fonte oficial/imprensa com crédito; capitais ainda sem foto real: Vitória/ES, Campo Grande/MS, Boa Vista/RR, Palmas/TO); o resto é ilustrativa identificada.
 - Fluxo comunidade: página de pista com foto ilustrativa tem chamada
   "Tem foto dessa pista?" → `/#pistas?foto=1&nome=...&cidade=...&ufpista=...`
   com formulário pré-preenchido (FormSubmit, anexo até 10 MB, checkbox de

@@ -128,7 +128,7 @@ def cabecalho(titulo, descricao, canonical, og_image, schema):
 <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
 <meta name="google-site-verification" content="09ca1oaDYEJrpvtFphW7DEXhVUInBxbfDHOAOJkxnKs">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-TZRVVEYLMP"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-TZRVVEYLMP');</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-TZRVVEYLMP');</script>
 </head>
 <body>
 <header class="topo">
