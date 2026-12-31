@@ -12,7 +12,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 base = (sys.argv[1] if len(sys.argv) > 1 else "https://portalnewskate.com.br").rstrip("/")
 urls = [f"{base}/", f"{base}/sobre/"]
-for pasta in ("pistas", "eventos", "manobras", "resultados", "guia-montar-skate", "professores"):
+for pasta in ("pistas", "onde-andar-de-skate", "eventos", "manobras", "resultados", "guia-montar-skate", "professores"):
     pasta_dir = RAIZ / pasta
     if pasta_dir.exists():
         for index in sorted(pasta_dir.rglob("index.html")):

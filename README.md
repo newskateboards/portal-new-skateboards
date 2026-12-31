@@ -178,6 +178,16 @@ git add -A && git commit -m "Pistas: regenera páginas SEO" && git push
 `sitemap.xml` lista só URLs canônicas reais (home + `/pistas/...`); rotas por
 hash não entram porque fragmento não é indexável.
 
+Guias de cidade pro Google (31/12/2026, aprovado pelo Marcos):
+`scripts/gerar-paginas-cidades.py` gera `/onde-andar-de-skate/` +
+`/onde-andar-de-skate/<uf>/<cidade>/` para capitais e cidades com 3+ pistas
+(33 guias; as 241 cidades seguem cobertas por `/pistas/<uf>/<cidade>/`).
+Guia = ranking transparente (destaque, foto real, ficha completa), recortes
+por bairro/formato/iluminação, FAQ e schema, só com dado real do cadastro.
+Menu Pistas ▾ tem "Onde andar por cidade". Regenerar junto das pistas:
+`python3 scripts/gerar-paginas-cidades.py && python3 scripts/gerar-sitemap.py`.
+Sitemap: 810 URLs (31/12/2026).
+
 ### Coordenadas e fotos reais (29/12/2026, pedido do Marcos)
 
 - 396/400 pistas com coordenada: 384 ponto exato e 12 ponto aproximado

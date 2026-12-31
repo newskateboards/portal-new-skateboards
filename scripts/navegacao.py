@@ -44,6 +44,7 @@ def menu_html(ativa=""):
         _grupo("pistas", "Pistas", [
             ("pistas", "Mapa das pistas", "/#pistas"),
             ("pistas-cidades", "Pistas por cidade", "/pistas/"),
+            ("onde-andar", "Onde andar por cidade", "/onde-andar-de-skate/"),
             ("cadastrar-pista", "Cadastrar pista ou foto", "/#pistas?foto=1"),
         ], ativa),
         _grupo("eventos", "Eventos", [
@@ -74,6 +75,7 @@ def rodape_html():
         ]),
         ("Explore", [
             ("Mapa das pistas", "/#pistas"), ("Pistas por cidade", "/pistas/"),
+            ("Onde andar por cidade", "/onde-andar-de-skate/"),
             ("Calendário e ao vivo", "/#eventos"), ("Resultados", "/resultados/"),
             ("Manobras", "/manobras/"),
             ("Como montar seu skate", "/guia-montar-skate/"),

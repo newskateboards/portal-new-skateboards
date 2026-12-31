@@ -124,7 +124,7 @@ def cabecalho(titulo, descricao, canonical, og_image, schema):
 <link rel="icon" href="/assets/logo-new.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&amp;family=Archivo+Black&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=22">
+<link rel="stylesheet" href="/styles.css?v=23">
 <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
 <meta name="google-site-verification" content="09ca1oaDYEJrpvtFphW7DEXhVUInBxbfDHOAOJkxnKs">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-TZRVVEYLMP"></script>
@@ -163,7 +163,7 @@ def rodape():
     </div>
   </div>
 </footer>
-<script src="/i18n.js?v=8"></script>
+<script src="/i18n.js?v=10"></script>
 <script src="/navegacao.js?v=1"></script>
 <script src="/live-topo.js?v=1"></script>
 <script src="/tempo.js?v=1"></script>
@@ -352,11 +352,15 @@ def main():
         if bairros:
             bloco_resumo += (f'<p class="resumo-cidade"><strong>Bairros com pista catalogada:</strong> '
                              f'{esc(", ".join(bairros))}.</p>')
+        capitais = {("Rio Branco","AC"),("Maceió","AL"),("Macapá","AP"),("Manaus","AM"),("Salvador","BA"),("Fortaleza","CE"),("Brasília","DF"),("Vitória","ES"),("Goiânia","GO"),("São Luís","MA"),("Cuiabá","MT"),("Campo Grande","MS"),("Belo Horizonte","MG"),("Belém","PA"),("João Pessoa","PB"),("Curitiba","PR"),("Recife","PE"),("Teresina","PI"),("Rio de Janeiro","RJ"),("Natal","RN"),("Porto Alegre","RS"),("Porto Velho","RO"),("Boa Vista","RR"),("Florianópolis","SC"),("São Paulo","SP"),("Aracaju","SE"),("Palmas","TO")}
+        guia = (f'<p class="resumo-cidade"><strong>Guia da cidade:</strong> '
+                f'<a href="/onde-andar-de-skate/{uf_slug}/{cid_slug}/">onde andar de skate em {esc(cidade)} — ranking, bairros e rolê noturno</a>.</p>'
+                if len(lista) >= 3 or (cidade, uf) in capitais else "")
         corpo = f"""{mig}
 <div class="titulo-secao"><h1>Pistas de skate em {esc(cidade)} ({uf})</h1><div class="regua"></div>
 <p>{plural(len(lista), 'pista catalogada', 'pistas catalogadas')} em {esc(cidade)}{'' if cidade == nome_uf else ', ' + esc(nome_uf)}</p></div>
 <p>{esc(abertura)} Clica numa pista para ver endereço, mapa e como chegar. Conhece uma pista de {esc(cidade)} que não está aqui? <a href="/#pistas">Cadastra ela no mapa</a> e fortalece a cena local.</p>
-{bloco_resumo}
+{bloco_resumo}{guia}
 <div class="grade grade-3">{''.join(card(p) for p in lista)}</div>
 <h2>Perguntas frequentes sobre skate em {esc(cidade)}</h2>
 {''.join(f'<h3>{esc(q)}</h3><p>{esc(a)}</p>' for q, a in faq)}

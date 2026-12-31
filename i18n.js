@@ -904,12 +904,12 @@ try{const q=new URLSearchParams(location.search).get('lang');
 
 /* ===== navegação reorganizada: 7 itens (29/12/2026) ===== */
 Object.assign(I18N_ES,{
-'Eventos':'Eventos','Pistas por cidade':'Pistas por ciudad','Cadastrar pista ou foto':'Registrar pista o foto',
+'Eventos':'Eventos','Pistas por cidade':'Pistas por ciudad','Onde andar por cidade':'Dónde andar por ciudad','Cadastrar pista ou foto':'Registrar pista o foto',
 'Calendário e ao vivo':'Calendario y en vivo','Guia do Portal':'Guía del Portal','Onde comprar':'Dónde comprar',
 'Explore':'Explora','Participe':'Participa','Mapa do Portal':'Mapa del Portal'
 });
 Object.assign(I18N_EN,{
-'Eventos':'Events','Pistas por cidade':'Skateparks by city','Cadastrar pista ou foto':'Add a park or photo',
+'Eventos':'Events','Pistas por cidade':'Skateparks by city','Onde andar por cidade':'Where to skate by city','Cadastrar pista ou foto':'Add a park or photo',
 'Calendário e ao vivo':'Calendar and live','Guia do Portal':'Portal guide','Onde comprar':'Where to buy',
 'Explore':'Explore','Participe':'Get involved','Mapa do Portal':'Portal map'
 });
