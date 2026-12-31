@@ -325,4 +325,8 @@ gerado por `scripts/gerar-mosaico-cabecalho.py`) sob véu azul translúcido da
 identidade, no cabeçalho global via `styles.css` (`.topo`), mantendo data,
 logo, AO VIVO, idiomas, redes e menu de 7 itens; nav segue sólida ao rolar.
 Crédito das fotos no rodapé (`.rodape::after`). QC com screenshot desktop +
-mobile antes do push.
+mobile antes do push. Logo do cabeçalho é transparente, direto sobre o
+mosaico, sem retângulo/placa (Marcos rejeitou a placa em 31/12):
+`assets/logo-transparente.webp` gerado por
+`scripts/gerar-logo-transparente.py` do logo real (remove só o fundo navy,
+sem deformar/recolorir); `logo-new.jpg` segue só em og:image/favicon/contato.

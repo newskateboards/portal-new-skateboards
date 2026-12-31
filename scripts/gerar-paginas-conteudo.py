@@ -42,7 +42,7 @@ def cabecalho(titulo, descricao, canonical, schema, ativa=""):
 <link rel="icon" href="/assets/logo-new.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&amp;family=Archivo+Black&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=26">
+<link rel="stylesheet" href="/styles.css?v=27">
 <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
 <meta name="google-site-verification" content="09ca1oaDYEJrpvtFphW7DEXhVUInBxbfDHOAOJkxnKs">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-TZRVVEYLMP"></script>
@@ -52,7 +52,7 @@ def cabecalho(titulo, descricao, canonical, schema, ativa=""):
 <header class="topo">
   <div class="topo-inner topo-inner-pagina">
     <a href="/" class="logo-wrap" aria-label="Portal New Skateboards — início">
-      <span class="logo-brilho"><img src="/assets/logo-new.jpg" alt="New Skateboards" class="logo"></span>
+      <span class="logo-brilho"><img src="/assets/logo-transparente.webp" alt="New Skateboards" class="logo"></span>
       <span class="logo-sub">Portal do skate brasileiro</span>
     </a>
     <div class="topo-acoes-pagina"><div class="live-slot"><a class="live-topo estado-apagado" href="/#eventos" aria-label="Nenhuma transmissão ao vivo agora — ver calendário de eventos" title="Nenhuma transmissão ao vivo agora — ver calendário de eventos"><span class="live-ponto" aria-hidden="true"></span>AO VIVO</a></div><div class="idiomas-slot idiomas-pagina"></div></div>
