@@ -187,6 +187,9 @@ por bairro/formato/iluminação, FAQ e schema, só com dado real do cadastro.
 Menu Pistas ▾ tem "Onde andar por cidade". Regenerar junto das pistas:
 `python3 scripts/gerar-paginas-cidades.py && python3 scripts/gerar-sitemap.py`.
 Sitemap: 810 URLs (31/12/2026).
+Páginas legais (31/12/2026, preparação AdSense): `/privacidade/` e
+`/termos/` geradas por `scripts/gerar-paginas-legais.py`, linkadas no
+rodapé de todas as páginas (navegacao.py + app.js). Sitemap: 812 URLs.
 
 ### Coordenadas e fotos reais (29/12/2026, pedido do Marcos)
 

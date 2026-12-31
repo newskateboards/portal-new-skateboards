@@ -71,7 +71,8 @@ def rodape_html():
         ("Portal", [
             ("Início", "/#inicio"), ("Notícias", "/#noticias"),
             ("Vídeos", "/#videos"), ("Sobre", "/sobre/"),
-            ("Contato", "/#contato"),
+            ("Contato", "/#contato"), ("Privacidade", "/privacidade/"),
+            ("Termos de uso", "/termos/"),
         ]),
         ("Explore", [
             ("Mapa das pistas", "/#pistas"), ("Pistas por cidade", "/pistas/"),
