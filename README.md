@@ -14,7 +14,7 @@ e busca `#pistas?q=&uf=SP&tipo=Bowl`.
 - `styles.css` / `app.js` — visual navy `#0f1e3f`, amarelo `#f5c400`, Archivo/Archivo Black
 - `i18n.js` — seletor de idioma PT/ES/EN (ver seção abaixo)
 - `data/noticias.json` — arquivo de notícias (acumula, mais nova primeiro, antigas nunca apagadas)
-- `data/pistas.json` — 1.616 pistas / 717 cidades / 27 estados (31/12/2026)
+- `data/pistas.json` — 1.766 pistas / 791 cidades / 27 estados (31/12/2026)
 - `data/lojas.json` — 11 lojas com link oficial
 - `data/eventos.json` — calendário confirmado
 - `assets/` — logo real, mascote, fotos
@@ -343,6 +343,13 @@ descartes registrados (access=private, superfície não-pista, duplicatas
 <100 m/<50 m, já catalogadas). Nome ausente/genérico vira nome descritivo
 do Portal com bairro/cidade, dito na nota — nunca nome oficial fingido.
 Foto ilustrativa identificada do pool; foto real segue 42 (fluxo
-comunidade). Resultado: **1.616 pistas / 717 cidades / 27 estados**,
+comunidade). Resultado: **1.766 pistas / 791 cidades / 27 estados**,
 guias de cidade 33→123, sitemap 812→2.594 URLs. Fontes complementares
 (prefeitura/imprensa) entram em levas seguintes com sourceUrl por pista.
+Leva 2 (31/12/2026): +150 pistas de fontes públicas prefeitura/imprensa/
+federação (pesquisa regional Sul+Sudeste 65, Nordeste 60, Norte+Centro-Oeste
+44 candidatas em ~/workspace/portal-pistas-expansao/), cada uma com
+sourceName/sourceUrl gravados; 18 candidatas que eram a mesma pista física
+de entrada OSM genérica enriqueceram a existente (nome real + fonte) sem
+duplicar; 1 fora por entrega não confirmada (Picos/PI CEU). Total:
+**1.766 pistas / 791 cidades / 27 estados**.

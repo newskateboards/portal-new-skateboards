@@ -284,7 +284,7 @@ def main():
 </div>
 {bloco_pistas}
 {bloco_outros}
-<div class="caixa-fonte centro"><h3>Vai andar no fim de semana?</h3><p>Acha a pista da sua cidade no mapa com 1.616 pistas catalogadas.</p><a class="btn" href="/pistas/">Mapa de pistas ›</a></div>"""
+<div class="caixa-fonte centro"><h3>Vai andar no fim de semana?</h3><p>Acha a pista da sua cidade no mapa com 1.766 pistas catalogadas.</p><a class="btn" href="/pistas/">Mapa de pistas ›</a></div>"""
         destino = saida / e["slug"]
         destino.mkdir()
         (destino / "index.html").write_text(
