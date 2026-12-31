@@ -38,7 +38,9 @@ def gerar_atletas(atletas):
         for a in lista:
             loc = f"{a['cidade']}/{a['uf']}" if a.get("cidade") else "Brasil"
             top = a["resultados"][0] if a.get("resultados") else None
-            secoes += f"""<article class="card"><div class="card-corpo">
+            foto = (f'<a href="/atletas/{esc(a["slug"])}/"><img class="foto foto-atleta" src="{esc(a["foto"])}" '
+                    f'alt="{esc(a["nome"])}" loading="lazy"></a>') if a.get("foto") else ""
+            secoes += f"""<article class="card">{foto}<div class="card-corpo">
 <span class="badge">{esc(a['modalidade'])}</span>
 <h3><a href="/atletas/{esc(a['slug'])}/">{esc(a['nome'])}</a></h3>
 <p class="cidade">📍 {esc(loc)}</p>
@@ -67,7 +69,14 @@ def gerar_atletas(atletas):
                  [(f.get("fonteNome"), f.get("fonteUrl")) for f in a.get("fontesAdicionais", [])]
         fontes_html = "".join(f'<li><a href="{esc(u)}" target="_blank" rel="noopener">{esc(n)}</a></li>'
                               for n, u in fontes if u)
-        corpo = hero(a["nome"], f"{esc(a['modalidade'])} · {esc(loc)} — trajetória e principais resultados confirmados.") + f"""
+        foto_fig = ""
+        if a.get("foto"):
+            cred = esc(a.get("fotoCredito", ""))
+            fonte = a.get("fotoFonteUrl")
+            cred_html = f'<a href="{esc(fonte)}" target="_blank" rel="noopener">{cred}</a>' if fonte else cred
+            foto_fig = (f'<figure class="foto-pista"><img src="{esc(a["foto"])}" alt="{esc(a["nome"])}">'
+                        f'<figcaption><span class="credito">Foto: {cred_html}</span></figcaption></figure>')
+        corpo = hero(a["nome"], f"{esc(a['modalidade'])} · {esc(loc)} — trajetória e principais resultados confirmados.") + foto_fig + f"""
 <article class="conteudo-texto">
 <h2>Principais resultados</h2>
 <div class="tabela-wrap"><table class="podio"><thead><tr><th>Ano</th><th>Evento</th><th>Colocação</th></tr></thead>
@@ -80,6 +89,7 @@ def gerar_atletas(atletas):
                f"Trajetória de {a['nome']} ({a['modalidade']}, {loc}): principais resultados confirmados com fonte oficial.",
                "atletas", [("Início", "/"), ("Atletas", "/atletas/"), (a["nome"], None)], corpo,
                [{"@type": "Person", "name": a["nome"], "nationality": "BR",
+                 **({"image": BASE + a["foto"]} if a.get("foto") else {}),
                  "homeLocation": {"@type": "Place", "name": loc}}])
 
 # ------------------------------------------------------------------ rankings

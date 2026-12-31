@@ -523,3 +523,6 @@ html[lang="pt-BR"] .aviso-idioma{display:none}
 .skip-link:focus{left:0}
 img{max-width:100%;height:auto}
 :focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+
+/* fotos de atletas (31/12/2026): rosto no enquadramento do card */
+.card .foto-atleta{object-position:center 22%}

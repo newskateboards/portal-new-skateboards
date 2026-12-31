@@ -38,7 +38,11 @@
           "fonteNome": "Skate Vale Brasil — relação Copa do Mundo Roma 2026 (cidade/modalidade)",
           "fonteUrl": "https://skatevalebrasil.com.br/copa-do-mundo-de-roma-comeca-nesta-quarta-10-com-transmissao-ao-vivo-do-park-feminino/"
         }
-      ]
+      ],
+      "foto": "/assets/atletas/pedro-barros.webp",
+      "fotoCredito": "Breno Barros / CC BY 3.0 BR, via Wikimedia Commons",
+      "fotoFonteUrl": "https://commons.wikimedia.org/wiki/File:Pedro_Barros_2_(crop).jpg",
+      "fotoLicenca": "CC BY 3.0 BR"
     },
     {
       "nome": "Augusto Akio",
@@ -69,7 +73,11 @@
           "fonteNome": "Skate Vale Brasil — Roma 2026",
           "fonteUrl": "https://skatevalebrasil.com.br/copa-do-mundo-de-roma-comeca-nesta-quarta-10-com-transmissao-ao-vivo-do-park-feminino/"
         }
-      ]
+      ],
+      "foto": "/assets/atletas/augusto-akio.webp",
+      "fotoCredito": "Lula Oficial / CC BY-SA 2.0, via Wikimedia Commons",
+      "fotoFonteUrl": "https://commons.wikimedia.org/wiki/Category:Augusto_Akio",
+      "fotoLicenca": "CC BY-SA 2.0"
     },
     {
       "nome": "Kalani Konig",
@@ -100,7 +108,8 @@
           "fonteNome": "Skate Vale Brasil — Roma 2026",
           "fonteUrl": "https://skatevalebrasil.com.br/copa-do-mundo-de-roma-comeca-nesta-quarta-10-com-transmissao-ao-vivo-do-park-feminino/"
         }
-      ]
+      ],
+      "fotoStatus": "Sem foto livre verificável localizada em 31/12/2026 (Wikimedia Commons/banco oficial com permissão); não usar imprensa/Instagram sem licença."
     },
     {
       "nome": "Luigi Cini",
@@ -136,7 +145,11 @@
           "fonteNome": "Skate Vale Brasil — Roma 2026",
           "fonteUrl": "https://skatevalebrasil.com.br/copa-do-mundo-de-roma-comeca-nesta-quarta-10-com-transmissao-ao-vivo-do-park-feminino/"
         }
-      ]
+      ],
+      "foto": "/assets/atletas/luigi-cini.webp",
+      "fotoCredito": "Alex Rocha / PMPA — Agência Porto Alegre (uso livre com crédito)",
+      "fotoFonteUrl": "https://bancodeimagens.portoalegre.rs.gov.br/imagem/109150",
+      "fotoLicenca": "Uso livre com atribuição (Agência Porto Alegre)"
     },
     {
       "nome": "Gui Khury",
@@ -168,7 +181,8 @@
           "fonteNome": "Skate Vale Brasil — Roma 2026 (Park)",
           "fonteUrl": "https://skatevalebrasil.com.br/copa-do-mundo-de-roma-comeca-nesta-quarta-10-com-transmissao-ao-vivo-do-park-feminino/"
         }
-      ]
+      ],
+      "fotoStatus": "Sem foto livre verificável localizada em 31/12/2026 (Wikimedia Commons/banco oficial com permissão); não usar imprensa/Instagram sem licença."
     },
     {
       "nome": "Luiz Francisco",
@@ -195,7 +209,11 @@
           "fonteNome": "Skate Vale Brasil — Roma 2026",
           "fonteUrl": "https://skatevalebrasil.com.br/copa-do-mundo-de-roma-comeca-nesta-quarta-10-com-transmissao-ao-vivo-do-park-feminino/"
         }
-      ]
+      ],
+      "foto": "/assets/atletas/luiz-francisco.webp",
+      "fotoCredito": "Breno Barros / CC BY 3.0 BR, via Wikimedia Commons",
+      "fotoFonteUrl": "https://commons.wikimedia.org/wiki/File:Luiz_Francisco_em_T%C3%B3quio_2021.jpg",
+      "fotoLicenca": "CC BY 3.0 BR"
     },
     {
       "nome": "Pedro Carvalho",
@@ -222,7 +240,8 @@
           "fonteNome": "Skate Vale Brasil — Roma 2026",
           "fonteUrl": "https://skatevalebrasil.com.br/copa-do-mundo-de-roma-comeca-nesta-quarta-10-com-transmissao-ao-vivo-do-park-feminino/"
         }
-      ]
+      ],
+      "fotoStatus": "Sem foto livre verificável localizada em 31/12/2026 (Wikimedia Commons/banco oficial com permissão); não usar imprensa/Instagram sem licença."
     },
     {
       "nome": "Dan Sabino",
@@ -249,7 +268,8 @@
           "fonteNome": "Surto Olímpico — Mundial de Assunção 2026 (ranking)",
           "fonteUrl": "https://www.surtoolimpico.com.br/artigo/tres-brasileiras-avancam-para-finais-do-vert-no-mundial-de-assuncao"
         }
-      ]
+      ],
+      "fotoStatus": "Sem foto livre verificável localizada em 31/12/2026 (Wikimedia Commons/banco oficial com permissão); não usar imprensa/Instagram sem licença."
     },
     {
       "nome": "Pedro Quintas",
@@ -276,7 +296,8 @@
           "fonteNome": "Skate Vale Brasil — Roma 2026",
           "fonteUrl": "https://skatevalebrasil.com.br/copa-do-mundo-de-roma-comeca-nesta-quarta-10-com-transmissao-ao-vivo-do-park-feminino/"
         }
-      ]
+      ],
+      "fotoStatus": "Sem foto livre verificável localizada em 31/12/2026 (Wikimedia Commons/banco oficial com permissão); não usar imprensa/Instagram sem licença."
     },
     {
       "nome": "Raicca Ventura",
@@ -312,7 +333,11 @@
           "fonteNome": "Skate Vale Brasil — Roma 2026 (cidade/modalidade)",
           "fonteUrl": "https://skatevalebrasil.com.br/copa-do-mundo-de-roma-comeca-nesta-quarta-10-com-transmissao-ao-vivo-do-park-feminino/"
         }
-      ]
+      ],
+      "foto": "/assets/atletas/raicca-ventura.webp",
+      "fotoCredito": "Alex Rocha / PMPA — Agência Porto Alegre, via Wikimedia Commons",
+      "fotoFonteUrl": "https://commons.wikimedia.org/wiki/Category:Raicca_Ventura_in_2025",
+      "fotoLicenca": "Uso livre com atribuição (Agência Porto Alegre)"
     },
     {
       "nome": "Dora Varella",
@@ -343,7 +368,11 @@
           "fonteNome": "Skate Vale Brasil — Roma 2026",
           "fonteUrl": "https://skatevalebrasil.com.br/copa-do-mundo-de-roma-comeca-nesta-quarta-10-com-transmissao-ao-vivo-do-park-feminino/"
         }
-      ]
+      ],
+      "foto": "/assets/atletas/dora-varella.webp",
+      "fotoCredito": "Alex Rocha / PMPA — Agência Porto Alegre, via Wikimedia Commons",
+      "fotoFonteUrl": "https://commons.wikimedia.org/wiki/File:IBPA_145510_-_Ocorrem_neste_s%C3%A1bado,_22,_as_semifinais_das_modalidades_street_e_-_2025-03-22_-_Alex_Rocha-PMPA.jpg",
+      "fotoLicenca": "Uso livre com atribuição (Agência Porto Alegre)"
     },
     {
       "nome": "Isadora Pacheco",
@@ -370,7 +399,11 @@
           "fonteNome": "Skate Vale Brasil — Roma 2026 (olímpica Tóquio/Paris)",
           "fonteUrl": "https://skatevalebrasil.com.br/copa-do-mundo-de-roma-comeca-nesta-quarta-10-com-transmissao-ao-vivo-do-park-feminino/"
         }
-      ]
+      ],
+      "foto": "/assets/atletas/isadora-pacheco.webp",
+      "fotoCredito": "Alex Rocha / PMPA — Agência Porto Alegre, via Wikimedia Commons",
+      "fotoFonteUrl": "https://commons.wikimedia.org/wiki/File:IBPA_145509_-_Ocorrem_neste_s%C3%A1bado,_22,_as_semifinais_das_modalidades_street_e_-_2025-03-22_-_Alex_Rocha-PMPA_(cropped_Isadora_Pacheco).jpg",
+      "fotoLicenca": "Uso livre com atribuição (Agência Porto Alegre)"
     },
     {
       "nome": "Fernanda Tonissi",
@@ -406,7 +439,8 @@
           "fonteNome": "Skate Vale Brasil — Roma 2026",
           "fonteUrl": "https://skatevalebrasil.com.br/copa-do-mundo-de-roma-comeca-nesta-quarta-10-com-transmissao-ao-vivo-do-park-feminino/"
         }
-      ]
+      ],
+      "fotoStatus": "Sem foto livre verificável localizada em 31/12/2026 (Wikimedia Commons/banco oficial com permissão); não usar imprensa/Instagram sem licença."
     },
     {
       "nome": "Yndiara Asp",
@@ -438,7 +472,8 @@
           "fonteNome": "Skate Vale Brasil — Roma 2026 (olímpica Paris 2024)",
           "fonteUrl": "https://skatevalebrasil.com.br/copa-do-mundo-de-roma-comeca-nesta-quarta-10-com-transmissao-ao-vivo-do-park-feminino/"
         }
-      ]
+      ],
+      "fotoStatus": "Sem foto livre verificável localizada em 31/12/2026 (Wikimedia Commons/banco oficial com permissão); não usar imprensa/Instagram sem licença."
     },
     {
       "nome": "Helena Laurino",
@@ -469,7 +504,8 @@
           "fonteNome": "Skate Vale Brasil — Roma 2026",
           "fonteUrl": "https://skatevalebrasil.com.br/copa-do-mundo-de-roma-comeca-nesta-quarta-10-com-transmissao-ao-vivo-do-park-feminino/"
         }
-      ]
+      ],
+      "fotoStatus": "Sem foto livre verificável localizada em 31/12/2026 (Wikimedia Commons/banco oficial com permissão); não usar imprensa/Instagram sem licença."
     },
     {
       "nome": "Sofia Godoy",
@@ -496,7 +532,8 @@
           "fonteNome": "Skate Vale Brasil — Roma 2026",
           "fonteUrl": "https://skatevalebrasil.com.br/copa-do-mundo-de-roma-comeca-nesta-quarta-10-com-transmissao-ao-vivo-do-park-feminino/"
         }
-      ]
+      ],
+      "fotoStatus": "Sem foto livre verificável localizada em 31/12/2026 (Wikimedia Commons/banco oficial com permissão); não usar imprensa/Instagram sem licença."
     },
     {
       "nome": "Fernanda Galdino",
@@ -523,7 +560,8 @@
           "fonteNome": "Skate Vale Brasil — Roma 2026",
           "fonteUrl": "https://skatevalebrasil.com.br/copa-do-mundo-de-roma-comeca-nesta-quarta-10-com-transmissao-ao-vivo-do-park-feminino/"
         }
-      ]
+      ],
+      "fotoStatus": "Sem foto livre verificável localizada em 31/12/2026 (Wikimedia Commons/banco oficial com permissão); não usar imprensa/Instagram sem licença."
     },
     {
       "nome": "Indiá Victoria Chabbert",
@@ -539,7 +577,8 @@
         }
       ],
       "fonteNome": "Skate Vale Brasil — relação Copa do Mundo Roma 2026",
-      "fonteUrl": "https://skatevalebrasil.com.br/copa-do-mundo-de-roma-comeca-nesta-quarta-10-com-transmissao-ao-vivo-do-park-feminino/"
+      "fonteUrl": "https://skatevalebrasil.com.br/copa-do-mundo-de-roma-comeca-nesta-quarta-10-com-transmissao-ao-vivo-do-park-feminino/",
+      "fotoStatus": "Sem foto livre verificável localizada em 31/12/2026 (Wikimedia Commons/banco oficial com permissão); não usar imprensa/Instagram sem licença."
     },
     {
       "nome": "Kelvin Hoefler",
@@ -579,7 +618,11 @@
           "fonteNome": "Skate Vale Brasil — Roma 2026",
           "fonteUrl": "https://skatevalebrasil.com.br/copa-do-mundo-de-roma-comeca-nesta-quarta-10-com-transmissao-ao-vivo-do-park-feminino/"
         }
-      ]
+      ],
+      "foto": "/assets/atletas/kelvin-hoefler.webp",
+      "fotoCredito": "Rodolfo Vilela / Rede do Esporte, via Wikimedia Commons (CC BY 3.0 BR)",
+      "fotoFonteUrl": "https://commons.wikimedia.org/wiki/File:Kelvin_Hoefler_(crop).jpg",
+      "fotoLicenca": "CC BY 3.0 BR"
     },
     {
       "nome": "Giovanni Vianna",
@@ -619,7 +662,8 @@
           "fonteNome": "Skate Vale Brasil — Roma 2026",
           "fonteUrl": "https://skatevalebrasil.com.br/copa-do-mundo-de-roma-comeca-nesta-quarta-10-com-transmissao-ao-vivo-do-park-feminino/"
         }
-      ]
+      ],
+      "fotoStatus": "Sem foto livre verificável localizada em 31/12/2026 (Wikimedia Commons/banco oficial com permissão); não usar imprensa/Instagram sem licença."
     },
     {
       "nome": "Wallace Gabriel",
@@ -650,7 +694,8 @@
           "fonteNome": "Skate Vale Brasil — Roma 2026",
           "fonteUrl": "https://skatevalebrasil.com.br/copa-do-mundo-de-roma-comeca-nesta-quarta-10-com-transmissao-ao-vivo-do-park-feminino/"
         }
-      ]
+      ],
+      "fotoStatus": "Sem foto livre verificável localizada em 31/12/2026 (Wikimedia Commons/banco oficial com permissão); não usar imprensa/Instagram sem licença."
     },
     {
       "nome": "Ivan Monteiro",
@@ -681,7 +726,8 @@
           "fonteNome": "Skate Vale Brasil — Roma 2026",
           "fonteUrl": "https://skatevalebrasil.com.br/copa-do-mundo-de-roma-comeca-nesta-quarta-10-com-transmissao-ao-vivo-do-park-feminino/"
         }
-      ]
+      ],
+      "fotoStatus": "Sem foto livre verificável localizada em 31/12/2026 (Wikimedia Commons/banco oficial com permissão); não usar imprensa/Instagram sem licença."
     },
     {
       "nome": "João Lucas Alves",
@@ -712,7 +758,8 @@
           "fonteNome": "Skate Vale Brasil — Roma 2026",
           "fonteUrl": "https://skatevalebrasil.com.br/copa-do-mundo-de-roma-comeca-nesta-quarta-10-com-transmissao-ao-vivo-do-park-feminino/"
         }
-      ]
+      ],
+      "fotoStatus": "Sem foto livre verificável localizada em 31/12/2026 (Wikimedia Commons/banco oficial com permissão); não usar imprensa/Instagram sem licença."
     },
     {
       "nome": "Felipe Gustavo",
@@ -739,7 +786,8 @@
           "fonteNome": "Skate Vale Brasil — Roma 2026",
           "fonteUrl": "https://skatevalebrasil.com.br/copa-do-mundo-de-roma-comeca-nesta-quarta-10-com-transmissao-ao-vivo-do-park-feminino/"
         }
-      ]
+      ],
+      "fotoStatus": "Sem foto livre verificável localizada em 31/12/2026 (Wikimedia Commons/banco oficial com permissão); não usar imprensa/Instagram sem licença."
     },
     {
       "nome": "Filipe Mota",
@@ -770,7 +818,8 @@
           "fonteNome": "Skate Vale Brasil — Roma 2026",
           "fonteUrl": "https://skatevalebrasil.com.br/copa-do-mundo-de-roma-comeca-nesta-quarta-10-com-transmissao-ao-vivo-do-park-feminino/"
         }
-      ]
+      ],
+      "fotoStatus": "Sem foto livre verificável localizada em 31/12/2026 (Wikimedia Commons/banco oficial com permissão); não usar imprensa/Instagram sem licença."
     },
     {
       "nome": "Gabryel Aguilar",
@@ -801,7 +850,11 @@
           "fonteNome": "Skate Vale Brasil — Roma 2026",
           "fonteUrl": "https://skatevalebrasil.com.br/copa-do-mundo-de-roma-comeca-nesta-quarta-10-com-transmissao-ao-vivo-do-park-feminino/"
         }
-      ]
+      ],
+      "foto": "/assets/atletas/gabryel-aguilar.webp",
+      "fotoCredito": "Pedro Piegas / PMPA — Agência Porto Alegre (uso livre com crédito)",
+      "fotoFonteUrl": "https://bancodeimagens.portoalegre.rs.gov.br/imagem/161971",
+      "fotoLicenca": "Uso livre com atribuição (Agência Porto Alegre)"
     },
     {
       "nome": "Matheus Mendes",
@@ -832,7 +885,8 @@
           "fonteNome": "Skate Vale Brasil — Roma 2026",
           "fonteUrl": "https://skatevalebrasil.com.br/copa-do-mundo-de-roma-comeca-nesta-quarta-10-com-transmissao-ao-vivo-do-park-feminino/"
         }
-      ]
+      ],
+      "fotoStatus": "Sem foto livre verificável localizada em 31/12/2026 (Wikimedia Commons/banco oficial com permissão); não usar imprensa/Instagram sem licença."
     },
     {
       "nome": "Rayssa Leal",
@@ -877,7 +931,11 @@
           "fonteNome": "Skate Vale Brasil — Roma 2026",
           "fonteUrl": "https://skatevalebrasil.com.br/copa-do-mundo-de-roma-comeca-nesta-quarta-10-com-transmissao-ao-vivo-do-park-feminino/"
         }
-      ]
+      ],
+      "foto": "/assets/atletas/rayssa-leal.webp",
+      "fotoCredito": "Gabriel Ribeiro / CMPA, via Wikimedia Commons (uso livre com atribuição)",
+      "fotoFonteUrl": "https://commons.wikimedia.org/wiki/File:STU_National_17032023-_GRS3648.jpg",
+      "fotoLicenca": "Uso livre com atribuição (CMPA)"
     },
     {
       "nome": "Gabriela Mazetto",
@@ -908,7 +966,11 @@
           "fonteNome": "Skate Vale Brasil — Roma 2026 (cidade/modalidade)",
           "fonteUrl": "https://skatevalebrasil.com.br/copa-do-mundo-de-roma-comeca-nesta-quarta-10-com-transmissao-ao-vivo-do-park-feminino/"
         }
-      ]
+      ],
+      "foto": "/assets/atletas/gabriela-mazetto.webp",
+      "fotoCredito": "Pedro Piegas / PMPA — Agência Porto Alegre (uso livre com crédito)",
+      "fotoFonteUrl": "https://bancodeimagens.portoalegre.rs.gov.br/index.php/imagem/109347",
+      "fotoLicenca": "Uso livre com atribuição (Agência Porto Alegre)"
     },
     {
       "nome": "Pâmela Rosa",
@@ -948,7 +1010,11 @@
           "fonteNome": "Skate Vale Brasil — Roma 2026",
           "fonteUrl": "https://skatevalebrasil.com.br/copa-do-mundo-de-roma-comeca-nesta-quarta-10-com-transmissao-ao-vivo-do-park-feminino/"
         }
-      ]
+      ],
+      "foto": "/assets/atletas/pamela-rosa.webp",
+      "fotoCredito": "Show do Esporte / CC BY 3.0, via Wikimedia Commons",
+      "fotoFonteUrl": "https://commons.wikimedia.org/wiki/File:P%C3%A2mela_Rosa.jpg",
+      "fotoLicenca": "CC BY 3.0"
     },
     {
       "nome": "Duda Ribeiro",
@@ -984,7 +1050,8 @@
           "fonteNome": "Skate Vale Brasil — Roma 2026",
           "fonteUrl": "https://skatevalebrasil.com.br/copa-do-mundo-de-roma-comeca-nesta-quarta-10-com-transmissao-ao-vivo-do-park-feminino/"
         }
-      ]
+      ],
+      "fotoStatus": "Sem foto livre verificável localizada em 31/12/2026 (Wikimedia Commons/banco oficial com permissão); não usar imprensa/Instagram sem licença."
     },
     {
       "nome": "Isabelly Ávila",
@@ -1011,7 +1078,11 @@
           "fonteNome": "Skate Vale Brasil — Roma 2026",
           "fonteUrl": "https://skatevalebrasil.com.br/copa-do-mundo-de-roma-comeca-nesta-quarta-10-com-transmissao-ao-vivo-do-park-feminino/"
         }
-      ]
+      ],
+      "foto": "/assets/atletas/isabelly-avila.webp",
+      "fotoCredito": "Pedro Piegas / PMPA — Agência Porto Alegre (uso livre com crédito)",
+      "fotoFonteUrl": "https://bancodeimagens.portoalegre.rs.gov.br/imagem/161978",
+      "fotoLicenca": "Uso livre com atribuição (Agência Porto Alegre)"
     },
     {
       "nome": "Maria Lúcia",
@@ -1051,7 +1122,8 @@
           "fonteNome": "Skate Vale Brasil — Roma 2026",
           "fonteUrl": "https://skatevalebrasil.com.br/copa-do-mundo-de-roma-comeca-nesta-quarta-10-com-transmissao-ao-vivo-do-park-feminino/"
         }
-      ]
+      ],
+      "fotoStatus": "Sem foto livre verificável localizada em 31/12/2026 (Wikimedia Commons/banco oficial com permissão); não usar imprensa/Instagram sem licença."
     },
     {
       "nome": "Manuella Moretti",
@@ -1078,7 +1150,8 @@
           "fonteNome": "Skate Vale Brasil — Roma 2026",
           "fonteUrl": "https://skatevalebrasil.com.br/copa-do-mundo-de-roma-comeca-nesta-quarta-10-com-transmissao-ao-vivo-do-park-feminino/"
         }
-      ]
+      ],
+      "fotoStatus": "Sem foto livre verificável localizada em 31/12/2026 (Wikimedia Commons/banco oficial com permissão); não usar imprensa/Instagram sem licença."
     },
     {
       "nome": "Felipe Nunes",
@@ -1114,7 +1187,8 @@
           "fonteNome": "Skate Vale Brasil — Pro Tour STU Rio Paraskate",
           "fonteUrl": "https://skatevalebrasil.com.br/felipe-nunes-no-street-e-vini-sardi-no-park-sao-campeoes-do-paraskate-no-pro-tour-stu-rio/"
         }
-      ]
+      ],
+      "fotoStatus": "Sem foto livre verificável localizada em 31/12/2026 (Wikimedia Commons/banco oficial com permissão); não usar imprensa/Instagram sem licença."
     },
     {
       "nome": "Vini Sardi",
@@ -1148,7 +1222,11 @@
           "fonteNome": "Skate Vale Brasil — Pro Tour STU Rio Paraskate",
           "fonteUrl": "https://skatevalebrasil.com.br/felipe-nunes-no-street-e-vini-sardi-no-park-sao-campeoes-do-paraskate-no-pro-tour-stu-rio/"
         }
-      ]
+      ],
+      "foto": "/assets/atletas/vini-sardi.webp",
+      "fotoCredito": "Alex Rocha / PMPA — Agência Porto Alegre (uso livre com crédito)",
+      "fotoFonteUrl": "https://bancodeimagens.portoalegre.rs.gov.br/index.php/imagem/145386",
+      "fotoLicenca": "Uso livre com atribuição (Agência Porto Alegre)"
     },
     {
       "nome": "Ítalo Romano",
@@ -1184,7 +1262,8 @@
           "fonteNome": "Skate Vale Brasil — Pro Tour STU Rio Paraskate",
           "fonteUrl": "https://skatevalebrasil.com.br/felipe-nunes-no-street-e-vini-sardi-no-park-sao-campeoes-do-paraskate-no-pro-tour-stu-rio/"
         }
-      ]
+      ],
+      "fotoStatus": "Sem foto livre verificável localizada em 31/12/2026 (Wikimedia Commons/banco oficial com permissão); não usar imprensa/Instagram sem licença."
     },
     {
       "nome": "Murilo Medeiros",
@@ -1203,7 +1282,9 @@
         }
       ],
       "fonteNome": "Surto Olímpico — Mundial de Assunção 2026 (Downhill)",
-      "fonteUrl": "https://www.surtoolimpico.com.br/artigo/tres-brasileiras-avancam-para-finais-do-vert-no-mundial-de-assuncao"
+      "fonteUrl": "https://www.surtoolimpico.com.br/artigo/tres-brasileiras-avancam-para-finais-do-vert-no-mundial-de-assuncao",
+      "fotoStatus": "Sem foto livre verificável localizada em 31/12/2026 (Wikimedia Commons/banco oficial com permissão); não usar imprensa/Instagram sem licença."
     }
-  ]
+  ],
+  "fotos": "14 de 38 atletas com foto real livre com crédito (31/12/2026); demais sem foto utilizável legalmente localizada."
 }
