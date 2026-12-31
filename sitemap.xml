@@ -2840,11 +2840,15 @@
   <url><loc>https://portalnewskate.com.br/lojas/am/manaus/</loc></url>
   <url><loc>https://portalnewskate.com.br/lojas/ap/</loc></url>
   <url><loc>https://portalnewskate.com.br/lojas/ap/macapa/</loc></url>
+  <url><loc>https://portalnewskate.com.br/lojas/ba/feira-de-santana/</loc></url>
+  <url><loc>https://portalnewskate.com.br/lojas/ba/ilheus/</loc></url>
   <url><loc>https://portalnewskate.com.br/lojas/ba/</loc></url>
   <url><loc>https://portalnewskate.com.br/lojas/ba/salvador/</loc></url>
   <url><loc>https://portalnewskate.com.br/lojas/ba/vitoria-da-conquista/</loc></url>
   <url><loc>https://portalnewskate.com.br/lojas/ce/fortaleza/</loc></url>
   <url><loc>https://portalnewskate.com.br/lojas/ce/</loc></url>
+  <url><loc>https://portalnewskate.com.br/lojas/ce/juazeiro-do-norte/</loc></url>
+  <url><loc>https://portalnewskate.com.br/lojas/ce/sobral/</loc></url>
   <url><loc>https://portalnewskate.com.br/lojas/df/aguas-claras-brasilia/</loc></url>
   <url><loc>https://portalnewskate.com.br/lojas/df/brasilia/</loc></url>
   <url><loc>https://portalnewskate.com.br/lojas/df/gama-brasilia/</loc></url>
@@ -2853,8 +2857,11 @@
   <url><loc>https://portalnewskate.com.br/lojas/df/jardim-botanico-brasilia/</loc></url>
   <url><loc>https://portalnewskate.com.br/lojas/df/recanto-das-emas-brasilia/</loc></url>
   <url><loc>https://portalnewskate.com.br/lojas/es/</loc></url>
+  <url><loc>https://portalnewskate.com.br/lojas/es/linhares/</loc></url>
+  <url><loc>https://portalnewskate.com.br/lojas/es/serra/</loc></url>
   <url><loc>https://portalnewskate.com.br/lojas/es/vila-velha/</loc></url>
   <url><loc>https://portalnewskate.com.br/lojas/es/vitoria/</loc></url>
+  <url><loc>https://portalnewskate.com.br/lojas/go/anapolis/</loc></url>
   <url><loc>https://portalnewskate.com.br/lojas/go/aparecida-de-goiania/</loc></url>
   <url><loc>https://portalnewskate.com.br/lojas/go/goiania/</loc></url>
   <url><loc>https://portalnewskate.com.br/lojas/go/</loc></url>
@@ -2862,38 +2869,70 @@
   <url><loc>https://portalnewskate.com.br/lojas/ma/</loc></url>
   <url><loc>https://portalnewskate.com.br/lojas/ma/sao-luis/</loc></url>
   <url><loc>https://portalnewskate.com.br/lojas/mg/belo-horizonte/</loc></url>
+  <url><loc>https://portalnewskate.com.br/lojas/mg/betim/</loc></url>
   <url><loc>https://portalnewskate.com.br/lojas/mg/contagem/</loc></url>
+  <url><loc>https://portalnewskate.com.br/lojas/mg/divinopolis/</loc></url>
   <url><loc>https://portalnewskate.com.br/lojas/mg/governador-valadares/</loc></url>
   <url><loc>https://portalnewskate.com.br/lojas/mg/</loc></url>
+  <url><loc>https://portalnewskate.com.br/lojas/mg/ipatinga/</loc></url>
   <url><loc>https://portalnewskate.com.br/lojas/mg/juiz-de-fora/</loc></url>
   <url><loc>https://portalnewskate.com.br/lojas/mg/montes-claros/</loc></url>
+  <url><loc>https://portalnewskate.com.br/lojas/mg/pocos-de-caldas/</loc></url>
+  <url><loc>https://portalnewskate.com.br/lojas/mg/uberaba/</loc></url>
   <url><loc>https://portalnewskate.com.br/lojas/mg/uberlandia/</loc></url>
+  <url><loc>https://portalnewskate.com.br/lojas/mg/varginha/</loc></url>
   <url><loc>https://portalnewskate.com.br/lojas/ms/campo-grande/</loc></url>
+  <url><loc>https://portalnewskate.com.br/lojas/ms/dourados/</loc></url>
   <url><loc>https://portalnewskate.com.br/lojas/ms/</loc></url>
+  <url><loc>https://portalnewskate.com.br/lojas/ms/ponta-pora/</loc></url>
+  <url><loc>https://portalnewskate.com.br/lojas/ms/tres-lagoas/</loc></url>
+  <url><loc>https://portalnewskate.com.br/lojas/mt/caceres/</loc></url>
   <url><loc>https://portalnewskate.com.br/lojas/mt/cuiaba/</loc></url>
   <url><loc>https://portalnewskate.com.br/lojas/mt/</loc></url>
+  <url><loc>https://portalnewskate.com.br/lojas/mt/sinop/</loc></url>
+  <url><loc>https://portalnewskate.com.br/lojas/pa/ananindeua/</loc></url>
   <url><loc>https://portalnewskate.com.br/lojas/pa/belem/</loc></url>
+  <url><loc>https://portalnewskate.com.br/lojas/pa/castanhal/</loc></url>
   <url><loc>https://portalnewskate.com.br/lojas/pa/</loc></url>
+  <url><loc>https://portalnewskate.com.br/lojas/pa/santarem/</loc></url>
   <url><loc>https://portalnewskate.com.br/lojas/pb/</loc></url>
   <url><loc>https://portalnewskate.com.br/lojas/pb/joao-pessoa/</loc></url>
+  <url><loc>https://portalnewskate.com.br/lojas/pb/patos/</loc></url>
+  <url><loc>https://portalnewskate.com.br/lojas/pe/caruaru/</loc></url>
   <url><loc>https://portalnewskate.com.br/lojas/pe/</loc></url>
   <url><loc>https://portalnewskate.com.br/lojas/pe/olinda/</loc></url>
+  <url><loc>https://portalnewskate.com.br/lojas/pe/petrolina/</loc></url>
   <url><loc>https://portalnewskate.com.br/lojas/pe/recife/</loc></url>
   <url><loc>https://portalnewskate.com.br/lojas/pi/</loc></url>
+  <url><loc>https://portalnewskate.com.br/lojas/pi/parnaiba/</loc></url>
   <url><loc>https://portalnewskate.com.br/lojas/pi/teresina/</loc></url>
+  <url><loc>https://portalnewskate.com.br/lojas/pr/apucarana/</loc></url>
+  <url><loc>https://portalnewskate.com.br/lojas/pr/arapongas/</loc></url>
   <url><loc>https://portalnewskate.com.br/lojas/pr/cascavel/</loc></url>
   <url><loc>https://portalnewskate.com.br/lojas/pr/curitiba/</loc></url>
   <url><loc>https://portalnewskate.com.br/lojas/pr/foz-do-iguacu/</loc></url>
+  <url><loc>https://portalnewskate.com.br/lojas/pr/francisco-beltrao/</loc></url>
+  <url><loc>https://portalnewskate.com.br/lojas/pr/guarapuava/</loc></url>
   <url><loc>https://portalnewskate.com.br/lojas/pr/</loc></url>
   <url><loc>https://portalnewskate.com.br/lojas/pr/londrina/</loc></url>
   <url><loc>https://portalnewskate.com.br/lojas/pr/maringa/</loc></url>
+  <url><loc>https://portalnewskate.com.br/lojas/pr/paranagua/</loc></url>
+  <url><loc>https://portalnewskate.com.br/lojas/pr/pato-branco/</loc></url>
   <url><loc>https://portalnewskate.com.br/lojas/pr/ponta-grossa/</loc></url>
+  <url><loc>https://portalnewskate.com.br/lojas/pr/toledo/</loc></url>
+  <url><loc>https://portalnewskate.com.br/lojas/rj/cabo-frio/</loc></url>
   <url><loc>https://portalnewskate.com.br/lojas/rj/campos-dos-goytacazes/</loc></url>
   <url><loc>https://portalnewskate.com.br/lojas/rj/</loc></url>
+  <url><loc>https://portalnewskate.com.br/lojas/rj/macae/</loc></url>
+  <url><loc>https://portalnewskate.com.br/lojas/rj/nilopolis/</loc></url>
   <url><loc>https://portalnewskate.com.br/lojas/rj/niteroi/</loc></url>
+  <url><loc>https://portalnewskate.com.br/lojas/rj/nova-iguacu/</loc></url>
+  <url><loc>https://portalnewskate.com.br/lojas/rj/petropolis/</loc></url>
   <url><loc>https://portalnewskate.com.br/lojas/rj/rio-de-janeiro/</loc></url>
+  <url><loc>https://portalnewskate.com.br/lojas/rj/sao-goncalo/</loc></url>
   <url><loc>https://portalnewskate.com.br/lojas/rn/assu/</loc></url>
   <url><loc>https://portalnewskate.com.br/lojas/rn/</loc></url>
+  <url><loc>https://portalnewskate.com.br/lojas/rn/mossoro/</loc></url>
   <url><loc>https://portalnewskate.com.br/lojas/rn/natal/</loc></url>
   <url><loc>https://portalnewskate.com.br/lojas/ro/</loc></url>
   <url><loc>https://portalnewskate.com.br/lojas/ro/porto-velho/</loc></url>
@@ -2901,36 +2940,77 @@
   <url><loc>https://portalnewskate.com.br/lojas/rr/</loc></url>
   <url><loc>https://portalnewskate.com.br/lojas/rs/canoas/</loc></url>
   <url><loc>https://portalnewskate.com.br/lojas/rs/caxias-do-sul/</loc></url>
+  <url><loc>https://portalnewskate.com.br/lojas/rs/erechim/</loc></url>
+  <url><loc>https://portalnewskate.com.br/lojas/rs/estancia-velha/</loc></url>
+  <url><loc>https://portalnewskate.com.br/lojas/rs/esteio/</loc></url>
+  <url><loc>https://portalnewskate.com.br/lojas/rs/estrela/</loc></url>
+  <url><loc>https://portalnewskate.com.br/lojas/rs/gravatai/</loc></url>
   <url><loc>https://portalnewskate.com.br/lojas/rs/guaiba/</loc></url>
   <url><loc>https://portalnewskate.com.br/lojas/rs/</loc></url>
+  <url><loc>https://portalnewskate.com.br/lojas/rs/lajeado/</loc></url>
   <url><loc>https://portalnewskate.com.br/lojas/rs/novo-hamburgo/</loc></url>
   <url><loc>https://portalnewskate.com.br/lojas/rs/passo-fundo/</loc></url>
   <url><loc>https://portalnewskate.com.br/lojas/rs/pelotas/</loc></url>
   <url><loc>https://portalnewskate.com.br/lojas/rs/porto-alegre/</loc></url>
+  <url><loc>https://portalnewskate.com.br/lojas/rs/rio-grande/</loc></url>
   <url><loc>https://portalnewskate.com.br/lojas/rs/santa-maria/</loc></url>
+  <url><loc>https://portalnewskate.com.br/lojas/rs/sao-leopoldo/</loc></url>
+  <url><loc>https://portalnewskate.com.br/lojas/rs/viamao/</loc></url>
   <url><loc>https://portalnewskate.com.br/lojas/sc/balneario-camboriu/</loc></url>
   <url><loc>https://portalnewskate.com.br/lojas/sc/blumenau/</loc></url>
+  <url><loc>https://portalnewskate.com.br/lojas/sc/brusque/</loc></url>
   <url><loc>https://portalnewskate.com.br/lojas/sc/criciuma/</loc></url>
   <url><loc>https://portalnewskate.com.br/lojas/sc/florianopolis/</loc></url>
   <url><loc>https://portalnewskate.com.br/lojas/sc/</loc></url>
+  <url><loc>https://portalnewskate.com.br/lojas/sc/itajai/</loc></url>
+  <url><loc>https://portalnewskate.com.br/lojas/sc/jaragua-do-sul/</loc></url>
   <url><loc>https://portalnewskate.com.br/lojas/sc/joinville/</loc></url>
+  <url><loc>https://portalnewskate.com.br/lojas/sc/lages/</loc></url>
   <url><loc>https://portalnewskate.com.br/lojas/sc/sao-jose/</loc></url>
+  <url><loc>https://portalnewskate.com.br/lojas/sc/schroeder/</loc></url>
   <url><loc>https://portalnewskate.com.br/lojas/sc/tubarao/</loc></url>
   <url><loc>https://portalnewskate.com.br/lojas/se/aracaju/</loc></url>
   <url><loc>https://portalnewskate.com.br/lojas/se/</loc></url>
+  <url><loc>https://portalnewskate.com.br/lojas/sp/americana/</loc></url>
+  <url><loc>https://portalnewskate.com.br/lojas/sp/aracatuba/</loc></url>
+  <url><loc>https://portalnewskate.com.br/lojas/sp/araraquara/</loc></url>
+  <url><loc>https://portalnewskate.com.br/lojas/sp/atibaia/</loc></url>
   <url><loc>https://portalnewskate.com.br/lojas/sp/campinas/</loc></url>
+  <url><loc>https://portalnewskate.com.br/lojas/sp/caraguatatuba/</loc></url>
+  <url><loc>https://portalnewskate.com.br/lojas/sp/franca/</loc></url>
+  <url><loc>https://portalnewskate.com.br/lojas/sp/guaratingueta/</loc></url>
+  <url><loc>https://portalnewskate.com.br/lojas/sp/guaruja/</loc></url>
   <url><loc>https://portalnewskate.com.br/lojas/sp/guarulhos/</loc></url>
   <url><loc>https://portalnewskate.com.br/lojas/sp/</loc></url>
+  <url><loc>https://portalnewskate.com.br/lojas/sp/itaquaquecetuba/</loc></url>
+  <url><loc>https://portalnewskate.com.br/lojas/sp/jacarei/</loc></url>
+  <url><loc>https://portalnewskate.com.br/lojas/sp/jau/</loc></url>
+  <url><loc>https://portalnewskate.com.br/lojas/sp/jundiai/</loc></url>
   <url><loc>https://portalnewskate.com.br/lojas/sp/limeira/</loc></url>
+  <url><loc>https://portalnewskate.com.br/lojas/sp/marilia/</loc></url>
+  <url><loc>https://portalnewskate.com.br/lojas/sp/maua/</loc></url>
+  <url><loc>https://portalnewskate.com.br/lojas/sp/mogi-das-cruzes/</loc></url>
+  <url><loc>https://portalnewskate.com.br/lojas/sp/osasco/</loc></url>
+  <url><loc>https://portalnewskate.com.br/lojas/sp/ourinhos/</loc></url>
   <url><loc>https://portalnewskate.com.br/lojas/sp/piracicaba/</loc></url>
+  <url><loc>https://portalnewskate.com.br/lojas/sp/poa/</loc></url>
+  <url><loc>https://portalnewskate.com.br/lojas/sp/praia-grande/</loc></url>
+  <url><loc>https://portalnewskate.com.br/lojas/sp/presidente-prudente/</loc></url>
   <url><loc>https://portalnewskate.com.br/lojas/sp/ribeirao-preto/</loc></url>
+  <url><loc>https://portalnewskate.com.br/lojas/sp/rio-claro/</loc></url>
   <url><loc>https://portalnewskate.com.br/lojas/sp/santo-andre/</loc></url>
   <url><loc>https://portalnewskate.com.br/lojas/sp/santos/</loc></url>
   <url><loc>https://portalnewskate.com.br/lojas/sp/sao-bernardo-do-campo/</loc></url>
+  <url><loc>https://portalnewskate.com.br/lojas/sp/sao-caetano-do-sul/</loc></url>
+  <url><loc>https://portalnewskate.com.br/lojas/sp/sao-carlos/</loc></url>
   <url><loc>https://portalnewskate.com.br/lojas/sp/sao-jose-do-rio-preto/</loc></url>
   <url><loc>https://portalnewskate.com.br/lojas/sp/sao-jose-dos-campos/</loc></url>
   <url><loc>https://portalnewskate.com.br/lojas/sp/sao-paulo/</loc></url>
+  <url><loc>https://portalnewskate.com.br/lojas/sp/sao-sebastiao/</loc></url>
   <url><loc>https://portalnewskate.com.br/lojas/sp/sorocaba/</loc></url>
+  <url><loc>https://portalnewskate.com.br/lojas/sp/suzano/</loc></url>
+  <url><loc>https://portalnewskate.com.br/lojas/sp/ubatuba/</loc></url>
+  <url><loc>https://portalnewskate.com.br/lojas/to/araguaina/</loc></url>
   <url><loc>https://portalnewskate.com.br/lojas/to/gurupi/</loc></url>
   <url><loc>https://portalnewskate.com.br/lojas/to/</loc></url>
   <url><loc>https://portalnewskate.com.br/lojas/to/palmas/</loc></url>

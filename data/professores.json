@@ -78,6 +78,17 @@
    "sourceUrl": "https://www.instagram.com/reel/DfQQPcrsWqZ/"
   },
   {
+   "nome": "Janaína Surf & Skate School",
+   "cidade": "Salvador",
+   "uf": "BA",
+   "bairro": "Praia da Onda/Janaína",
+   "descricao": "Escola de surf e skate com aulas para adultos e crianças.",
+   "idades": "Adultos e crianças",
+   "niveis": "",
+   "contato": "",
+   "sourceUrl": "https://www.tripadvisor.co.uk/Attraction_Review-g303272-d32890049-Reviews-Janaina_Surf_Skate_School-Salvador_State_of_Bahia.html"
+  },
+  {
    "nome": "Projeto Skatista (Escola de skate)",
    "cidade": "Salvador",
    "uf": "BA",
@@ -144,6 +155,17 @@
    "sourceUrl": "https://www.instagram.com/p/DeTEf0Sjc-c/"
   },
   {
+   "nome": "Rede Cuca – Iniciação ao Skate (Cuca Jangurussu)",
+   "cidade": "Fortaleza",
+   "uf": "CE",
+   "bairro": "Jangurussu – Av. Castelo de Castro c/ Av. Contorno Leste",
+   "descricao": "Curso gratuito de iniciação ao skate da Rede Cuca municipal (fonte da prefeitura; confirmar grade atual).",
+   "idades": "10 a 29 anos",
+   "niveis": "",
+   "contato": "",
+   "sourceUrl": "https://fortaleza.ce.gov.br/noticias/cuca-jangurussu-disponibiliza-vagas-para-curso-de-iniciacao-ao-skate"
+  },
+  {
    "nome": "Skate do Zero — Willyam Silva",
    "cidade": "Fortaleza",
    "uf": "CE",
@@ -164,6 +186,39 @@
    "niveis": "",
    "contato": "https://www.instagram.com/skateduca (Instagram)/",
    "sourceUrl": "https://www.instagram.com/p/Df7QICbIbVH/"
+  },
+  {
+   "nome": "Skate Academy – aulas particulares",
+   "cidade": "Juazeiro do Norte",
+   "uf": "CE",
+   "bairro": "R. Robério Almeida",
+   "descricao": "Aulas particulares de skate divulgadas em listagem comercial pública.",
+   "idades": "",
+   "niveis": "",
+   "contato": "",
+   "sourceUrl": "http://lattes.cnpq.br/7068987048606537"
+  },
+  {
+   "nome": "Aula Particular de Skate (@asx.farias)",
+   "cidade": "Brasília",
+   "uf": "DF",
+   "bairro": "Octogonal/Sudoeste – Terraço Shopping, AOS 2/8",
+   "descricao": "Aulas particulares de skate divulgadas em Instagram comercial.",
+   "idades": "",
+   "niveis": "",
+   "contato": "",
+   "sourceUrl": "https://www.instagram.com/asx.farias/"
+  },
+  {
+   "nome": "Aulas de skate com @colesk8",
+   "cidade": "Brasília",
+   "uf": "DF",
+   "bairro": "Sudoeste/Octogonal–Cruzeiro",
+   "descricao": "Aulas de skate divulgadas em listagem comercial pública.",
+   "idades": "",
+   "niveis": "",
+   "contato": "",
+   "sourceUrl": "https://meta.ai?place_id=1108201784518276"
   },
   {
    "nome": "Escola de Skate Paradise",
@@ -199,6 +254,17 @@
    "sourceUrl": "https://juventudes.es.gov.br:443/Not%C3%ADcia/estado-presente-crj-cachoeiro-oferece-oito-oficinas-gratuitas-para-jovens"
   },
   {
+   "nome": "Escolinha de skate do CRAS/CAI Jardim Carapina",
+   "cidade": "Serra",
+   "uf": "ES",
+   "bairro": "Jardim Carapina – CRAS/CAI",
+   "descricao": "Escolinha de skate inaugurada na Semana Municipal das Juventudes, com instrutor Christhian Carlos (fonte de 2021; confirmar grade atual).",
+   "idades": "",
+   "niveis": "",
+   "contato": "",
+   "sourceUrl": "https://www.serra.es.gov.br/noticias/cidadania-e-diversao-animam-a-semana-municipal-das-juventudes"
+  },
+  {
    "nome": "Escolinha de Skate Skate Raiz",
    "cidade": "Vila Velha",
    "uf": "ES",
@@ -208,6 +274,39 @@
    "niveis": "",
    "contato": "",
    "sourceUrl": "https://meta.ai?place_id=1644794482849711"
+  },
+  {
+   "nome": "Projeto Ritmo, Skate e Poesia",
+   "cidade": "Vila Velha",
+   "uf": "ES",
+   "bairro": "São Torquato – escolas Silvio Rocio e Juiz Jairo de Mattos Pereira",
+   "descricao": "Projeto sociocultural com oficinas de skate, grafite e poesia para jovens e adolescentes do bairro São Torquato.",
+   "idades": "10 a 24 anos",
+   "niveis": "",
+   "contato": "",
+   "sourceUrl": "https://sedh.es.gov.br/sao-torquato-ritmo-skate-e-poesia"
+  },
+  {
+   "nome": "CEEFMTI Major Alfredo Pedro Rabayolli – skate na Educação Física",
+   "cidade": "Vitória",
+   "uf": "ES",
+   "bairro": "Escola estadual em tempo integral",
+   "descricao": "Escola pública estadual com pista de skate própria, adaptada e inclusiva, e skates para as aulas de Educação Física.",
+   "idades": "Alunos da escola",
+   "niveis": "",
+   "contato": "",
+   "sourceUrl": "https://sedu.es.gov.br/Noticia/escola-da-rede-estadual-inaugura-pista-de-skate"
+  },
+  {
+   "nome": "Escolinha de Skate Aline Dantas",
+   "cidade": "Vitória",
+   "uf": "ES",
+   "bairro": "Av. Dr. Herwan Modenese Wanderley, 55",
+   "descricao": "Escolinha de skate em Vitória com aulas em horário comercial e aos sábados pela manhã.",
+   "idades": "",
+   "niveis": "",
+   "contato": "",
+   "sourceUrl": "https://meta.ai?place_id=576292811095322"
   },
   {
    "nome": "Escolinha de Skate – Maria Ortiz",
@@ -221,6 +320,17 @@
    "sourceUrl": "https://www.facebook.com/groups/947250656603771/permalink/1799023318093163/"
   },
   {
+   "nome": "Escolinha de Skate Tiago Caldeira (Tiago 8)",
+   "cidade": "Vitória",
+   "uf": "ES",
+   "bairro": "Vitória",
+   "descricao": "Instrutor de skate com aulas para crianças e adultos, divulgado em portfólio público.",
+   "idades": "Crianças e adultos",
+   "niveis": "",
+   "contato": "",
+   "sourceUrl": "https://sites.google.com/view/portfolio-tiago-8/"
+  },
+  {
    "nome": "Escolinha de Skate ASA (Associação de Skate de Anápolis)",
    "cidade": "Anápolis",
    "uf": "GO",
@@ -232,6 +342,17 @@
    "sourceUrl": "https://www.instagram.com/reel/DIEnM4sOcre/"
   },
   {
+   "nome": "Iniciação Esportiva – skate e patins (Parque JK)",
+   "cidade": "Anápolis",
+   "uf": "GO",
+   "bairro": "Pista do Parque JK",
+   "descricao": "Aulas gratuitas de skate e patins do programa municipal de iniciação esportiva, terças e quintas de manhã e à tarde, com inscrição no núcleo.",
+   "idades": "7 a 16 anos",
+   "niveis": "",
+   "contato": "",
+   "sourceUrl": "https://www.anapolis.go.gov.br/abertas-as-inscricoes-para-o-programa-iniciacao-esportiva/"
+  },
+  {
    "nome": "Projeto Além do Skate / Casa da Juventude",
    "cidade": "Anápolis",
    "uf": "GO",
@@ -241,6 +362,17 @@
    "niveis": "",
    "contato": "https://www.instagram.com/projetoalemdoskate (Instagram)/",
    "sourceUrl": "https://www.instagram.com/reel/Dave_wsJioS/"
+  },
+  {
+   "nome": "Sk8kids",
+   "cidade": "Anápolis",
+   "uf": "GO",
+   "bairro": "Pista coberta em Anápolis",
+   "descricao": "Pista coberta com aulas de skate e patins para crianças, também em condomínios, escolas e eventos.",
+   "idades": "Crianças",
+   "niveis": "",
+   "contato": "",
+   "sourceUrl": "https://sk8kids.site2.com.br/"
   },
   {
    "nome": "Goiás Social Skate (Associação Overall Skateboard)",
@@ -274,6 +406,17 @@
    "niveis": "",
    "contato": "https://www.instagram.com/cbskskate (Instagram)/",
    "sourceUrl": "https://www.instagram.com/p/DMsi9j_x16k/"
+  },
+  {
+   "nome": "Projeto Skate na Periferia",
+   "cidade": "São Luís",
+   "uf": "MA",
+   "bairro": "Módulos na Reserva Itapiracó, Parque Vila Palmeira, Angelim e Centro",
+   "descricao": "Escolinha itinerante gratuita de skate para crianças de comunidades, com skate e proteção fornecidos; verificar módulo vigente no Instagram do projeto.",
+   "idades": "Crianças",
+   "niveis": "",
+   "contato": "",
+   "sourceUrl": "https://segov.ma.gov.br/noticias/apa-itapiraco-sedia-projeto-skate-na-periferia-voltado-para-criancas-de-comunidades-carentes"
   },
   {
    "nome": "Conexão Sk8 (Associação Natividade)",
@@ -375,6 +518,28 @@
    "sourceUrl": "https://www.instagram.com/p/DP6Gyq4ki-3/"
   },
   {
+   "nome": "Projeto Conexão SK8 – Divinópolis (Associação Natividade)",
+   "cidade": "Divinópolis",
+   "uf": "MG",
+   "bairro": "Escola Estadual Antônio Olímpio de Morais e Escola Municipal Otávio Olímpio de Oliveira",
+   "descricao": "Oficinas gratuitas de skate para crianças e adolescentes da comunidade, realizadas pela Associação Natividade com apoio da prefeitura.",
+   "idades": "Crianças e adolescentes",
+   "niveis": "",
+   "contato": "",
+   "sourceUrl": "https://www.divinopolis.mg.gov.br/portal/noticias/0/3/26036/projeto-conexao-sk8-abre-inscricoes-para-aulas-gratuitas-de-skate"
+  },
+  {
+   "nome": "Esporte e Lazer na Cidade – skate (Prefeitura de Ipatinga)",
+   "cidade": "Ipatinga",
+   "uf": "MG",
+   "bairro": "Núcleos do programa municipal",
+   "descricao": "Programa municipal de esporte e lazer com skate entre as modalidades para crianças e adolescentes.",
+   "idades": "Crianças e adolescentes",
+   "niveis": "",
+   "contato": "",
+   "sourceUrl": "https://www.ipatinga.mg.gov.br/servicos/programa-esporte-e-lazer-na-cidade"
+  },
+  {
    "nome": "New Stone – Escola de Skate",
    "cidade": "Juiz de Fora",
    "uf": "MG",
@@ -406,6 +571,50 @@
    "niveis": "",
    "contato": "",
    "sourceUrl": "https://medium.com/@gomesdasilvapriscilla/mais-que-impossible-o-skate-street-que-ocupa-a-zona-norte-31f7215a7e04"
+  },
+  {
+   "nome": "Minas Urbano – etapa Montes Claros (skate)",
+   "cidade": "Montes Claros",
+   "uf": "MG",
+   "bairro": "Monte Carmelo – Ginásio Poliesportivo Tancredo Neves, Av. Brasil",
+   "descricao": "Etapa itinerante do programa estadual Minas Urbano com vivência e oficinas de skate e outros esportes urbanos; não é escola permanente.",
+   "idades": "6 a 60 anos ou mais",
+   "niveis": "",
+   "contato": "",
+   "sourceUrl": "https://portal.montesclaros.mg.gov.br/noticia/minas-urbano-projeto-chega-a-montes-claros-com-atividades-esportivas-gratuitas"
+  },
+  {
+   "nome": "Tricks Skatepark",
+   "cidade": "Poços de Caldas",
+   "uf": "MG",
+   "bairro": "R. Pernambuco, 425",
+   "descricao": "Skatepark listado como escola de skate em Poços de Caldas.",
+   "idades": "",
+   "niveis": "",
+   "contato": "",
+   "sourceUrl": "https://meta.ai?place_id=845360094338282"
+  },
+  {
+   "nome": "Projeto Conexão SK8 – Santa Luzia (Associação Natividade)",
+   "cidade": "Santa Luzia",
+   "uf": "MG",
+   "bairro": "Núcleo Santa Luzia",
+   "descricao": "Núcleo do projeto Conexão SK8, da Associação Natividade, com aulas de skate via Lei Estadual de Incentivo ao Esporte.",
+   "idades": "",
+   "niveis": "",
+   "contato": "",
+   "sourceUrl": "https://observatoriodoesporte.mg.gov.br/oportunidade-projeto-conexao-sk8-contrata-professor-e-instrutor-de-skate/"
+  },
+  {
+   "nome": "Projeto Conexão SK8 – Sete Lagoas (Associação Natividade)",
+   "cidade": "Sete Lagoas",
+   "uf": "MG",
+   "bairro": "Núcleo Sete Lagoas",
+   "descricao": "Núcleo do projeto Conexão SK8, da Associação Natividade, com aulas de skate via Lei Estadual de Incentivo ao Esporte.",
+   "idades": "",
+   "niveis": "",
+   "contato": "",
+   "sourceUrl": "https://observatoriodoesporte.mg.gov.br/oportunidade-projeto-conexao-sk8-contrata-professor-e-instrutor-de-skate/"
   },
   {
    "nome": "Aulas de skate Futel (Prefeitura de Uberlândia)",
@@ -452,6 +661,17 @@
    "sourceUrl": "https://www.instagram.com/reel/DPwK_d4jUHa/"
   },
   {
+   "nome": "Escolinha de Skate do Tio Bob / Escolinha do Bob",
+   "cidade": "Rondonópolis",
+   "uf": "MT",
+   "bairro": "Parque das Águas e pistas da cidade",
+   "descricao": "Projeto social de escolinha de skate desde 2016, reconhecido pela Confederação Brasileira de Skate segundo a fonte estadual, atendendo em média 60 crianças.",
+   "idades": "Crianças (categorias iniciante e avançado de 6 a 11 anos nas competições)",
+   "niveis": "",
+   "contato": "",
+   "sourceUrl": "http://www.sema.mt.gov.br/site/index.php/sema/noticias/6863-campeonatos-movimentam-programação-da-virada-sustentável-em-rondonópolis"
+  },
+  {
    "nome": "Escola Tartaruga de Skateboard",
    "cidade": "Belém",
    "uf": "PA",
@@ -474,6 +694,17 @@
    "sourceUrl": "https://agencia.belem.pa.gov.br/prefeitura-leva-aulas-de-judo-e-skate-a-alunos-do-bairro-da-terra-firme/"
   },
   {
+   "nome": "Quarta Radical – Ginásio Altino Pimenta",
+   "cidade": "Belém",
+   "uf": "PA",
+   "bairro": "Reduto – Ginásio Altino Pimenta, Av. Doca de Souza Franco",
+   "descricao": "Espaço coberto municipal aberto às quartas à noite para prática de skate, patins e parkour com obstáculos; prática/oficina, não escola formal.",
+   "idades": "",
+   "niveis": "",
+   "contato": "",
+   "sourceUrl": "https://agencia.belem.pa.gov.br/prefeitura-de-belem-abre-as-portas-do-ginasio-altino-pimenta-para-a-pratica-de-esportes-radicais/"
+  },
+  {
    "nome": "Skate Brasil (Instituto Casa da Vila)",
    "cidade": "Belém",
    "uf": "PA",
@@ -483,6 +714,17 @@
    "niveis": "",
    "contato": "https://www.instagram.com/skatebrasiloprojeto (Instagram)/",
    "sourceUrl": "https://www.instagram.com/p/DV_OeM0DvYy/"
+  },
+  {
+   "nome": "Escolinhas de Iniciação Esportiva – skate (Sejel)",
+   "cidade": "Campina Grande",
+   "uf": "PB",
+   "bairro": "Catolé – Parque da Criança",
+   "descricao": "Escolinhas municipais de iniciação esportiva com skate entre as modalidades.",
+   "idades": "6 a 16 anos",
+   "niveis": "",
+   "contato": "",
+   "sourceUrl": "https://campinagrande.pb.gov.br/prefeitura-de-campina-grande-vai-reunir-integrantes-das-escolinhas-de-iniciaacao-em-festivais-esportivos/"
   },
   {
    "nome": "Escola de Skate 180 em Movimento",
@@ -628,6 +870,17 @@
    "sourceUrl": "https://skatevalebrasil.com.br/inscricoes-abertas-para-proximas-turmas-da-escolinha-do-centro-de-treinamento-de-skateboarding-do-taruma-em-curitiba-pr/"
   },
   {
+   "nome": "EVO Skate Center",
+   "cidade": "Curitiba",
+   "uf": "PR",
+   "bairro": "R. Dr. Nelson de Souza Pinto, 33",
+   "descricao": "Escola/centro de skate em Curitiba divulgado no Instagram comercial da casa.",
+   "idades": "",
+   "niveis": "",
+   "contato": "",
+   "sourceUrl": "https://www.instagram.com/evoskatecenter?igsh=NGF5b2NhZmMwcXd1"
+  },
+  {
    "nome": "Leo Castro – aulas particulares de skate",
    "cidade": "Curitiba",
    "uf": "PR",
@@ -683,6 +936,17 @@
    "sourceUrl": "https://www.instagram.com/reel/DSDIF21jTno/"
   },
   {
+   "nome": "Centro da Juventude Jardim Naipi – oficina de skate",
+   "cidade": "Foz do Iguaçu",
+   "uf": "PR",
+   "bairro": "Jardim Naipi – Centro da Juventude",
+   "descricao": "Centro da Juventude municipal com oficina de skate entre as atividades oferecidas à comunidade; matrícula no local.",
+   "idades": "",
+   "niveis": "",
+   "contato": "",
+   "sourceUrl": "https://www.foz.pr.gov.br/aula-de-circo-e-destaque-no-centro-da-juventude-do-jardim-naipi/"
+  },
+  {
    "nome": "Projeto de Aulas de Skate de Guaíra",
    "cidade": "Guaíra",
    "uf": "PR",
@@ -725,6 +989,17 @@
    "niveis": "",
    "contato": "",
    "sourceUrl": "https://blog.londrina.pr.gov.br/?p=248654"
+  },
+  {
+   "nome": "Escola de Aventuras / Skate das Meninas (UEM)",
+   "cidade": "Maringá",
+   "uf": "PR",
+   "bairro": "Universidade Estadual de Maringá",
+   "descricao": "Projeto de extensão da UEM com atividades de skate voltadas a meninas e estudantes.",
+   "idades": "Meninas e estudantes",
+   "niveis": "",
+   "contato": "",
+   "sourceUrl": "https://noticias.uem.br/escola-de-aventuras-realiza-acoes-no-colegio-de-aplicacao-pedagogica"
   },
   {
    "nome": "Raphael – professor de skate (Superprof)",
@@ -782,6 +1057,17 @@
    "sourceUrl": "https://niteroi.rj.gov.br/escola-municipal-vocacionada-para-o-esporte-tera-seis-modalidades-em-niteroi/"
   },
   {
+   "nome": "Libre SkatePark Nova Friburgo",
+   "cidade": "Nova Friburgo",
+   "uf": "RJ",
+   "bairro": "Av. Conselheiro Julius Arp, 80, bloco 12, loja 119",
+   "descricao": "Unidade da rede Libre de skateparks cobertos com ensino de skate e patins.",
+   "idades": "",
+   "niveis": "",
+   "contato": "",
+   "sourceUrl": "http://www.libreskatepark.com.br/"
+  },
+  {
    "nome": "Dias de Skate – aula de skate no RJ",
    "cidade": "Rio de Janeiro",
    "uf": "RJ",
@@ -824,6 +1110,17 @@
    "niveis": "",
    "contato": "https://www.instagram.com/cbskskate (Instagram)/",
    "sourceUrl": "https://www.instagram.com/p/DMsi9j_x16k/"
+  },
+  {
+   "nome": "Guanabara Boards – Escola de Skate Longboard",
+   "cidade": "Rio de Janeiro",
+   "uf": "RJ",
+   "bairro": "Glória – Aterro do Flamengo, Av. Infante Dom Henrique",
+   "descricao": "Escola de skate longboard com aulas no Aterro do Flamengo.",
+   "idades": "Adultos",
+   "niveis": "",
+   "contato": "",
+   "sourceUrl": "https://www.tripadvisor.co.za/Attraction_Review-g303506-d11918577-Reviews-Guanabara_Boards_Escola_de_Skate_Longboard-Rio_de_Janeiro_State_of_Rio_de_Janeir.html"
   },
   {
    "nome": "Instituto Ademafia — aulas de skate",
@@ -879,6 +1176,39 @@
    "niveis": "",
    "contato": "https://www.instagram.com/lulusk8br (Instagram do professor Luís Sales)/",
    "sourceUrl": "https://canal1denoticias.com.br/sao-joao-da-barra-vagas-skate/"
+  },
+  {
+   "nome": "Sesc São João de Meriti – Sesc+ Esporte (skate)",
+   "cidade": "São João de Meriti",
+   "uf": "RJ",
+   "bairro": "Unidade Sesc São João de Meriti",
+   "descricao": "Programa Sesc+ Esporte de formação esportiva no contraturno escolar, com skate entre as modalidades vivenciadas.",
+   "idades": "6 a 17 anos",
+   "niveis": "",
+   "contato": "",
+   "sourceUrl": "https://www.sescrio.org.br/wp-content/uploads/2024/04/Revista-4º-Congresso-de-Lazer.pdf"
+  },
+  {
+   "nome": "Projeto Skate Vassouras (Prefeitura de Vassouras)",
+   "cidade": "Vassouras",
+   "uf": "RJ",
+   "bairro": "Centro – Vassouras Skate Park",
+   "descricao": "Aulas gratuitas de skate do projeto municipal no Vassouras Skate Park, às terças e quartas à noite (fonte municipal; confirmar grade atual).",
+   "idades": "7 a 17 anos",
+   "niveis": "",
+   "contato": "",
+   "sourceUrl": "https://www.vassouras.rj.gov.br/venham-participar-das-aulas-gratuitas-de-skate/"
+  },
+  {
+   "nome": "Escola Municipal de Skate / Fundação Beatriz Gama",
+   "cidade": "Volta Redonda",
+   "uf": "RJ",
+   "bairro": "Vila Mury, Água Limpa e Volta Grande",
+   "descricao": "Aulas gratuitas de skate da Fundação Beatriz Gama em três bairros, com equipamentos fornecidos e inscrição com o professor no local.",
+   "idades": "A partir de 6 anos",
+   "niveis": "",
+   "contato": "",
+   "sourceUrl": "https://www.voltaredonda.rj.gov.br/administracao-municipal/administracao-direta/39-noticias/fbg/6918-prefeitura-de-volta-redonda-inaugura-primeira-escola-de-skate-da-região-sul-fluminense/"
   },
   {
    "nome": "Centro Potiguares",
@@ -980,6 +1310,72 @@
    "sourceUrl": "https://www.instagram.com/reel/DZkTN0Zhu1V/"
   },
   {
+   "nome": "Circuito Estadual de Skate RS 2026 – etapa Bagé",
+   "cidade": "Bagé",
+   "uf": "RS",
+   "bairro": "Etapa do Circuito Estadual de Skate 2026",
+   "descricao": "Camp itinerante gratuito do Governo do Estado (Programa Esporte e Lazer em Movimento) com aula prática de iniciação ao skate e sessões de treinamento; é etapa de 2026, não escola permanente. Inscrição gratuita no site do Circuito.",
+   "idades": "7 a 18 anos (estudantes)",
+   "niveis": "",
+   "contato": "",
+   "sourceUrl": "https://estado.rs.gov.br/com-financiamento-do-governo-gaucho-circuito-estadual-de-skate-tera-quatro-etapas-em-abril"
+  },
+  {
+   "nome": "Circuito Estadual de Skate RS 2026 – etapa Canela",
+   "cidade": "Canela",
+   "uf": "RS",
+   "bairro": "Parque do Lago",
+   "descricao": "Camp itinerante gratuito do Governo do Estado (Programa Esporte e Lazer em Movimento) com aula prática de iniciação ao skate e sessões de treinamento; é etapa de 2026, não escola permanente. Inscrição gratuita no site do Circuito.",
+   "idades": "7 a 18 anos (estudantes)",
+   "niveis": "",
+   "contato": "",
+   "sourceUrl": "https://estado.rs.gov.br/com-financiamento-do-governo-gaucho-circuito-estadual-de-skate-tera-quatro-etapas-em-abril"
+  },
+  {
+   "nome": "Circuito Estadual de Skate RS 2026 – etapa Capão da Canoa",
+   "cidade": "Capão da Canoa",
+   "uf": "RS",
+   "bairro": "Praça Marcelo Siqueira – R. General Osório",
+   "descricao": "Camp itinerante gratuito do Governo do Estado (Programa Esporte e Lazer em Movimento) com aula prática de iniciação ao skate e sessões de treinamento; é etapa de 2026, não escola permanente. Inscrição gratuita no site do Circuito.",
+   "idades": "7 a 18 anos (estudantes)",
+   "niveis": "",
+   "contato": "",
+   "sourceUrl": "https://estado.rs.gov.br/com-financiamento-do-governo-gaucho-circuito-estadual-de-skate-tera-quatro-etapas-em-abril"
+  },
+  {
+   "nome": "Circuito Estadual de Skate RS 2026 – etapa Esteio",
+   "cidade": "Esteio",
+   "uf": "RS",
+   "bairro": "Etapa do Circuito Estadual de Skate 2026",
+   "descricao": "Camp itinerante gratuito do Governo do Estado (Programa Esporte e Lazer em Movimento) com aula prática de iniciação ao skate e sessões de treinamento; é etapa de 2026, não escola permanente. Inscrição gratuita no site do Circuito.",
+   "idades": "7 a 18 anos (estudantes)",
+   "niveis": "",
+   "contato": "",
+   "sourceUrl": "https://estado.rs.gov.br/com-financiamento-do-governo-gaucho-circuito-estadual-de-skate-tera-quatro-etapas-em-abril"
+  },
+  {
+   "nome": "Circuito Estadual de Skate RS 2026 – etapa Lajeado",
+   "cidade": "Lajeado",
+   "uf": "RS",
+   "bairro": "Negretti Skatepark",
+   "descricao": "Camp itinerante gratuito do Governo do Estado (Programa Esporte e Lazer em Movimento) com aula prática de iniciação ao skate e sessões de treinamento; é etapa de 2026, não escola permanente. Inscrição gratuita no site do Circuito.",
+   "idades": "7 a 18 anos (estudantes)",
+   "niveis": "",
+   "contato": "",
+   "sourceUrl": "https://estado.rs.gov.br/com-financiamento-do-governo-gaucho-circuito-estadual-de-skate-tera-quatro-etapas-em-abril"
+  },
+  {
+   "nome": "Circuito Estadual de Skate RS 2026 – etapa Montenegro",
+   "cidade": "Montenegro",
+   "uf": "RS",
+   "bairro": "Parque Centenário – R. Ibia, 31, bairro Centenário",
+   "descricao": "Camp itinerante gratuito do Governo do Estado (Programa Esporte e Lazer em Movimento) com aula prática de iniciação ao skate e sessões de treinamento; é etapa de 2026, não escola permanente. Inscrição gratuita no site do Circuito.",
+   "idades": "7 a 18 anos (estudantes)",
+   "niveis": "",
+   "contato": "",
+   "sourceUrl": "https://estado.rs.gov.br/com-financiamento-do-governo-gaucho-circuito-estadual-de-skate-tera-quatro-etapas-em-abril"
+  },
+  {
    "nome": "CEU das Artes – Oficina de Skate",
    "cidade": "Novo Hamburgo",
    "uf": "RS",
@@ -989,6 +1385,17 @@
    "niveis": "",
    "contato": "",
    "sourceUrl": "https://novohamburgo.rs.gov.br/noticia/ceu-artes-oferece-oficinas-gratuitas-danca-skate"
+  },
+  {
+   "nome": "Oficinas esportivas da Praça da Juventude – skate",
+   "cidade": "Novo Hamburgo",
+   "uf": "RS",
+   "bairro": "Santo Afonso – Praça da Juventude",
+   "descricao": "Oficinas esportivas gratuitas da Praça da Juventude incluindo skate.",
+   "idades": "",
+   "niveis": "",
+   "contato": "",
+   "sourceUrl": "https://www.novohamburgo.rs.gov.br/noticia/inscricoes-abertas-oficinas-esportivas-praca-juventude"
   },
   {
    "nome": "Escola de Skate Blue Ramp",
@@ -1035,6 +1442,17 @@
    "sourceUrl": "https://pejucara.rs.gov.br/noticia/7697/inscricoes-para-aulas-gratuitas-de-skate-estao-abertas-em-pejucara/"
   },
   {
+   "nome": "Circuito Estadual de Skate RS 2026 – etapa Pelotas",
+   "cidade": "Pelotas",
+   "uf": "RS",
+   "bairro": "Parque Dom Antônio Zattera – Pelotas Skate Park",
+   "descricao": "Camp itinerante gratuito do Governo do Estado (Programa Esporte e Lazer em Movimento) com aula prática de iniciação ao skate e sessões de treinamento; é etapa de 2026, não escola permanente. Inscrição gratuita no site do Circuito.",
+   "idades": "7 a 18 anos (estudantes)",
+   "niveis": "",
+   "contato": "",
+   "sourceUrl": "https://www.pelotas.rs.gov.br/noticia/selj-abre-50-vagas-para-etapa-do-circuito-estadual-de-skate"
+  },
+  {
    "nome": "Alexandre – professor de skate (Superprof)",
    "cidade": "Porto Alegre",
    "uf": "RS",
@@ -1079,6 +1497,17 @@
    "sourceUrl": "https://www.superprof.com.br/educador-fisico-aulas-skate-orla-guaiba-colegio-pan-american-school-iapi-parque-germania-curso.html"
   },
   {
+   "nome": "Circuito Estadual de Skate RS 2026 – etapa Rio Grande",
+   "cidade": "Rio Grande",
+   "uf": "RS",
+   "bairro": "Cassino Skate Park",
+   "descricao": "Camp itinerante gratuito do Governo do Estado (Programa Esporte e Lazer em Movimento) com aula prática de iniciação ao skate e sessões de treinamento; é etapa de 2026, não escola permanente. Inscrição gratuita no site do Circuito.",
+   "idades": "7 a 18 anos (estudantes)",
+   "niveis": "",
+   "contato": "",
+   "sourceUrl": "https://estado.rs.gov.br/com-financiamento-do-governo-gaucho-circuito-estadual-de-skate-tera-quatro-etapas-em-abril"
+  },
+  {
    "nome": "Circuito RS de Skate – etapa Santa Maria",
    "cidade": "Santa Maria",
    "uf": "RS",
@@ -1088,6 +1517,28 @@
    "niveis": "",
    "contato": "",
    "sourceUrl": "http://www.santamaria.rs.gov.br/noticias/31288-com-apoio-da-prefeitura--santa-maria-recebe-o-circuito-rs-de-skate-desta-quinta-feira-22-a-este-sabado-24"
+  },
+  {
+   "nome": "Circuito Estadual de Skate RS 2026 – etapa Santo Ângelo",
+   "cidade": "Santo Ângelo",
+   "uf": "RS",
+   "bairro": "Etapa do Circuito Estadual de Skate 2026",
+   "descricao": "Camp itinerante gratuito do Governo do Estado (Programa Esporte e Lazer em Movimento) com aula prática de iniciação ao skate e sessões de treinamento; é etapa de 2026, não escola permanente. Inscrição gratuita no site do Circuito.",
+   "idades": "7 a 18 anos (estudantes)",
+   "niveis": "",
+   "contato": "",
+   "sourceUrl": "https://estado.rs.gov.br/com-financiamento-do-governo-gaucho-circuito-estadual-de-skate-tera-quatro-etapas-em-abril"
+  },
+  {
+   "nome": "Circuito Estadual de Skate RS 2026 – etapa Sapiranga",
+   "cidade": "Sapiranga",
+   "uf": "RS",
+   "bairro": "Etapa do Circuito Estadual de Skate 2026",
+   "descricao": "Camp itinerante gratuito do Governo do Estado (Programa Esporte e Lazer em Movimento) com aula prática de iniciação ao skate e sessões de treinamento; é etapa de 2026, não escola permanente. Inscrição gratuita no site do Circuito.",
+   "idades": "7 a 18 anos (estudantes)",
+   "niveis": "",
+   "contato": "",
+   "sourceUrl": "https://estado.rs.gov.br/com-financiamento-do-governo-gaucho-circuito-estadual-de-skate-tera-quatro-etapas-em-abril"
   },
   {
    "nome": "Oficinas de Skate de Sapucaia do Sul",
@@ -1112,6 +1563,28 @@
    "sourceUrl": "https://www.sapucaiadosul.rs.gov.br/noticias/inscricoes-abertas-para-oficinas-de-skate/"
   },
   {
+   "nome": "Circuito Estadual de Skate RS 2026 – etapa Tramandaí",
+   "cidade": "Tramandaí",
+   "uf": "RS",
+   "bairro": "Etapa do Circuito Estadual de Skate 2026",
+   "descricao": "Camp itinerante gratuito do Governo do Estado (Programa Esporte e Lazer em Movimento) com aula prática de iniciação ao skate e sessões de treinamento; é etapa de 2026, não escola permanente. Inscrição gratuita no site do Circuito.",
+   "idades": "7 a 18 anos (estudantes)",
+   "niveis": "",
+   "contato": "",
+   "sourceUrl": "https://estado.rs.gov.br/com-financiamento-do-governo-gaucho-circuito-estadual-de-skate-tera-quatro-etapas-em-abril"
+  },
+  {
+   "nome": "Circuito Estadual de Skate RS 2026 – etapa Uruguaiana",
+   "cidade": "Uruguaiana",
+   "uf": "RS",
+   "bairro": "Etapa do Circuito Estadual de Skate 2026",
+   "descricao": "Camp itinerante gratuito do Governo do Estado (Programa Esporte e Lazer em Movimento) com aula prática de iniciação ao skate e sessões de treinamento; é etapa de 2026, não escola permanente. Inscrição gratuita no site do Circuito.",
+   "idades": "7 a 18 anos (estudantes)",
+   "niveis": "",
+   "contato": "",
+   "sourceUrl": "https://estado.rs.gov.br/com-financiamento-do-governo-gaucho-circuito-estadual-de-skate-tera-quatro-etapas-em-abril"
+  },
+  {
    "nome": "Projeto Drop do Bem",
    "cidade": "Viamão",
    "uf": "RS",
@@ -1121,6 +1594,17 @@
    "niveis": "",
    "contato": "",
    "sourceUrl": "https://www.facebook.com/pmviamao/posts/pfbid0koz1B11DAn9SoBGVjSZPq1vHJ5ad4mzUNWqqkwVQhjwLdT2Vhix6xXBBLB7ZNXt7l"
+  },
+  {
+   "nome": "Circuito Estadual de Skate RS 2026 – etapa Xangri-lá",
+   "cidade": "Xangri-lá",
+   "uf": "RS",
+   "bairro": "Skate Park – Av. Paraguassu, 1.334",
+   "descricao": "Camp itinerante gratuito do Governo do Estado (Programa Esporte e Lazer em Movimento) com aula prática de iniciação ao skate e sessões de treinamento; é etapa de 2026, não escola permanente. Inscrição gratuita no site do Circuito.",
+   "idades": "7 a 18 anos (estudantes)",
+   "niveis": "",
+   "contato": "",
+   "sourceUrl": "https://estado.rs.gov.br/com-financiamento-do-governo-gaucho-circuito-estadual-de-skate-tera-quatro-etapas-em-abril"
   },
   {
    "nome": "Escolinha de Skate da FMEBC",
@@ -1176,6 +1660,17 @@
    "niveis": "",
    "contato": "",
    "sourceUrl": "https://www.sesc-sc.com.br/lazer/esportes-de-acao-chegam-ao-sesc-sc-com-aulas-de-skate-escalada-e-muito-mais"
+  },
+  {
+   "nome": "Projeto +Esporte +Futuro (FME) – skate",
+   "cidade": "Criciúma",
+   "uf": "SC",
+   "bairro": "Fundação Municipal de Esportes",
+   "descricao": "Aulas de skate do projeto social municipal +Esporte +Futuro, com professor Ismael Lunardi.",
+   "idades": "Crianças",
+   "niveis": "",
+   "contato": "",
+   "sourceUrl": "https://criciuma.sc.gov.br/noticia/criancas-do-projeto-esporte-futuro-da-fme-passam-a-tarde-no-stu-national/18755"
   },
   {
    "nome": "Associação de Skate da Costeira (ASCOP)",
@@ -1266,6 +1761,28 @@
    "sourceUrl": "https://www.sesc-sc.com.br/assistencia/aulas-gratuitas-de-skate-fortalecem-convivencia-e-revelam-talentos-no-sesc-comunidade-forquilhinha"
   },
   {
+   "nome": "Mamo Surf Skate School",
+   "cidade": "Itajaí",
+   "uf": "SC",
+   "bairro": "Praia do Atalaia – Molhe da Barra",
+   "descricao": "Escola de surf e skate/surfskate com aulas e aulões gratuitos de skate e surfskate para a comunidade.",
+   "idades": "",
+   "niveis": "",
+   "contato": "",
+   "sourceUrl": "https://www.mamosurfskate.com.br/"
+  },
+  {
+   "nome": "Projeto Social Vida no Skate",
+   "cidade": "Itajaí",
+   "uf": "SC",
+   "bairro": "3 polos na cidade",
+   "descricao": "Projeto social desde 2021 com aulas gratuitas de skate em três polos, atendendo milhares de crianças e adolescentes.",
+   "idades": "Crianças e adolescentes",
+   "niveis": "",
+   "contato": "",
+   "sourceUrl": "https://www.alesc.sc.gov.br/tv/noticia/projeto-social-vida-no-skate-esporte-e-inclusao-em-itajai-giro-esportivo/"
+  },
+  {
    "nome": "Skate no CEDIN (Prof. Lorenzo Fernandes)",
    "cidade": "Itajaí",
    "uf": "SC",
@@ -1310,6 +1827,17 @@
    "sourceUrl": "https://www.sesc-sc.com.br/lazer/esportes-de-acao-chegam-ao-sesc-sc-com-aulas-de-skate-escalada-e-muito-mais"
   },
   {
+   "nome": "Cultura Skateboard nas Escolas (Associação Tubaronense de Skateboard)",
+   "cidade": "Tubarão",
+   "uf": "SC",
+   "bairro": "Escolas do município",
+   "descricao": "Projeto da Associação Tubaronense de Skateboard financiado pelo Fundo da Infância e Adolescência municipal, levando skate às escolas.",
+   "idades": "Crianças e adolescentes",
+   "niveis": "",
+   "contato": "",
+   "sourceUrl": "https://tubarao.sc.gov.br/tubarao-formaliza-repasse-de-mais-de-r-815-mil-para-projetos-voltados-a-infancia-e-adolescencia/"
+  },
+  {
    "nome": "Hora do Esporte / Construindo Valores — skate (Prefeitura de Aracaju)",
    "cidade": "Aracaju",
    "uf": "SE",
@@ -1330,6 +1858,17 @@
    "niveis": "",
    "contato": "https://www.instagram.com/projetoskarte (Instagram)/",
    "sourceUrl": "https://www.instagram.com/p/DerI4BPlrEh/"
+  },
+  {
+   "nome": "Escolas de Esportes de Barueri – skate",
+   "cidade": "Barueri",
+   "uf": "SP",
+   "bairro": "Parque Municipal Dom José, Aldeia de Barueri, Jardim São Pedro, Jardim Itaquiti e CIE Jardim dos Altos",
+   "descricao": "Aulas gratuitas de skate das Escolas de Esportes da prefeitura em vários polos da cidade; inscrição online no Portal de Matrícula.",
+   "idades": "A partir de 7 anos",
+   "niveis": "",
+   "contato": "",
+   "sourceUrl": "https://portal.barueri.sp.gov.br/noticia/07022025-aulas-das-escolas-de-esportes-retornam-em-todos-os-polos-da-cidade"
   },
   {
    "nome": "Aulas gratuitas de skate (Prefeitura de Bertioga)",
@@ -1398,6 +1937,39 @@
    "sourceUrl": "https://www.instagram.com/p/DIg1Z1eO2Ee/"
   },
   {
+   "nome": "Escolinha de Skate – Prof. Pedro Christiano (Prefeitura de Iracemápolis)",
+   "cidade": "Iracemápolis",
+   "uf": "SP",
+   "bairro": "Centro de Lazer",
+   "descricao": "Escolinha gratuita de skate da prefeitura, segundas, quartas e quintas de manhã e à tarde, com inscrição no local.",
+   "idades": "7 a 18 anos",
+   "niveis": "",
+   "contato": "",
+   "sourceUrl": "https://www.iracemapolis.sp.gov.br/portal/noticias/0/3/3114/prefeitura-abre-inscricoes-para-modalidades-esportivas-gratuitas-em-iracemapolis"
+  },
+  {
+   "nome": "Projeto Social Esportivo 2026 – skate (Prefeitura de Marília)",
+   "cidade": "Marília",
+   "uf": "SP",
+   "bairro": "Ginásio Neusa Galetti (R. Borba Gato, 414, São Miguel) e Cemesc Zona Sul",
+   "descricao": "Aulas gratuitas do projeto social esportivo municipal, com skate entre as modalidades oferecidas; inscrições nos ginásios indicados.",
+   "idades": "",
+   "niveis": "",
+   "contato": "",
+   "sourceUrl": "https://www.marilia.sp.gov.br/portal/noticias/0/3/16207/prefeitura-inicia-novas-inscricoes-para-o-projeto-social-esportivo-2026"
+  },
+  {
+   "nome": "Escolinha de skate da Prefeitura de Mauá",
+   "cidade": "Mauá",
+   "uf": "SP",
+   "bairro": "Polos esportivos municipais",
+   "descricao": "Oficinas esportivas gratuitas da prefeitura com escolinha de skate para crianças.",
+   "idades": "7 a 12 anos",
+   "niveis": "",
+   "contato": "",
+   "sourceUrl": "https://www.maua.sp.gov.br/Noticias/Ler/178"
+  },
+  {
    "nome": "Associação Social Skate",
    "cidade": "Poá",
    "uf": "SP",
@@ -1418,6 +1990,28 @@
    "niveis": "",
    "contato": "https://socialskate.org/",
    "sourceUrl": "https://socialskate.org/"
+  },
+  {
+   "nome": "Aulas de skate nas Praças da Juventude / Cena Project",
+   "cidade": "Presidente Prudente",
+   "uf": "SP",
+   "bairro": "Praças da Juventude (incl. Jardim Humberto Salvador e Conjunto João Domingos Netto)",
+   "descricao": "Aulas gratuitas de skate nas Praças da Juventude do município, com atuação do projeto social Cena Project em dois polos.",
+   "idades": "",
+   "niveis": "",
+   "contato": "",
+   "sourceUrl": "https://www.presidenteprudente.sp.gov.br/site/noticia/47148"
+  },
+  {
+   "nome": "Libre Skatepark Ribeirão Preto",
+   "cidade": "Ribeirão Preto",
+   "uf": "SP",
+   "bairro": "Av. Ângelo Gennaro Gallo, 400, sala 05",
+   "descricao": "Unidade da rede Libre de skateparks cobertos com ensino de skate e patins, loja e sessões.",
+   "idades": "",
+   "niveis": "",
+   "contato": "",
+   "sourceUrl": "http://www.libreskatepark.com.br/"
   },
   {
    "nome": "Prefeitura de Santo André – aulas gratuitas de skate",
@@ -1453,6 +2047,28 @@
    "sourceUrl": "https://www.instagram.com/reel/DhBfBVExRh5/"
   },
   {
+   "nome": "Federação Paulista de Skate (FPS) – Curso de Formação de Instrutores",
+   "cidade": "São Bernardo do Campo",
+   "uf": "SP",
+   "bairro": "Vila João Basso – R. João Lotto, 28 (sede da FPS)",
+   "descricao": "Curso de formação e qualificação de professores e instrutores de skate homologado pela Skate Brasil, com conteúdos de ensino, segurança, metodologia e gestão de escolinhas.",
+   "idades": "Professores e instrutores de skate",
+   "niveis": "",
+   "contato": "",
+   "sourceUrl": "https://skatevalebrasil.com.br/"
+  },
+  {
+   "nome": "Programa Skate na Cidade (Prefeitura de São José dos Campos)",
+   "cidade": "São José dos Campos",
+   "uf": "SP",
+   "bairro": "8 núcleos: Centro da Juventude, Poliesportivo Cerejeiras, Vila Tesouro, São Judas Tadeu, Jardim da Granja, Alto da Ponte, Campo dos Alemães e Parque Ecológico",
+   "descricao": "Programa municipal com núcleos de aulas de skate e empréstimo de skate e equipamentos de proteção; inscrição pelo aplicativo São José Viva.",
+   "idades": "6 a 17 anos",
+   "niveis": "",
+   "contato": "",
+   "sourceUrl": "https://azvlancamentos.com.br/revista/capital-do-skate-sao-jose-dos-campos"
+  },
+  {
    "nome": "Base In Box",
    "cidade": "São Paulo",
    "uf": "SP",
@@ -1486,6 +2102,17 @@
    "sourceUrl": "https://www.instagram.com/reel/DfSz3JIhVFK/"
   },
   {
+   "nome": "Clube Escola Radicais – CE de Esportes Radicais",
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "bairro": "Centro Esportivo de Esportes Radicais (SEME)",
+   "descricao": "Aulas gratuitas de skate da Secretaria Municipal de Esportes e Lazer no CE de Esportes Radicais; informações e inscrições na administração do local.",
+   "idades": "",
+   "niveis": "",
+   "contato": "",
+   "sourceUrl": "https://prefeitura.sp.gov.br/w/prefeitura-celebra-o-dia-mundial-do-skate-com-175-pistas-distribu%C3%ADdas-em-equipamentos-da-capital"
+  },
+  {
    "nome": "Demorô: Skate é Vida — CEU Meninos",
    "cidade": "São Paulo",
    "uf": "SP",
@@ -1506,6 +2133,17 @@
    "niveis": "",
    "contato": "",
    "sourceUrl": "https://saopauloparacriancas.com.br/aulas-de-skate-escola-brasileira-shopping-vila-olimpia/"
+  },
+  {
+   "nome": "Escola Primeiro Embalo",
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "bairro": "Perdizes – Av. Sumaré, 415",
+   "descricao": "Escola com aulas de skate na região de Perdizes/Sumaré.",
+   "idades": "",
+   "niveis": "",
+   "contato": "",
+   "sourceUrl": "https://www.primeiroembalo.com.br/"
   },
   {
    "nome": "Escola Skate Brasil – polo Paraisópolis (CBSk)",
@@ -1541,6 +2179,39 @@
    "sourceUrl": "https://www.facebook.com/groups/1388999554450545/permalink/29502890382634752/"
   },
   {
+   "nome": "Hakuna Skate School SP",
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "bairro": "R. Dr. Rubens Gomes Bueno, 543",
+   "descricao": "Escola de skate com skatepark coberto, mini ramp em W e bowl; aulas de skate para crianças e famílias.",
+   "idades": "Crianças e famílias",
+   "niveis": "",
+   "contato": "",
+   "sourceUrl": "http://hakunaskate.com.br/"
+  },
+  {
+   "nome": "Manifesto Skate Park",
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "bairro": "Ipiranga – R. Oliveira Alves, 782",
+   "descricao": "Skatepark coberto e climatizado com escola de skate, patins e surfskate e aulas para todas as idades.",
+   "idades": "Todas as idades",
+   "niveis": "",
+   "contato": "",
+   "sourceUrl": "https://manifestoskatepark.com.br/"
+  },
+  {
+   "nome": "NABASE Skate Clube",
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "bairro": "Ipiranga – R. do Manifesto, 430",
+   "descricao": "Skatepark, skateshop e escola de skate, com aulas para todas as idades agendadas por WhatsApp.",
+   "idades": "Todas as idades",
+   "niveis": "",
+   "contato": "",
+   "sourceUrl": "https://www.instagram.com/nabaseskateclube/"
+  },
+  {
    "nome": "Projeto Street Art – Clube Escola Vila Guarani",
    "cidade": "São Paulo",
    "uf": "SP",
@@ -1561,6 +2232,17 @@
    "niveis": "",
    "contato": "https://aecarvalho.sesisp.org.br",
    "sourceUrl": "https://aecarvalho.sesisp.org.br/noticia/sesi-sp-abre-inscricoes-para-aulas-gratuitas-de-skate-em-itaquera"
+  },
+  {
+   "nome": "SESI Esporte nos CEUs – skate",
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "bairro": "CEU Parelheiros, CEU Jardim Paulistano, CEU Navegantes e CEU Campo Limpo",
+   "descricao": "Parceria Prefeitura de São Paulo/SESI com skate na grade de atividades esportivas no contraturno; inscrição na secretaria do CEU.",
+   "idades": "6 a 17 anos",
+   "niveis": "",
+   "contato": "",
+   "sourceUrl": "https://educacao.sme.prefeitura.sp.gov.br/noticias/parceria-entre-prefeitura-de-sao-paulo-e-sesi-vai-atender-cerca-de-10-mil-criancas-e-jovens-com-atividades-de-esporte-e-dancas/page/1466/"
   },
   {
    "nome": "SESI-SP Itaquera – Programa SESI Esporte (skate)",
@@ -1594,6 +2276,39 @@
    "niveis": "",
    "contato": "",
    "sourceUrl": "https://www.instagram.com/skateparaelas"
+  },
+  {
+   "nome": "Spotlab (Pista do 21 – Farol Santander)",
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "bairro": "Centro – R. João Brícola, 24, 21º andar",
+   "descricao": "Pista de skate no alto do Farol Santander, projetada por Bob Burnquist, com aulas de skate para todas as idades e workshops.",
+   "idades": "Todas as idades",
+   "niveis": "",
+   "contato": "",
+   "sourceUrl": "https://meta.ai?place_id=2031116283982585"
+  },
+  {
+   "nome": "Virando o Jogo – Parque Chuvisco (skate)",
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "bairro": "Parque Chuvisco",
+   "descricao": "Aulas gratuitas de skate do programa Virando o Jogo, da Secretaria Municipal de Esportes e Lazer, na pista do Parque Chuvisco.",
+   "idades": "",
+   "niveis": "",
+   "contato": "",
+   "sourceUrl": "https://prefeitura.sp.gov.br/w/prefeitura-celebra-o-dia-mundial-do-skate-com-175-pistas-distribu%C3%ADdas-em-equipamentos-da-capital"
+  },
+  {
+   "nome": "Zero11 Skate Park",
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "bairro": "Tatuapé – R. Vale Formoso, 349-B",
+   "descricao": "Escola de skate com aulas individuais e em pequenos grupos para crianças, adolescentes e adultos.",
+   "idades": "Kids, teens e adultos",
+   "niveis": "",
+   "contato": "",
+   "sourceUrl": "https://rebrand.ly/skate011"
   },
   {
    "nome": "ONG Skate Salva",
@@ -1649,6 +2364,17 @@
    "niveis": "",
    "contato": "http://urupes.sp.gov.br",
    "sourceUrl": "http://urupes.sp.gov.br/noticias/noticia.php?id=1602"
+  },
+  {
+   "nome": "Projeto Movimente-se – aulas de skate (Prefeitura de Araguaína)",
+   "cidade": "Araguaína",
+   "uf": "TO",
+   "bairro": "Complexo Poliesportivo Pedro Quaresma",
+   "descricao": "Aulas gratuitas de skate do projeto municipal Movimente-se, às terças, com turmas de iniciantes e avançados e professor Fabio Souza Gomes Andrade.",
+   "idades": "A partir de 6 anos, adolescentes e adultos",
+   "niveis": "",
+   "contato": "",
+   "sourceUrl": "https://araguaina.to.gov.br/noticias/2026/meninas-dominam-as-aulas-de-skate-do-projeto-movimente-se-em-araguaina"
   },
   {
    "nome": "Tribus Skate School",
