@@ -9,9 +9,9 @@ Home (app.js) espelha esta estrutura; não voltar para a lista longa.
 
 GRUPOS_ATIVOS = {
     "pistas": {"pistas"},
-    "eventos": {"eventos", "resultados"},
-    "aprenda": {"manobras", "guia-montar", "professores", "guia"},
-    "lojas": {"lojas", "anuncie"},
+    "eventos": {"eventos", "resultados", "atletas", "rankings", "carreira", "organize"},
+    "aprenda": {"manobras", "guia-montar", "professores", "escolas", "historia", "modalidades", "glossario", "guia"},
+    "lojas": {"lojas", "cupons", "anuncie", "midia-kit"},
 }
 
 
@@ -50,16 +50,26 @@ def menu_html(ativa=""):
         _grupo("eventos", "Eventos", [
             ("eventos", "Calendário e ao vivo", "/#eventos"),
             ("resultados", "Resultados", "/resultados/"),
+            ("atletas", "Atletas brasileiros", "/atletas/"),
+            ("rankings", "Rankings", "/rankings/"),
+            ("carreira", "Carreira do atleta", "/carreira/"),
+            ("organize", "Organize seu evento", "/organize-seu-evento/"),
         ], ativa),
         _grupo("aprenda", "Aprenda", [
             ("manobras", "Manobras", "/manobras/"),
             ("guia-montar", "Como montar seu skate", "/guia-montar-skate/"),
             ("professores", "Professores", "/professores/"),
+            ("escolas", "Escolas de skate", "/escolas-de-skate/"),
+            ("historia", "História do skate", "/historia-do-skate/"),
+            ("modalidades", "Modalidades", "/modalidades/"),
+            ("glossario", "Glossário", "/glossario/"),
             ("guia", "Guia do Portal", "/#guia"),
         ], ativa),
         _grupo("lojas", "Lojas", [
             ("lojas", "Onde comprar", "/#lojas"),
+            ("cupons", "Cupons e ofertas", "/cupons/"),
             ("anuncie", "Anuncie no Portal", "/#anuncie"),
+            ("midia-kit", "Mídia kit", "/midia-kit/"),
         ], ativa),
         simples("envie", "Envie sua manobra", "/#envie", " nav-cta"),
     ])
@@ -81,10 +91,17 @@ def rodape_html():
             ("Manobras", "/manobras/"),
             ("Como montar seu skate", "/guia-montar-skate/"),
             ("Professores e escolinhas", "/professores/"),
+            ("Escolas de skate", "/escolas-de-skate/"),
+            ("Atletas brasileiros", "/atletas/"), ("Rankings", "/rankings/"),
+            ("Carreira do atleta", "/carreira/"),
+            ("História do skate", "/historia-do-skate/"),
+            ("Modalidades", "/modalidades/"), ("Glossário", "/glossario/"),
         ]),
         ("Participe", [
             ("Envie sua manobra", "/#envie"), ("Lojas", "/#lojas"),
-            ("Anuncie no Portal", "/#anuncie"), ("Guia do Portal", "/#guia"),
+            ("Anuncie no Portal", "/#anuncie"), ("Cupons", "/cupons/"),
+            ("Organize seu evento", "/organize-seu-evento/"),
+            ("Mídia kit", "/midia-kit/"), ("Guia do Portal", "/#guia"),
         ]),
     ]
     return '<nav class="rodape-nav" aria-label="Mapa do Portal">' + "".join(

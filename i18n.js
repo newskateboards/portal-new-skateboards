@@ -1019,3 +1019,6 @@ window.PortalI18n={lang:I18N_LANG,aplicar:i18nAplicar,t:t=>i18nTraduzirTexto(t,I
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',i18nIniciar);
 else i18nIniciar();
 
+/* recursos concorrentes 31/12/2026: menu novo */
+Object.assign(I18N_ES,{'Atletas brasileiros':'Atletas brasileños','Rankings':'Rankings','Carreira do atleta':'Carrera del atleta','Organize seu evento':'Organiza tu evento','Escolas de skate':'Escuelas de skate','História do skate':'Historia del skate','Modalidades':'Modalidades','Glossário':'Glosario','Cupons e ofertas':'Cupones y ofertas','Cupons':'Cupones','Mídia kit':'Media kit'});
+Object.assign(I18N_EN,{'Atletas brasileiros':'Brazilian athletes','Rankings':'Rankings','Carreira do atleta':'Athlete career','Organize seu evento':'Organize your event','Escolas de skate':'Skate schools','História do skate':'Skateboarding history','Modalidades':'Disciplines','Glossário':'Glossary','Cupons e ofertas':'Coupons and deals','Cupons':'Coupons','Mídia kit':'Media kit'});

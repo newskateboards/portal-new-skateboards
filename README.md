@@ -366,3 +366,17 @@ busca/filtro UF; /professores/ agrupado por UF com fonte na ficha.
 Pesquisa bruta em ~/workspace/portal-lojas-prof-expansao/ (mesclar.py).
 Regenerar: gerar-paginas-lojas.py + gerar-paginas-conteudo.py + gerar-sitemap.py.
 Sitemap: 3.179 URLs (31/12/2026, após tutoriais 78→162).
+
+Recursos adaptados dos concorrentes (31/12/2026, Marcos: varredura em todos
+os portais, implantar só o relevante): `scripts/gerar-paginas-recursos.py`
+gera /atletas/ (38 perfis c/ fonte, data/atletas.json), /rankings/ (WSR/
+CBSk/SLS/STU/LA28 c/ links oficiais), /carreira/ (calculadora de categoria
+CBSk, filiação, Bolsa Atleta, declarações), /historia-do-skate/,
+/modalidades/, /glossario/ (28 termos), /escolas-de-skate/ (196 escolas/
+projetos filtrados dos professores), /cupons/ (captura opt-in, sem cupom
+falso), /organize-seu-evento/ (B2B) e /midia-kit/ (segmentado, sem preço).
+Menu segue 7 itens (submenus Eventos/Aprenda/Lojas) + rodapé; i18n do menu.
+Regenerar: gerar-paginas-recursos.py + gerar-sitemap.py. Sitemap: 3.227 URLs.
+Descartado/proposta: app/check-in/desafios, classificados, curso próprio,
+revista, loja com estoque, cobertura internacional, podcast próprio,
+entrevistas (só com resposta real), avaliações da comunidade (moderação).

@@ -1,0 +1,1209 @@
+{
+  "secao": "/atletas/",
+  "geradoEm": "2026-12-31",
+  "criterios": "Base: 34 brasileiros da Copa do Mundo de Roma 2026 (relação com comissão técnica da Seleção Brasileira/CBSk; cidade e modalidade dessa relação) + destaques verificáveis de paraskate (3) e downhill speed (1). Sem fotos. Idade/data de nascimento omitidas. Cidade omitida quando sem fonte pública coletada.",
+  "total": 38,
+  "atletas": [
+    {
+      "nome": "Pedro Barros",
+      "slug": "pedro-barros",
+      "modalidade": "Park",
+      "cidade": "Florianópolis",
+      "uf": "SC",
+      "resultados": [
+        {
+          "evento": "Jogos Olímpicos Tóquio 2020 (Park)",
+          "ano": 2020,
+          "colocacao": "2º (prata)"
+        },
+        {
+          "evento": "Jogos Olímpicos Paris 2024 (Park)",
+          "ano": 2024,
+          "colocacao": "4º"
+        },
+        {
+          "evento": "World Skate Games Roma (Park)",
+          "ano": 2024,
+          "colocacao": "2º (prata)"
+        }
+      ],
+      "fonteNome": "CBSk — Perguntas e Respostas (medalhistas olímpicos)",
+      "fonteUrl": "https://cbsk.com.br/pagina/perguntas-e-respostas",
+      "fontesAdicionais": [
+        {
+          "fonteNome": "Esporte na Rede — CBSk anuncia Seleção 2025 (Paris 2024 e Mundial 2024)",
+          "fonteUrl": "http://www.esportenarede.com.br/2025/04/cbsk-anuncia-primeira-relacao-de-nomes.html"
+        },
+        {
+          "fonteNome": "Skate Vale Brasil — relação Copa do Mundo Roma 2026 (cidade/modalidade)",
+          "fonteUrl": "https://skatevalebrasil.com.br/copa-do-mundo-de-roma-comeca-nesta-quarta-10-com-transmissao-ao-vivo-do-park-feminino/"
+        }
+      ]
+    },
+    {
+      "nome": "Augusto Akio",
+      "slug": "augusto-akio",
+      "modalidade": "Park",
+      "cidade": "Curitiba",
+      "uf": "PR",
+      "resultados": [
+        {
+          "evento": "Jogos Olímpicos Paris 2024 (Park)",
+          "ano": 2024,
+          "colocacao": "3º (bronze)"
+        },
+        {
+          "evento": "World Skate Games Roma (Park)",
+          "ano": 2024,
+          "colocacao": "1º (campeão mundial)"
+        }
+      ],
+      "fonteNome": "Esporte na Rede — CBSk anuncia Seleção 2025",
+      "fonteUrl": "http://www.esportenarede.com.br/2025/04/cbsk-anuncia-primeira-relacao-de-nomes.html",
+      "fontesAdicionais": [
+        {
+          "fonteNome": "Inside the Games — World Skate Games 2024",
+          "fonteUrl": "https://www.insidethegames.biz/articles/brazilians-dominate-in-skateboarding-wsg"
+        },
+        {
+          "fonteNome": "Skate Vale Brasil — Roma 2026",
+          "fonteUrl": "https://skatevalebrasil.com.br/copa-do-mundo-de-roma-comeca-nesta-quarta-10-com-transmissao-ao-vivo-do-park-feminino/"
+        }
+      ]
+    },
+    {
+      "nome": "Kalani Konig",
+      "slug": "kalani-konig",
+      "modalidade": "Park",
+      "cidade": "Florianópolis",
+      "uf": "SC",
+      "resultados": [
+        {
+          "evento": "Campeonato Mundial de Park — São Paulo (edição 2025, disputada em 2026)",
+          "ano": 2026,
+          "colocacao": "2º (prata)"
+        },
+        {
+          "evento": "Ranking mundial citado na convocação para Roma",
+          "ano": 2026,
+          "colocacao": "2º"
+        }
+      ],
+      "fonteNome": "O Resumo — vice-campeonato mundial em São Paulo",
+      "fonteUrl": "https://oresumo.com.br/kalani-konig-e-vice-campeao-mundial-de-skate-park-no-brasil/",
+      "fontesAdicionais": [
+        {
+          "fonteNome": "World Skate — WST São Paulo Finals Report",
+          "fonteUrl": "https://www.worldskate.org/news/44-discipline/skateboarding/3869-wst-sao-paulo-world-championships-finals-report.html"
+        },
+        {
+          "fonteNome": "Skate Vale Brasil — Roma 2026",
+          "fonteUrl": "https://skatevalebrasil.com.br/copa-do-mundo-de-roma-comeca-nesta-quarta-10-com-transmissao-ao-vivo-do-park-feminino/"
+        }
+      ]
+    },
+    {
+      "nome": "Luigi Cini",
+      "slug": "luigi-cini",
+      "modalidade": "Park",
+      "cidade": "Curitiba",
+      "uf": "PR",
+      "resultados": [
+        {
+          "evento": "Jogos Olímpicos Paris 2024 (Park)",
+          "ano": 2024,
+          "colocacao": "7º"
+        },
+        {
+          "evento": "STU National Florianópolis (Park)",
+          "ano": 2025,
+          "colocacao": "1º"
+        },
+        {
+          "evento": "Campeonato Mundial de Park — São Paulo (edição 2025)",
+          "ano": 2026,
+          "colocacao": "6º"
+        }
+      ],
+      "fonteNome": "Surto Olímpico — STU National Florianópolis",
+      "fonteUrl": "https://surtoolimpico.com.br/arquivo-surto/com-show-de-luigi-cini-os-campeoes-do",
+      "fontesAdicionais": [
+        {
+          "fonteNome": "Esporte na Rede — CBSk Seleção 2025 (Paris 2024)",
+          "fonteUrl": "http://www.esportenarede.com.br/2025/04/cbsk-anuncia-primeira-relacao-de-nomes.html"
+        },
+        {
+          "fonteNome": "Skate Vale Brasil — Roma 2026",
+          "fonteUrl": "https://skatevalebrasil.com.br/copa-do-mundo-de-roma-comeca-nesta-quarta-10-com-transmissao-ao-vivo-do-park-feminino/"
+        }
+      ]
+    },
+    {
+      "nome": "Gui Khury",
+      "slug": "gui-khury",
+      "modalidade": "Park / Vert",
+      "cidade": "Curitiba",
+      "uf": "PR",
+      "resultados": [
+        {
+          "evento": "World Skate Games Roma (Vert)",
+          "ano": 2024,
+          "colocacao": "1º (campeão mundial)"
+        },
+        {
+          "evento": "World Skate Games Assunção (Vert)",
+          "ano": 2026,
+          "colocacao": "2º (prata)"
+        },
+        {
+          "evento": "World Skate Games Assunção (Park)",
+          "ano": 2026,
+          "colocacao": "3º (bronze)"
+        }
+      ],
+      "fonteNome": "Esportelândia — Gui Khury no Mundial de Assunção",
+      "fonteUrl": "https://www.esportelandia.com.br/skate/gui-khury-bronze-mundial-park/",
+      "fontesAdicionais": [
+        {
+          "fonteNome": "Skate Vale Brasil — Roma 2026 (Park)",
+          "fonteUrl": "https://skatevalebrasil.com.br/copa-do-mundo-de-roma-comeca-nesta-quarta-10-com-transmissao-ao-vivo-do-park-feminino/"
+        }
+      ]
+    },
+    {
+      "nome": "Luiz Francisco",
+      "slug": "luiz-francisco",
+      "modalidade": "Park",
+      "cidade": "Lorena",
+      "uf": "SP",
+      "resultados": [
+        {
+          "evento": "Jogos Olímpicos Tóquio 2020 (Park)",
+          "ano": 2020,
+          "colocacao": "4º"
+        },
+        {
+          "evento": "Copa do Mundo de Roma",
+          "ano": 2026,
+          "colocacao": "Representante do Brasil"
+        }
+      ],
+      "fonteNome": "Grito da Rua — final do Park em Tóquio 2020",
+      "fonteUrl": "https://www.gritodarua.com.br/pedro-barros-e-prata-skate-brasileiro-conquista-3-medalhas-nas-olimpiadas/",
+      "fontesAdicionais": [
+        {
+          "fonteNome": "Skate Vale Brasil — Roma 2026",
+          "fonteUrl": "https://skatevalebrasil.com.br/copa-do-mundo-de-roma-comeca-nesta-quarta-10-com-transmissao-ao-vivo-do-park-feminino/"
+        }
+      ]
+    },
+    {
+      "nome": "Pedro Carvalho",
+      "slug": "pedro-carvalho",
+      "modalidade": "Park",
+      "cidade": "Florianópolis",
+      "uf": "SC",
+      "resultados": [
+        {
+          "evento": "STU National (Park) — título da temporada/campeão brasileiro",
+          "ano": 2025,
+          "colocacao": "1º"
+        },
+        {
+          "evento": "Copa do Mundo de Roma",
+          "ano": 2026,
+          "colocacao": "Representante do Brasil"
+        }
+      ],
+      "fonteNome": "Surto Olímpico — campeões do STU National 2025",
+      "fonteUrl": "https://surtoolimpico.com.br/artigo/atuais-campeoes-do-stu-national-iniciam-defesa-do-titulo-em-porto-alegre-nesta-semana",
+      "fontesAdicionais": [
+        {
+          "fonteNome": "Skate Vale Brasil — Roma 2026",
+          "fonteUrl": "https://skatevalebrasil.com.br/copa-do-mundo-de-roma-comeca-nesta-quarta-10-com-transmissao-ao-vivo-do-park-feminino/"
+        }
+      ]
+    },
+    {
+      "nome": "Dan Sabino",
+      "slug": "dan-sabino",
+      "modalidade": "Park",
+      "cidade": "São Paulo",
+      "uf": "SP",
+      "resultados": [
+        {
+          "evento": "Copa do Mundo de Roma",
+          "ano": 2026,
+          "colocacao": "Representante do Brasil"
+        },
+        {
+          "evento": "Ranking mundial citado na lista do Mundial de Assunção",
+          "ano": 2026,
+          "colocacao": "14º"
+        }
+      ],
+      "fonteNome": "Skate Vale Brasil — relação Copa do Mundo Roma 2026",
+      "fonteUrl": "https://skatevalebrasil.com.br/copa-do-mundo-de-roma-comeca-nesta-quarta-10-com-transmissao-ao-vivo-do-park-feminino/",
+      "fontesAdicionais": [
+        {
+          "fonteNome": "Surto Olímpico — Mundial de Assunção 2026 (ranking)",
+          "fonteUrl": "https://www.surtoolimpico.com.br/artigo/tres-brasileiras-avancam-para-finais-do-vert-no-mundial-de-assuncao"
+        }
+      ]
+    },
+    {
+      "nome": "Pedro Quintas",
+      "slug": "pedro-quintas",
+      "modalidade": "Park",
+      "cidade": "São Paulo",
+      "uf": "SP",
+      "resultados": [
+        {
+          "evento": "Jogos Olímpicos Tóquio 2020 (Park)",
+          "ano": 2020,
+          "colocacao": "8º"
+        },
+        {
+          "evento": "Copa do Mundo de Roma",
+          "ano": 2026,
+          "colocacao": "Representante do Brasil"
+        }
+      ],
+      "fonteNome": "Grito da Rua — final do Park em Tóquio 2020",
+      "fonteUrl": "https://www.gritodarua.com.br/pedro-barros-e-prata-skate-brasileiro-conquista-3-medalhas-nas-olimpiadas/",
+      "fontesAdicionais": [
+        {
+          "fonteNome": "Skate Vale Brasil — Roma 2026",
+          "fonteUrl": "https://skatevalebrasil.com.br/copa-do-mundo-de-roma-comeca-nesta-quarta-10-com-transmissao-ao-vivo-do-park-feminino/"
+        }
+      ]
+    },
+    {
+      "nome": "Raicca Ventura",
+      "slug": "raicca-ventura",
+      "modalidade": "Park",
+      "cidade": "Santo André",
+      "uf": "SP",
+      "resultados": [
+        {
+          "evento": "World Skate Games Roma (Park)",
+          "ano": 2024,
+          "colocacao": "1º (campeã mundial)"
+        },
+        {
+          "evento": "STU National Porto Alegre (Park)",
+          "ano": 2026,
+          "colocacao": "1ª"
+        },
+        {
+          "evento": "Jogos Olímpicos Paris 2024 (Park)",
+          "ano": 2024,
+          "colocacao": "Representante do Brasil"
+        }
+      ],
+      "fonteNome": "Inside the Games — World Skate Games 2024",
+      "fonteUrl": "https://www.insidethegames.biz/articles/brazilians-dominate-in-skateboarding-wsg",
+      "fontesAdicionais": [
+        {
+          "fonteNome": "Prefeitura de Porto Alegre — STU National 2026",
+          "fonteUrl": "https://prefeitura.poa.br/smel/noticias/stu-national-porto-alegre-consagra-campeoes-no-park-e-street"
+        },
+        {
+          "fonteNome": "Skate Vale Brasil — Roma 2026 (cidade/modalidade)",
+          "fonteUrl": "https://skatevalebrasil.com.br/copa-do-mundo-de-roma-comeca-nesta-quarta-10-com-transmissao-ao-vivo-do-park-feminino/"
+        }
+      ]
+    },
+    {
+      "nome": "Dora Varella",
+      "slug": "dora-varella",
+      "modalidade": "Park",
+      "cidade": "São Paulo",
+      "uf": "SP",
+      "resultados": [
+        {
+          "evento": "Jogos Olímpicos Paris 2024 (Park)",
+          "ano": 2024,
+          "colocacao": "4ª"
+        },
+        {
+          "evento": "Jogos Olímpicos Tóquio 2020 (Park)",
+          "ano": 2020,
+          "colocacao": "7ª"
+        }
+      ],
+      "fonteNome": "Esporte na Rede — CBSk Seleção 2025 (finais de Paris 2024)",
+      "fonteUrl": "http://www.esportenarede.com.br/2025/04/cbsk-anuncia-primeira-relacao-de-nomes.html",
+      "fontesAdicionais": [
+        {
+          "fonteNome": "Grito da Rua — Tóquio 2020",
+          "fonteUrl": "https://www.gritodarua.com.br/pedro-barros-e-prata-skate-brasileiro-conquista-3-medalhas-nas-olimpiadas/"
+        },
+        {
+          "fonteNome": "Skate Vale Brasil — Roma 2026",
+          "fonteUrl": "https://skatevalebrasil.com.br/copa-do-mundo-de-roma-comeca-nesta-quarta-10-com-transmissao-ao-vivo-do-park-feminino/"
+        }
+      ]
+    },
+    {
+      "nome": "Isadora Pacheco",
+      "slug": "isadora-pacheco",
+      "modalidade": "Park",
+      "cidade": "Florianópolis",
+      "uf": "SC",
+      "resultados": [
+        {
+          "evento": "STU National Criciúma (Park feminino)",
+          "ano": 2025,
+          "colocacao": "1ª"
+        },
+        {
+          "evento": "Jogos Olímpicos Tóquio 2020 e Paris 2024 (Park)",
+          "ano": 2024,
+          "colocacao": "Representante do Brasil"
+        }
+      ],
+      "fonteNome": "Prefeitura de Criciúma — campeões do STU National Criciúma",
+      "fonteUrl": "https://criciuma.sc.gov.br/noticia/criciuma-recebe-o-stu-national-o-circuito-brasileiro-de-skate-pelo-sexto-ano-consecutivo/19557",
+      "fontesAdicionais": [
+        {
+          "fonteNome": "Skate Vale Brasil — Roma 2026 (olímpica Tóquio/Paris)",
+          "fonteUrl": "https://skatevalebrasil.com.br/copa-do-mundo-de-roma-comeca-nesta-quarta-10-com-transmissao-ao-vivo-do-park-feminino/"
+        }
+      ]
+    },
+    {
+      "nome": "Fernanda Tonissi",
+      "slug": "fernanda-tonissi",
+      "modalidade": "Park",
+      "cidade": "São Paulo",
+      "uf": "SP",
+      "resultados": [
+        {
+          "evento": "Circuito Banco do Brasil de Skate — etapa Salvador (Park)",
+          "ano": 2026,
+          "colocacao": "1ª"
+        },
+        {
+          "evento": "Circuito Banco do Brasil de Skate (Park) — classificação da temporada",
+          "ano": 2026,
+          "colocacao": "2ª"
+        },
+        {
+          "evento": "STU National Porto Alegre (Park)",
+          "ano": 2026,
+          "colocacao": "2ª"
+        }
+      ],
+      "fonteNome": "Diva Skateras — finais do Circuito Banco do Brasil 2026",
+      "fonteUrl": "https://divaskateras.com.br/blog/maria-lucia-fernanda-galdino-campeas-brasileiras-2026/10/11/2026/",
+      "fontesAdicionais": [
+        {
+          "fonteNome": "Prefeitura de Porto Alegre — STU National 2026",
+          "fonteUrl": "https://prefeitura.poa.br/smel/noticias/stu-national-porto-alegre-consagra-campeoes-no-park-e-street"
+        },
+        {
+          "fonteNome": "Skate Vale Brasil — Roma 2026",
+          "fonteUrl": "https://skatevalebrasil.com.br/copa-do-mundo-de-roma-comeca-nesta-quarta-10-com-transmissao-ao-vivo-do-park-feminino/"
+        }
+      ]
+    },
+    {
+      "nome": "Yndiara Asp",
+      "slug": "yndiara-asp",
+      "modalidade": "Park",
+      "cidade": "Florianópolis",
+      "uf": "SC",
+      "resultados": [
+        {
+          "evento": "Jogos Olímpicos Tóquio 2020 (Park)",
+          "ano": 2020,
+          "colocacao": "8ª"
+        },
+        {
+          "evento": "STU Pro Tour Porto Alegre (Park)",
+          "ano": 2025,
+          "colocacao": "2ª"
+        },
+        {
+          "evento": "Jogos Olímpicos Paris 2024 (Park)",
+          "ano": 2024,
+          "colocacao": "Representante do Brasil"
+        }
+      ],
+      "fonteNome": "Prefeitura de Porto Alegre — STU Pro Tour 2025",
+      "fonteUrl": "https://prefeitura.poa.br/gp/noticias/campeoes-do-stu-pro-tour-recebem-premiacao-em-porto-alegre",
+      "fontesAdicionais": [
+        {
+          "fonteNome": "Skate Vale Brasil — Roma 2026 (olímpica Paris 2024)",
+          "fonteUrl": "https://skatevalebrasil.com.br/copa-do-mundo-de-roma-comeca-nesta-quarta-10-com-transmissao-ao-vivo-do-park-feminino/"
+        }
+      ]
+    },
+    {
+      "nome": "Helena Laurino",
+      "slug": "helena-laurino",
+      "modalidade": "Park / Vert",
+      "cidade": "São Paulo",
+      "uf": "SP",
+      "resultados": [
+        {
+          "evento": "STU National (Park) — título da temporada/campeã brasileira",
+          "ano": 2025,
+          "colocacao": "1ª"
+        },
+        {
+          "evento": "Mundial de Assunção (Vert)",
+          "ano": 2026,
+          "colocacao": "Finalista"
+        }
+      ],
+      "fonteNome": "Surto Olímpico — campeões do STU National 2025",
+      "fonteUrl": "https://surtoolimpico.com.br/artigo/atuais-campeoes-do-stu-national-iniciam-defesa-do-titulo-em-porto-alegre-nesta-semana",
+      "fontesAdicionais": [
+        {
+          "fonteNome": "Surto Olímpico — finais do Vert em Assunção 2026",
+          "fonteUrl": "https://www.surtoolimpico.com.br/artigo/tres-brasileiras-avancam-para-finais-do-vert-no-mundial-de-assuncao"
+        },
+        {
+          "fonteNome": "Skate Vale Brasil — Roma 2026",
+          "fonteUrl": "https://skatevalebrasil.com.br/copa-do-mundo-de-roma-comeca-nesta-quarta-10-com-transmissao-ao-vivo-do-park-feminino/"
+        }
+      ]
+    },
+    {
+      "nome": "Sofia Godoy",
+      "slug": "sofia-godoy",
+      "modalidade": "Park",
+      "cidade": "Campo Bom",
+      "uf": "RS",
+      "resultados": [
+        {
+          "evento": "Circuito Banco do Brasil de Skate (Park) — classificação da temporada",
+          "ano": 2026,
+          "colocacao": "3ª"
+        },
+        {
+          "evento": "Copa do Mundo de Roma",
+          "ano": 2026,
+          "colocacao": "Representante do Brasil"
+        }
+      ],
+      "fonteNome": "Diva Skateras — finais do Circuito Banco do Brasil 2026",
+      "fonteUrl": "https://divaskateras.com.br/blog/maria-lucia-fernanda-galdino-campeas-brasileiras-2026/10/11/2026/",
+      "fontesAdicionais": [
+        {
+          "fonteNome": "Skate Vale Brasil — Roma 2026",
+          "fonteUrl": "https://skatevalebrasil.com.br/copa-do-mundo-de-roma-comeca-nesta-quarta-10-com-transmissao-ao-vivo-do-park-feminino/"
+        }
+      ]
+    },
+    {
+      "nome": "Fernanda Galdino",
+      "slug": "fernanda-galdino",
+      "modalidade": "Park",
+      "cidade": "São Paulo",
+      "uf": "SP",
+      "resultados": [
+        {
+          "evento": "Circuito Banco do Brasil de Skate (Park) — título brasileiro/da temporada",
+          "ano": 2026,
+          "colocacao": "1ª"
+        },
+        {
+          "evento": "Copa do Mundo de Roma",
+          "ano": 2026,
+          "colocacao": "Representante do Brasil"
+        }
+      ],
+      "fonteNome": "Diva Skateras — campeãs brasileiras 2026",
+      "fonteUrl": "https://divaskateras.com.br/blog/maria-lucia-fernanda-galdino-campeas-brasileiras-2026/10/11/2026/",
+      "fontesAdicionais": [
+        {
+          "fonteNome": "Skate Vale Brasil — Roma 2026",
+          "fonteUrl": "https://skatevalebrasil.com.br/copa-do-mundo-de-roma-comeca-nesta-quarta-10-com-transmissao-ao-vivo-do-park-feminino/"
+        }
+      ]
+    },
+    {
+      "nome": "Indiá Victoria Chabbert",
+      "slug": "india-victoria-chabbert",
+      "modalidade": "Park",
+      "cidade": "Rio de Janeiro",
+      "uf": "RJ",
+      "resultados": [
+        {
+          "evento": "Copa do Mundo de Roma (Seleção Júnior) — estreia no circuito mundial",
+          "ano": 2026,
+          "colocacao": "Representante do Brasil"
+        }
+      ],
+      "fonteNome": "Skate Vale Brasil — relação Copa do Mundo Roma 2026",
+      "fonteUrl": "https://skatevalebrasil.com.br/copa-do-mundo-de-roma-comeca-nesta-quarta-10-com-transmissao-ao-vivo-do-park-feminino/"
+    },
+    {
+      "nome": "Kelvin Hoefler",
+      "slug": "kelvin-hoefler",
+      "modalidade": "Street",
+      "cidade": "Itanhaém",
+      "uf": "SP",
+      "resultados": [
+        {
+          "evento": "Jogos Olímpicos Tóquio 2020 (Street)",
+          "ano": 2020,
+          "colocacao": "2º (prata)"
+        },
+        {
+          "evento": "Jogos Olímpicos Paris 2024 (Street)",
+          "ano": 2024,
+          "colocacao": "6º"
+        },
+        {
+          "evento": "SLS Super Crown Chicago (Street)",
+          "ano": 2015,
+          "colocacao": "1º"
+        }
+      ],
+      "fonteNome": "CBSk — Perguntas e Respostas (medalhistas olímpicos)",
+      "fonteUrl": "https://cbsk.com.br/pagina/perguntas-e-respostas",
+      "fontesAdicionais": [
+        {
+          "fonteNome": "Esporte na Rede — CBSk Seleção 2025 (Paris 2024)",
+          "fonteUrl": "http://www.esportenarede.com.br/2025/04/cbsk-anuncia-primeira-relacao-de-nomes.html"
+        },
+        {
+          "fonteNome": "Sports Illustrated — SLS Super Crown 2015",
+          "fonteUrl": "https://www.si.com/edge/2015/10/05/kevin-hoefler-street-league-skateboarding-title-erik-roner-skydiving-everest-regulations"
+        },
+        {
+          "fonteNome": "Skate Vale Brasil — Roma 2026",
+          "fonteUrl": "https://skatevalebrasil.com.br/copa-do-mundo-de-roma-comeca-nesta-quarta-10-com-transmissao-ao-vivo-do-park-feminino/"
+        }
+      ]
+    },
+    {
+      "nome": "Giovanni Vianna",
+      "slug": "giovanni-vianna",
+      "modalidade": "Street",
+      "cidade": "Santo André",
+      "uf": "SP",
+      "resultados": [
+        {
+          "evento": "SLS Super Crown São Paulo (Street)",
+          "ano": 2023,
+          "colocacao": "1º"
+        },
+        {
+          "evento": "STU Pro Tour Porto Alegre (Street)",
+          "ano": 2025,
+          "colocacao": "1º"
+        },
+        {
+          "evento": "SLS Super Crown São Paulo (Street)",
+          "ano": 2025,
+          "colocacao": "6º"
+        }
+      ],
+      "fonteNome": "Secretaria de Esportes SP — SLS Super Crown 2023",
+      "fonteUrl": "https://www.esportes.sp.gov.br/sec_esportes/noticia/ginasio+do+ibirapuera+vibra+com+dobradinha+brasileira+na+final+da+sls",
+      "fontesAdicionais": [
+        {
+          "fonteNome": "Secretaria de Turismo RS — STU Pro Tour 2025",
+          "fonteUrl": "https://www.setur.rs.gov.br/com-medalhistas-olimpicos-stu-pro-tour-2025-atrai-fas-do-skate-para-orla-do-guaiba-em-porto-alegre"
+        },
+        {
+          "fonteNome": "Monster Energy — SLS Super Crown 2025 (6º de Vianna)",
+          "fonteUrl": "https://www.monsterenergy.com/en-us/skateboard/rayssa-leal-makes-skateboarding-history-with-fourth-straight-sls-super-crown-win-in-sao-paulo/"
+        },
+        {
+          "fonteNome": "Skate Vale Brasil — Roma 2026",
+          "fonteUrl": "https://skatevalebrasil.com.br/copa-do-mundo-de-roma-comeca-nesta-quarta-10-com-transmissao-ao-vivo-do-park-feminino/"
+        }
+      ]
+    },
+    {
+      "nome": "Wallace Gabriel",
+      "slug": "wallace-gabriel",
+      "modalidade": "Street",
+      "cidade": "São Paulo",
+      "uf": "SP",
+      "resultados": [
+        {
+          "evento": "Campeonato Mundial de Street — São Paulo (edição 2025, disputada em 2026)",
+          "ano": 2026,
+          "colocacao": "5º"
+        },
+        {
+          "evento": "STU National Criciúma (Street)",
+          "ano": 2026,
+          "colocacao": "1º"
+        }
+      ],
+      "fonteNome": "World Skate — WST São Paulo Finals Report",
+      "fonteUrl": "https://www.worldskate.org/news/44-discipline/skateboarding/3869-wst-sao-paulo-world-championships-finals-report.html",
+      "fontesAdicionais": [
+        {
+          "fonteNome": "Prefeitura de Criciúma — STU National 2026",
+          "fonteUrl": "https://criciuma.sc.gov.br/noticia/criciuma-reforca-protagonismo-no-skate-com-sucesso-da-sexta-edicao-do-stu-national/19587"
+        },
+        {
+          "fonteNome": "Skate Vale Brasil — Roma 2026",
+          "fonteUrl": "https://skatevalebrasil.com.br/copa-do-mundo-de-roma-comeca-nesta-quarta-10-com-transmissao-ao-vivo-do-park-feminino/"
+        }
+      ]
+    },
+    {
+      "nome": "Ivan Monteiro",
+      "slug": "ivan-monteiro",
+      "modalidade": "Street",
+      "cidade": "São Paulo",
+      "uf": "SP",
+      "resultados": [
+        {
+          "evento": "STU National Florianópolis (Street)",
+          "ano": 2024,
+          "colocacao": "1º"
+        },
+        {
+          "evento": "STU Pro Tour Varberg/Suécia (Street)",
+          "ano": 2025,
+          "colocacao": "2º"
+        }
+      ],
+      "fonteNome": "Boardriding — STU National Florianópolis 2024",
+      "fonteUrl": "https://www.boardriding.com/news/stu-national-street-2024-florianopolis-results",
+      "fontesAdicionais": [
+        {
+          "fonteNome": "Olimpíada Todo Dia — STU Varberg 2025",
+          "fonteUrl": "https://www.olimpiadatododia.com.br/skate/698759-brasileiros-prata-bronze-street-etapa-suecia/"
+        },
+        {
+          "fonteNome": "Skate Vale Brasil — Roma 2026",
+          "fonteUrl": "https://skatevalebrasil.com.br/copa-do-mundo-de-roma-comeca-nesta-quarta-10-com-transmissao-ao-vivo-do-park-feminino/"
+        }
+      ]
+    },
+    {
+      "nome": "João Lucas Alves",
+      "slug": "joao-lucas-alves",
+      "modalidade": "Street",
+      "cidade": "Cachoeirinha",
+      "uf": "RS",
+      "resultados": [
+        {
+          "evento": "STU Pro Tour Varberg/Suécia (Street)",
+          "ano": 2025,
+          "colocacao": "3º"
+        },
+        {
+          "evento": "STU National Florianópolis (Street)",
+          "ano": 2024,
+          "colocacao": "2º"
+        }
+      ],
+      "fonteNome": "Olimpíada Todo Dia — STU Varberg 2025",
+      "fonteUrl": "https://www.olimpiadatododia.com.br/skate/698759-brasileiros-prata-bronze-street-etapa-suecia/",
+      "fontesAdicionais": [
+        {
+          "fonteNome": "Boardriding — STU National Florianópolis 2024",
+          "fonteUrl": "https://www.boardriding.com/news/stu-national-street-2024-florianopolis-results"
+        },
+        {
+          "fonteNome": "Skate Vale Brasil — Roma 2026",
+          "fonteUrl": "https://skatevalebrasil.com.br/copa-do-mundo-de-roma-comeca-nesta-quarta-10-com-transmissao-ao-vivo-do-park-feminino/"
+        }
+      ]
+    },
+    {
+      "nome": "Felipe Gustavo",
+      "slug": "felipe-gustavo",
+      "modalidade": "Street",
+      "cidade": "Brasília",
+      "uf": "DF",
+      "resultados": [
+        {
+          "evento": "SLS Championship Tour — etapa Brasília (Street)",
+          "ano": 2025,
+          "colocacao": "1º"
+        },
+        {
+          "evento": "Copa do Mundo de Roma",
+          "ano": 2026,
+          "colocacao": "Representante do Brasil"
+        }
+      ],
+      "fonteNome": "Agência de Notícias UniCEUB — SLS Brasília",
+      "fonteUrl": "https://agenciadenoticias.uniceub.br/esportes/skate-brasiliense-vence-por-1-decimo-de-segundo-torneio-internacional-no-df/",
+      "fontesAdicionais": [
+        {
+          "fonteNome": "Skate Vale Brasil — Roma 2026",
+          "fonteUrl": "https://skatevalebrasil.com.br/copa-do-mundo-de-roma-comeca-nesta-quarta-10-com-transmissao-ao-vivo-do-park-feminino/"
+        }
+      ]
+    },
+    {
+      "nome": "Filipe Mota",
+      "slug": "filipe-mota",
+      "modalidade": "Street",
+      "cidade": "Patos de Minas",
+      "uf": "MG",
+      "resultados": [
+        {
+          "evento": "Jogos Pan-Americanos Júnior Assunção (Street)",
+          "ano": 2025,
+          "colocacao": "1º (ouro)"
+        },
+        {
+          "evento": "SLS Championship Tour — etapa Brasília (Street)",
+          "ano": 2025,
+          "colocacao": "4º"
+        }
+      ],
+      "fonteNome": "World Skate — Pan-Americano Júnior 2025",
+      "fonteUrl": "https://www.skateboarding.worldskate.org/news/1773-junior-pan-american-games-skateboard-street-2025,-asuncion,-paraguay.html",
+      "fontesAdicionais": [
+        {
+          "fonteNome": "Agência de Notícias UniCEUB — SLS Brasília",
+          "fonteUrl": "https://agenciadenoticias.uniceub.br/esportes/skate-brasiliense-vence-por-1-decimo-de-segundo-torneio-internacional-no-df/"
+        },
+        {
+          "fonteNome": "Skate Vale Brasil — Roma 2026",
+          "fonteUrl": "https://skatevalebrasil.com.br/copa-do-mundo-de-roma-comeca-nesta-quarta-10-com-transmissao-ao-vivo-do-park-feminino/"
+        }
+      ]
+    },
+    {
+      "nome": "Gabryel Aguilar",
+      "slug": "gabryel-aguilar",
+      "modalidade": "Street",
+      "cidade": "São Paulo",
+      "uf": "SP",
+      "resultados": [
+        {
+          "evento": "STU National (Street) — título da temporada/campeão brasileiro",
+          "ano": 2025,
+          "colocacao": "1º"
+        },
+        {
+          "evento": "SLS Championship Tour — etapa Brasília (Street)",
+          "ano": 2025,
+          "colocacao": "3º"
+        }
+      ],
+      "fonteNome": "Surto Olímpico — campeões do STU National 2025",
+      "fonteUrl": "https://surtoolimpico.com.br/artigo/atuais-campeoes-do-stu-national-iniciam-defesa-do-titulo-em-porto-alegre-nesta-semana",
+      "fontesAdicionais": [
+        {
+          "fonteNome": "Agência de Notícias UniCEUB — SLS Brasília",
+          "fonteUrl": "https://agenciadenoticias.uniceub.br/esportes/skate-brasiliense-vence-por-1-decimo-de-segundo-torneio-internacional-no-df/"
+        },
+        {
+          "fonteNome": "Skate Vale Brasil — Roma 2026",
+          "fonteUrl": "https://skatevalebrasil.com.br/copa-do-mundo-de-roma-comeca-nesta-quarta-10-com-transmissao-ao-vivo-do-park-feminino/"
+        }
+      ]
+    },
+    {
+      "nome": "Matheus Mendes",
+      "slug": "matheus-mendes",
+      "modalidade": "Street",
+      "cidade": "Rio de Janeiro",
+      "uf": "RJ",
+      "resultados": [
+        {
+          "evento": "STU National Brasília — etapa Street Finals",
+          "ano": 2025,
+          "colocacao": "1º"
+        },
+        {
+          "evento": "Jogos Pan-Americanos Júnior Assunção (Street)",
+          "ano": 2025,
+          "colocacao": "3º (bronze)"
+        }
+      ],
+      "fonteNome": "Skate Vale Brasil — STU National Brasília",
+      "fonteUrl": "https://skatevalebrasil.com.br/categoria/stu-national-brasilia/",
+      "fontesAdicionais": [
+        {
+          "fonteNome": "World Skate — Pan-Americano Júnior 2025 (bronze)",
+          "fonteUrl": "https://www.skateboarding.worldskate.org/news/1773-junior-pan-american-games-skateboard-street-2025,-asuncion,-paraguay.html"
+        },
+        {
+          "fonteNome": "Skate Vale Brasil — Roma 2026",
+          "fonteUrl": "https://skatevalebrasil.com.br/copa-do-mundo-de-roma-comeca-nesta-quarta-10-com-transmissao-ao-vivo-do-park-feminino/"
+        }
+      ]
+    },
+    {
+      "nome": "Rayssa Leal",
+      "slug": "rayssa-leal",
+      "modalidade": "Street",
+      "cidade": "Imperatriz",
+      "uf": "MA",
+      "resultados": [
+        {
+          "evento": "Jogos Olímpicos Tóquio 2020 (Street)",
+          "ano": 2020,
+          "colocacao": "2ª (prata)"
+        },
+        {
+          "evento": "Jogos Olímpicos Paris 2024 (Street)",
+          "ano": 2024,
+          "colocacao": "3ª (bronze)"
+        },
+        {
+          "evento": "World Skate Games Roma (Street)",
+          "ano": 2024,
+          "colocacao": "1ª (campeã mundial)"
+        },
+        {
+          "evento": "SLS Super Crown São Paulo (Street)",
+          "ano": 2025,
+          "colocacao": "1ª"
+        }
+      ],
+      "fonteNome": "CBSk — Perguntas e Respostas (medalhistas olímpicos)",
+      "fonteUrl": "https://cbsk.com.br/pagina/perguntas-e-respostas",
+      "fontesAdicionais": [
+        {
+          "fonteNome": "Esporte na Rede — CBSk Seleção 2025 (Mundial 2024)",
+          "fonteUrl": "http://www.esportenarede.com.br/2025/04/cbsk-anuncia-primeira-relacao-de-nomes.html"
+        },
+        {
+          "fonteNome": "Monster Energy — SLS Super Crown 2025",
+          "fonteUrl": "https://www.monsterenergy.com/en-us/skateboard/rayssa-leal-makes-skateboarding-history-with-fourth-straight-sls-super-crown-win-in-sao-paulo/"
+        },
+        {
+          "fonteNome": "Skate Vale Brasil — Roma 2026",
+          "fonteUrl": "https://skatevalebrasil.com.br/copa-do-mundo-de-roma-comeca-nesta-quarta-10-com-transmissao-ao-vivo-do-park-feminino/"
+        }
+      ]
+    },
+    {
+      "nome": "Gabriela Mazetto",
+      "slug": "gabriela-mazetto",
+      "modalidade": "Street",
+      "cidade": "Praia Grande",
+      "uf": "SP",
+      "resultados": [
+        {
+          "evento": "Jogos Olímpicos Paris 2024 (Street)",
+          "ano": 2024,
+          "colocacao": "Representante do Brasil"
+        },
+        {
+          "evento": "Copa do Mundo de Roma (Street)",
+          "ano": 2026,
+          "colocacao": "Semifinalista"
+        }
+      ],
+      "fonteNome": "Esporte na Rede — CBSk Seleção 2025 (Paris 2024)",
+      "fonteUrl": "http://www.esportenarede.com.br/2025/04/cbsk-anuncia-primeira-relacao-de-nomes.html",
+      "fontesAdicionais": [
+        {
+          "fonteNome": "Skate Vale Brasil — semifinais Roma 2026",
+          "fonteUrl": "https://skatevalebrasil.com.br/selecao-brasileira-avanca-com-seis-skatistas-para-semifinais-do-street-na-copa-do-mundo-de-roma/"
+        },
+        {
+          "fonteNome": "Skate Vale Brasil — Roma 2026 (cidade/modalidade)",
+          "fonteUrl": "https://skatevalebrasil.com.br/copa-do-mundo-de-roma-comeca-nesta-quarta-10-com-transmissao-ao-vivo-do-park-feminino/"
+        }
+      ]
+    },
+    {
+      "nome": "Pâmela Rosa",
+      "slug": "pamela-rosa",
+      "modalidade": "Street",
+      "cidade": "São José dos Campos",
+      "uf": "SP",
+      "resultados": [
+        {
+          "evento": "Campeonato Mundial de Street — São Paulo",
+          "ano": 2019,
+          "colocacao": "1ª"
+        },
+        {
+          "evento": "STU National Florianópolis (Street)",
+          "ano": 2025,
+          "colocacao": "1ª"
+        },
+        {
+          "evento": "Jogos Olímpicos Paris 2024 (Street)",
+          "ano": 2024,
+          "colocacao": "Representante do Brasil"
+        }
+      ],
+      "fonteNome": "Surto Olímpico — STU National Florianópolis",
+      "fonteUrl": "https://surtoolimpico.com.br/arquivo-surto/com-show-de-luigi-cini-os-campeoes-do",
+      "fontesAdicionais": [
+        {
+          "fonteNome": "Campeonato Mundial de Skate — quadro de campeões (2019)",
+          "fonteUrl": "https://pt.wikipedia.org/wiki/Campeonato_Mundial_de_Skate"
+        },
+        {
+          "fonteNome": "Esporte na Rede — CBSk Seleção 2025 (Paris 2024)",
+          "fonteUrl": "http://www.esportenarede.com.br/2025/04/cbsk-anuncia-primeira-relacao-de-nomes.html"
+        },
+        {
+          "fonteNome": "Skate Vale Brasil — Roma 2026",
+          "fonteUrl": "https://skatevalebrasil.com.br/copa-do-mundo-de-roma-comeca-nesta-quarta-10-com-transmissao-ao-vivo-do-park-feminino/"
+        }
+      ]
+    },
+    {
+      "nome": "Duda Ribeiro",
+      "slug": "duda-ribeiro",
+      "modalidade": "Street",
+      "cidade": "Maricá",
+      "uf": "RJ",
+      "resultados": [
+        {
+          "evento": "STU National Curitiba (Street)",
+          "ano": 2025,
+          "colocacao": "1ª"
+        },
+        {
+          "evento": "Jogos Sul-Americanos Santa Fé (Street)",
+          "ano": 2026,
+          "colocacao": "1ª (ouro)"
+        },
+        {
+          "evento": "Jogos Olímpicos da Juventude Dakar (Street)",
+          "ano": 2026,
+          "colocacao": "2ª (prata)"
+        }
+      ],
+      "fonteNome": "COB — Duda Ribeiro em Dakar 2026",
+      "fonteUrl": "https://www.cob.org.br/comunicacao/noticias/da-pista-de-marica-ao-podio-em-dakar-duda-ribeiro-constroi-seu-caminho-no-cenario-internacional",
+      "fontesAdicionais": [
+        {
+          "fonteNome": "Prefeitura de Maricá — STU National Curitiba 2025",
+          "fonteUrl": "https://www.marica.rj.gov.br/noticia/skatista-duda-ribeiro-conquista-o-1o-lugar-no-stu-national-2025-etapa-curitiba/"
+        },
+        {
+          "fonteNome": "Skate Vale Brasil — Roma 2026",
+          "fonteUrl": "https://skatevalebrasil.com.br/copa-do-mundo-de-roma-comeca-nesta-quarta-10-com-transmissao-ao-vivo-do-park-feminino/"
+        }
+      ]
+    },
+    {
+      "nome": "Isabelly Ávila",
+      "slug": "isabelly-avila",
+      "modalidade": "Street",
+      "cidade": "Itapetininga",
+      "uf": "SP",
+      "resultados": [
+        {
+          "evento": "STU National Porto Alegre (Street)",
+          "ano": 2026,
+          "colocacao": "1ª"
+        },
+        {
+          "evento": "Copa do Mundo de Roma",
+          "ano": 2026,
+          "colocacao": "Representante do Brasil"
+        }
+      ],
+      "fonteNome": "Prefeitura de Porto Alegre — STU National 2026",
+      "fonteUrl": "https://prefeitura.poa.br/smel/noticias/stu-national-porto-alegre-consagra-campeoes-no-park-e-street",
+      "fontesAdicionais": [
+        {
+          "fonteNome": "Skate Vale Brasil — Roma 2026",
+          "fonteUrl": "https://skatevalebrasil.com.br/copa-do-mundo-de-roma-comeca-nesta-quarta-10-com-transmissao-ao-vivo-do-park-feminino/"
+        }
+      ]
+    },
+    {
+      "nome": "Maria Lúcia",
+      "slug": "maria-lucia",
+      "modalidade": "Street",
+      "cidade": "Canoas",
+      "uf": "RS",
+      "resultados": [
+        {
+          "evento": "Jogos Pan-Americanos Júnior Assunção (Street)",
+          "ano": 2025,
+          "colocacao": "1ª (ouro)"
+        },
+        {
+          "evento": "Circuito Banco do Brasil de Skate (Street) — título brasileiro/da temporada",
+          "ano": 2026,
+          "colocacao": "1ª"
+        },
+        {
+          "evento": "STU Pro Tour Porto Alegre (Street)",
+          "ano": 2025,
+          "colocacao": "3ª"
+        }
+      ],
+      "fonteNome": "World Skate — Pan-Americano Júnior 2025",
+      "fonteUrl": "https://www.skateboarding.worldskate.org/news/1773-junior-pan-american-games-skateboard-street-2025,-asuncion,-paraguay.html",
+      "fontesAdicionais": [
+        {
+          "fonteNome": "Diva Skateras — campeãs brasileiras 2026",
+          "fonteUrl": "https://divaskateras.com.br/blog/maria-lucia-fernanda-galdino-campeas-brasileiras-2026/10/11/2026/"
+        },
+        {
+          "fonteNome": "Prefeitura de Porto Alegre — STU Pro Tour 2025",
+          "fonteUrl": "https://prefeitura.poa.br/gp/noticias/campeoes-do-stu-pro-tour-recebem-premiacao-em-porto-alegre"
+        },
+        {
+          "fonteNome": "Skate Vale Brasil — Roma 2026",
+          "fonteUrl": "https://skatevalebrasil.com.br/copa-do-mundo-de-roma-comeca-nesta-quarta-10-com-transmissao-ao-vivo-do-park-feminino/"
+        }
+      ]
+    },
+    {
+      "nome": "Manuella Moretti",
+      "slug": "manuella-moretti",
+      "modalidade": "Street",
+      "cidade": "São Paulo",
+      "uf": "SP",
+      "resultados": [
+        {
+          "evento": "Circuito Banco do Brasil de Skate — etapa Salvador (Street)",
+          "ano": 2026,
+          "colocacao": "1ª"
+        },
+        {
+          "evento": "Copa do Mundo de Roma",
+          "ano": 2026,
+          "colocacao": "Representante do Brasil"
+        }
+      ],
+      "fonteNome": "Diva Skateras — finais do Circuito Banco do Brasil 2026",
+      "fonteUrl": "https://divaskateras.com.br/blog/maria-lucia-fernanda-galdino-campeas-brasileiras-2026/10/11/2026/",
+      "fontesAdicionais": [
+        {
+          "fonteNome": "Skate Vale Brasil — Roma 2026",
+          "fonteUrl": "https://skatevalebrasil.com.br/copa-do-mundo-de-roma-comeca-nesta-quarta-10-com-transmissao-ao-vivo-do-park-feminino/"
+        }
+      ]
+    },
+    {
+      "nome": "Felipe Nunes",
+      "slug": "felipe-nunes",
+      "modalidade": "Paraskate Street",
+      "cidade": "Curitiba",
+      "uf": "PR",
+      "resultados": [
+        {
+          "evento": "STU Adaptive Skateboarding Global Cup — São Paulo (Street)",
+          "ano": 2026,
+          "colocacao": "1º"
+        },
+        {
+          "evento": "Circuito Transpetro STU Paraskate (Street) — título da temporada",
+          "ano": 2025,
+          "colocacao": "1º"
+        },
+        {
+          "evento": "Pro Tour STU Rio (Paraskate Street)",
+          "ano": 2026,
+          "colocacao": "1º"
+        }
+      ],
+      "fonteNome": "World Skate — STU Adaptive Global Cup Report (cidade/resultado)",
+      "fonteUrl": "https://www.skateboarding.worldskate.org/news/1818-stu-adaptive-skateboarding-global-cup-report.html",
+      "fontesAdicionais": [
+        {
+          "fonteNome": "Skate Vale Brasil — STU National Brasília (temporada 2025)",
+          "fonteUrl": "https://skatevalebrasil.com.br/categoria/stu-national-brasilia/"
+        },
+        {
+          "fonteNome": "Skate Vale Brasil — Pro Tour STU Rio Paraskate",
+          "fonteUrl": "https://skatevalebrasil.com.br/felipe-nunes-no-street-e-vini-sardi-no-park-sao-campeoes-do-paraskate-no-pro-tour-stu-rio/"
+        }
+      ]
+    },
+    {
+      "nome": "Vini Sardi",
+      "slug": "vini-sardi",
+      "modalidade": "Paraskate Park",
+      "resultados": [
+        {
+          "evento": "STU Adaptive Skateboarding Global Cup — São Paulo (Park)",
+          "ano": 2026,
+          "colocacao": "1º"
+        },
+        {
+          "evento": "STU Pro Tour Porto Alegre (Paraskate)",
+          "ano": 2025,
+          "colocacao": "1º"
+        },
+        {
+          "evento": "Pro Tour STU Rio (Paraskate Park)",
+          "ano": 2026,
+          "colocacao": "1º"
+        }
+      ],
+      "fonteNome": "World Skate — STU Adaptive Global Cup Report",
+      "fonteUrl": "https://www.skateboarding.worldskate.org/news/1818-stu-adaptive-skateboarding-global-cup-report.html",
+      "fontesAdicionais": [
+        {
+          "fonteNome": "Prefeitura de Porto Alegre — STU Pro Tour 2025",
+          "fonteUrl": "https://prefeitura.poa.br/gp/noticias/campeoes-do-stu-pro-tour-recebem-premiacao-em-porto-alegre"
+        },
+        {
+          "fonteNome": "Skate Vale Brasil — Pro Tour STU Rio Paraskate",
+          "fonteUrl": "https://skatevalebrasil.com.br/felipe-nunes-no-street-e-vini-sardi-no-park-sao-campeoes-do-paraskate-no-pro-tour-stu-rio/"
+        }
+      ]
+    },
+    {
+      "nome": "Ítalo Romano",
+      "slug": "italo-romano",
+      "modalidade": "Paraskate Park",
+      "cidade": "Curitiba",
+      "uf": "PR",
+      "resultados": [
+        {
+          "evento": "STU Adaptive Skateboarding Global Cup — São Paulo (Park)",
+          "ano": 2026,
+          "colocacao": "3º (bronze)"
+        },
+        {
+          "evento": "STU National Florianópolis (Paraskate Park)",
+          "ano": 2025,
+          "colocacao": "2º"
+        },
+        {
+          "evento": "Pro Tour STU Rio (Paraskate Park)",
+          "ano": 2026,
+          "colocacao": "2º"
+        }
+      ],
+      "fonteNome": "World Skate — STU Adaptive Global Cup Report (cidade/resultado)",
+      "fonteUrl": "https://www.skateboarding.worldskate.org/news/1818-stu-adaptive-skateboarding-global-cup-report.html",
+      "fontesAdicionais": [
+        {
+          "fonteNome": "Surto Olímpico — STU National Florianópolis",
+          "fonteUrl": "https://surtoolimpico.com.br/arquivo-surto/com-show-de-luigi-cini-os-campeoes-do"
+        },
+        {
+          "fonteNome": "Skate Vale Brasil — Pro Tour STU Rio Paraskate",
+          "fonteUrl": "https://skatevalebrasil.com.br/felipe-nunes-no-street-e-vini-sardi-no-park-sao-campeoes-do-paraskate-no-pro-tour-stu-rio/"
+        }
+      ]
+    },
+    {
+      "nome": "Murilo Medeiros",
+      "slug": "murilo-medeiros",
+      "modalidade": "Downhill Speed",
+      "resultados": [
+        {
+          "evento": "Campeonato Mundial de Downhill Speed",
+          "ano": 2024,
+          "colocacao": "4º"
+        },
+        {
+          "evento": "World Skate Games Assunção (Downhill Speed)",
+          "ano": 2026,
+          "colocacao": "Representante do Brasil"
+        }
+      ],
+      "fonteNome": "Surto Olímpico — Mundial de Assunção 2026 (Downhill)",
+      "fonteUrl": "https://www.surtoolimpico.com.br/artigo/tres-brasileiras-avancam-para-finais-do-vert-no-mundial-de-assuncao"
+    }
+  ]
+}
