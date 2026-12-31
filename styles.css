@@ -517,3 +517,9 @@ html[lang="pt-BR"] .aviso-idioma{display:none}
 .rodape::after{content:"Fotos do cabeçalho: Pablo Vaz/STU · Tiago Celestino (CC BY 2.0) · Lucas Lopes/Semel–Prefeitura de Goiânia · Manoel Barbosa/Secom–Prefeitura de Natal · Otávio Astor Vaz Costa, Anderson Bueno Pereira (CC BY-SA 4.0), Eugenio Hansen, Eduardo P (CC BY-SA 3.0) — Wikimedia Commons";
   display:block;max-width:72rem;margin:1.4rem auto 0;padding:0 1rem;
   font-size:.68rem;line-height:1.5;color:#93a3c4;text-align:center}
+
+/* Acessibilidade + SEO (31/12/2026) */
+.skip-link{position:absolute;left:-9999px;top:0;background:var(--yellow);color:#0f1e3f;font-weight:800;padding:.7rem 1.1rem;z-index:200;border-radius:0 0 10px 0}
+.skip-link:focus{left:0}
+img{max-width:100%;height:auto}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}

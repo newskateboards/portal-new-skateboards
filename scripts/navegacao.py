@@ -10,7 +10,7 @@ Home (app.js) espelha esta estrutura; não voltar para a lista longa.
 GRUPOS_ATIVOS = {
     "pistas": {"pistas"},
     "eventos": {"eventos", "resultados", "atletas", "rankings", "carreira", "organize"},
-    "aprenda": {"manobras", "guia-montar", "professores", "escolas", "historia", "modalidades", "glossario", "guia"},
+    "aprenda": {"manobras", "guia-montar", "professores", "escolas", "historia", "modalidades", "glossario", "guia", "guias-seo"},
     "lojas": {"lojas", "cupons", "anuncie", "midia-kit"},
 }
 
@@ -40,7 +40,7 @@ def menu_html(ativa=""):
 
     return "".join([
         simples("inicio", "Início", "/#inicio"),
-        simples("noticias", "Notícias", "/#noticias"),
+        simples("noticias", "Notícias", "/noticias/"),
         _grupo("pistas", "Pistas", [
             ("pistas", "Mapa das pistas", "/#pistas"),
             ("pistas-cidades", "Pistas por cidade", "/pistas/"),
@@ -62,7 +62,7 @@ def menu_html(ativa=""):
             ("escolas", "Escolas de skate", "/escolas-de-skate/"),
             ("historia", "História do skate", "/historia-do-skate/"),
             ("modalidades", "Modalidades", "/modalidades/"),
-            ("glossario", "Glossário", "/glossario/"),
+            ("glossario", "Glossário", "/glossario/"), ("guias-seo", "Skate para iniciantes", "/skate-para-iniciantes/"), ("guias-seo", "Melhores pistas do Brasil", "/melhores-pistas-de-skate-do-brasil/"), ("guias-seo", "Qual tamanho de skate", "/qual-tamanho-de-skate-escolher/"), ("guias-seo", "Proteção para skate", "/equipamentos-de-protecao-para-skate/"),
             ("guia", "Guia do Portal", "/#guia"),
         ], ativa),
         _grupo("lojas", "Lojas", [
@@ -79,7 +79,7 @@ def rodape_html():
     """Rodapé agrupado: nenhuma página importante some da navegação."""
     grupos = [
         ("Portal", [
-            ("Início", "/#inicio"), ("Notícias", "/#noticias"),
+            ("Início", "/#inicio"), ("Notícias", "/noticias/"),
             ("Vídeos", "/#videos"), ("Sobre", "/sobre/"),
             ("Contato", "/#contato"), ("Privacidade", "/privacidade/"),
             ("Termos de uso", "/termos/"),
@@ -88,7 +88,7 @@ def rodape_html():
             ("Mapa das pistas", "/#pistas"), ("Pistas por cidade", "/pistas/"),
             ("Onde andar por cidade", "/onde-andar-de-skate/"),
             ("Calendário e ao vivo", "/#eventos"), ("Resultados", "/resultados/"),
-            ("Manobras", "/manobras/"),
+            ("Manobras", "/manobras/"), ("Skate para iniciantes", "/skate-para-iniciantes/"), ("Melhores pistas do Brasil", "/melhores-pistas-de-skate-do-brasil/"), ("Quanto custa montar skate", "/quanto-custa-montar-um-skate/"),
             ("Como montar seu skate", "/guia-montar-skate/"),
             ("Professores e escolinhas", "/professores/"),
             ("Escolas de skate", "/escolas-de-skate/"),

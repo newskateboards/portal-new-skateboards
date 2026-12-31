@@ -361,6 +361,7 @@ def main():
 <p>{plural(len(lista), 'pista catalogada', 'pistas catalogadas')} em {esc(cidade)}{'' if cidade == nome_uf else ', ' + esc(nome_uf)}</p></div>
 <p>{esc(abertura)} Clica numa pista para ver endereço, mapa e como chegar. Conhece uma pista de {esc(cidade)} que não está aqui? <a href="/#pistas">Cadastra ela no mapa</a> e fortalece a cena local.</p>
 {bloco_resumo}{guia}
+<p class="resumo-cidade"><strong>Na cena de {esc(cidade)}/{uf}:</strong> <a href="/lojas/{uf_slug}/">lojas de skate em {esc(nome_uf)}</a> · <a href="/melhores-pistas/{uf_slug}/">melhores pistas de {esc(nome_uf)}</a> · <a href="/professores/">professores e escolinhas</a> · <a href="/skate-para-iniciantes/">skate para iniciantes</a>.</p>
 <div class="grade grade-3">{''.join(card(p) for p in lista)}</div>
 <h2>Perguntas frequentes sobre skate em {esc(cidade)}</h2>
 {''.join(f'<h3>{esc(q)}</h3><p>{esc(a)}</p>' for q, a in faq)}

@@ -55,6 +55,8 @@ def card(l):
 
 def main():
     lojas = json.loads((RAIZ / "data/lojas.json").read_text(encoding="utf-8"))
+    pistas = json.loads((RAIZ / "data/pistas.json").read_text(encoding="utf-8"))
+    cidades_com_pista = {(p["uf"], slug(p["city"])) for p in pistas}
     por_uf = defaultdict(lambda: defaultdict(list))
     online = []
     for l in lojas:
@@ -124,11 +126,16 @@ def main():
             schema = {"@context": "https://schema.org", "@graph": [mig_s,
                       {"@type": "ItemList", "name": f"Lojas de skate em {cidade}/{uf}",
                        "itemListElement": [{"@type": "ListItem", "position": i + 1,
-                                            "name": l["name"]}
+                                            "item": {"@type": "Store", "name": l["name"],
+                                                     "url": l.get("url") or BASE + "/lojas/",
+                                                     "address": {"@type": "PostalAddress",
+                                                                 "addressLocality": cidade,
+                                                                 "addressRegion": uf,
+                                                                 "addressCountry": "BR"}}}
                                            for i, l in enumerate(lista)]}]}
             corpo = f"""{mig}
 <section class="conteudo-hero"><h1>Lojas de skate em {esc(cidade)}/{uf}</h1>
-<p>Onde comprar skate em {esc(cidade)}: {len(lista)} loja(s) catalogada(s), com endereço e link oficial. Antes de fechar o carrinho, confere o <a href="/guia-montar-skate/">guia de montagem</a> e acha uma <a href="/pistas/{uf.lower()}/{slug(cidade)}/">pista em {esc(cidade)}</a> pra estrear.</p></section>
+<p>Onde comprar skate em {esc(cidade)}: {len(lista)} loja(s) catalogada(s), com endereço e link oficial. Antes de fechar o carrinho, confere o <a href="/guia-montar-skate/">guia de montagem</a> e acha uma {f'<a href="/pistas/{uf.lower()}/{slug(cidade)}/">pista em {esc(cidade)}</a>' if (uf, slug(cidade)) in cidades_com_pista else f'<a href="/pistas/{uf.lower()}/">pista em {esc(nome_uf)}</a>'} pra estrear.</p></section>
 <div class="grade grade-3">{''.join(card(l) for l in lista)}</div>
 <article class="conteudo-texto"><h2>Conhece outra loja em {esc(cidade)}?</h2>
 <p>Cadastra grátis pelo <a href="/#anuncie">Anuncie no Portal</a> — a gente revisa e publica aqui, do lado das outras.</p></article>"""

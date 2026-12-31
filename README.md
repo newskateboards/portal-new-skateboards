@@ -380,3 +380,25 @@ Regenerar: gerar-paginas-recursos.py + gerar-sitemap.py. Sitemap: 3.227 URLs.
 Descartado/proposta: app/check-in/desafios, classificados, curso próprio,
 revista, loja com estoque, cobertura internacional, podcast próprio,
 entrevistas (só com resposta real), avaliações da comunidade (moderação).
+
+SEO profundo (31/12/2026, Marcos: "varredura profunda, máximo de SEO"):
+- Notícias indexáveis: `scripts/gerar-paginas-noticias.py` gera /noticias/ +
+  /noticias/<slug>-<id>/ (NewsArticle, foto real c/ crédito, fonte,
+  relacionadas). Home linka direto pra página; rota hash antiga segue viva.
+  ROTINA HORÁRIA: depois de adicionar notícia, rodar também
+  `python3 scripts/gerar-paginas-noticias.py` antes do sitemap/push.
+- Guias perenes: `scripts/gerar-paginas-guias-seo.py` gera
+  /melhores-pistas-de-skate-do-brasil/ + /melhores-pistas/<uf>/ (27),
+  /skate-para-iniciantes/, /quanto-custa-montar-um-skate/,
+  /equipamentos-de-protecao-para-skate/, /qual-tamanho-de-skate-escolher/.
+- `scripts/otimizar-seo.py` (chamado pelo gerar-sitemap.py): manifest
+  (manifest.webmanifest + ícones 192/512/180), og:image absoluto+alt,
+  twitter title/desc/image, robots max-image-preview, dimensões reais em
+  toda <img> (anti-CLS), lazy/decoding, skip-link. Idempotente.
+- Sitemap virou índice: sitemap.xml → 8 sitemaps por seção com lastmod e
+  image:image (2.723 imagens); varre todas as páginas reais do repo.
+- Auditoria 31/12: 3.295 páginas, titles/descriptions 100% únicos,
+  canonical/OG/Twitter/manifest/schema/GA4/GSC em todas, 0 link interno
+  quebrado (41 corrigidos nas lojas sem pista na cidade), 0 órfã,
+  schema Store nas lojas, NewsArticle nas 35 matérias. Sem hreflang
+  (sem URL por idioma — hreflang falso prejudica, ver seção Idiomas).
