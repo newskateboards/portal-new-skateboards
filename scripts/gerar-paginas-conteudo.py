@@ -133,6 +133,10 @@ CATEGORIAS = [
      "Mini ramp, bowl e vert: coping, stalls, grabs e aéreos com progressão e capacete."),
     ("Street e obstáculos", "street-e-obstaculos",
      "Escada, gap, hubba, corrimão e parede: obstáculos reais, tamanho por tamanho."),
+    ("Freestyle e old school", "freestyle-e-old-school",
+     "Primo, casper, pogo e os clássicos dos anos 80: equilíbrio e criatividade no flat."),
+    ("Longboard e downhill", "longboard-e-downhill",
+     "Carving, dancing, slides e ladeira com técnica: frear bem antes de descer rápido."),
 ]
 
 
@@ -164,8 +168,8 @@ def gerar_manobras(manobras):
         secoes += "</div></section>"
     titulo = "Como fazer manobras de skate — tutoriais passo a passo | Portal New Skateboards"
     desc = (f"{total} tutoriais de manobras de skate passo a passo: flatground, flips, "
-            "grinds, slides, transição, bowl, escada e corrimão, do iniciante ao "
-            "avançado, com erros comuns e treino seguro.")
+            "grinds, slides, transição, bowl, escada, corrimão, freestyle e longboard, "
+            "do iniciante ao avançado, com erros comuns e treino seguro.")
     schema = {"@context": "https://schema.org", "@graph": [mig_s,
               {"@type": "ItemList", "name": "Tutoriais de manobras de skate",
                "numberOfItems": total,

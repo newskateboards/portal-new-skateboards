@@ -269,10 +269,11 @@ não hash). Strings traduzidas em `i18n.js` (ES/EN). Sitemap inclui `/sobre/`.
 Aprovado pelo Marcos ("consegue colocar tudo isso aí?"). Páginas estáticas
 geradas por `scripts/gerar-paginas-conteudo.py` a partir de JSON em `data/`:
 
-- `/manobras/` + `/manobras/<slug>/` — 78 tutoriais de `data/manobras.json`
-  (expandido 29/12/2026 a pedido do Marcos, "colocar todas que puder"),
-  organizados por categoria (Base e flatground 31, Grinds e slides 18,
-  Transição/bowl/vert 19, Street e obstáculos 10) e nível, com busca no
+- `/manobras/` + `/manobras/<slug>/` — 162 tutoriais de `data/manobras.json`
+  (78 em 29/12/2026; +84 em 31/12/2026 a pedido do Marcos, com 2 categorias
+  novas), organizados por categoria (Base e flatground 50, Grinds e slides 30,
+  Transição/bowl/vert 38, Street e obstáculos 22, Freestyle e old school 12,
+  Longboard e downhill 10) e nível, com busca no
   índice: pré-requisitos linkados, base, passo a passo, erros comuns, treino,
   segurança, FAQ, schema HowTo/FAQ. Texto próprio; sem vídeo de terceiro
   (só embed oficial se um dia entrar). Manobra nova = item no JSON com
@@ -364,4 +365,4 @@ contato de professor só comercial público. Páginas /lojas/ + /lojas/<uf>/ +
 busca/filtro UF; /professores/ agrupado por UF com fonte na ficha.
 Pesquisa bruta em ~/workspace/portal-lojas-prof-expansao/ (mesclar.py).
 Regenerar: gerar-paginas-lojas.py + gerar-paginas-conteudo.py + gerar-sitemap.py.
-Sitemap: 3.095 URLs.
+Sitemap: 3.179 URLs (31/12/2026, após tutoriais 78→162).
