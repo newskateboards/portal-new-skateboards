@@ -42,7 +42,7 @@ def cabecalho(titulo, descricao, canonical, schema, ativa=""):
 <link rel="icon" href="/assets/logo-new.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&amp;family=Archivo+Black&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=23">
+<link rel="stylesheet" href="/styles.css?v=26">
 <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
 <meta name="google-site-verification" content="09ca1oaDYEJrpvtFphW7DEXhVUInBxbfDHOAOJkxnKs">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-TZRVVEYLMP"></script>

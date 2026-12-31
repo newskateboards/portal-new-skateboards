@@ -318,3 +318,11 @@ só tem escopo `repo` — falta escopo `workflow` para publicar o arquivo do
 workflow. Após `gh auth refresh -s workflow` (código no navegador), commitar o
 workflow, mudar Pages build_type para `workflow` mantendo cname/https_enforced
 e acompanhar o run até success. Até lá, não disparar builds em rajada.
+
+Cabeçalho mosaico (31/12/2026, pedido do Marcos — "só faz se ficar bom"):
+banner de 8 fotos reais de pistas do acervo (`assets/cabecalho-mosaico.webp`,
+gerado por `scripts/gerar-mosaico-cabecalho.py`) sob véu azul translúcido da
+identidade, no cabeçalho global via `styles.css` (`.topo`), mantendo data,
+logo, AO VIVO, idiomas, redes e menu de 7 itens; nav segue sólida ao rolar.
+Crédito das fotos no rodapé (`.rodape::after`). QC com screenshot desktop +
+mobile antes do push.

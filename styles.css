@@ -494,3 +494,20 @@ html[lang="pt-BR"] .aviso-idioma{display:none}
 .rodape-nav{gap:.8rem}
 .rodape-grupo a{font-size:.92rem}
 @media(max-width:767px){.nav-pagina>.nav-cta,.nav.aberta .nav-cta{grid-column:1/-1}}
+
+/* ===== cabeçalho mosaico (Marcos, 31/12/2026) =====
+   Banner de fotos reais de pistas sob véu azul da identidade;
+   informações e menu intactos, nav segue sólida ao rolar.
+   Crédito das fotos no rodapé (.rodape::after). */
+.topo{position:relative;background:
+  linear-gradient(180deg,rgba(15,30,63,.8) 0%,rgba(15,30,63,.66) 55%,rgba(15,30,63,.86) 100%),
+  url("assets/cabecalho-mosaico.webp") center 42%/cover no-repeat,
+  var(--navy)}
+.topo .logo-brilho{border-radius:16px;box-shadow:0 10px 34px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.16)}
+.topo .logo-sub,.topo .topo-data{text-shadow:0 1px 8px rgba(0,0,0,.65)}
+.topo .social-topo a,.topo .idioma-btn,.topo .live-topo{background:rgba(15,30,63,.45);backdrop-filter:blur(3px)}
+.topo .idioma-btn.ativo{background:var(--yellow)}
+.topo .hamburguer{filter:drop-shadow(0 1px 4px rgba(0,0,0,.7))}
+.rodape::after{content:"Fotos do cabeçalho: Pablo Vaz/STU · Tiago Celestino (CC BY 2.0) · Lucas Lopes/Semel–Prefeitura de Goiânia · Manoel Barbosa/Secom–Prefeitura de Natal · Otávio Astor Vaz Costa, Anderson Bueno Pereira (CC BY-SA 4.0), Eugenio Hansen, Eduardo P (CC BY-SA 3.0) — Wikimedia Commons";
+  display:block;max-width:72rem;margin:1.4rem auto 0;padding:0 1rem;
+  font-size:.68rem;line-height:1.5;color:#93a3c4;text-align:center}
