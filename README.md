@@ -353,3 +353,15 @@ sourceName/sourceUrl gravados; 18 candidatas que eram a mesma pista física
 de entrada OSM genérica enriqueceram a existente (nome real + fonte) sem
 duplicar; 1 fora por entrega não confirmada (Picos/PI CEU). Total:
 **1.766 pistas / 791 cidades / 27 estados**.
+
+Lojas e profissionais (31/12/2026, Marcos: "varredura, máximo que encontrar"):
+lojas 11→648 (235 cidades/27 UFs + 36 online) e professores 0→217, em 3 levas
+de pesquisa em fontes públicas próprias (site oficial/Instagram público/
+prefeitura/imprensa), sem inventar e sem copiar base da Central do Skate
+(520 lojas/216 profissionais — passamos nos dois). Cada ficha tem sourceUrl;
+contato de professor só comercial público. Páginas /lojas/ + /lojas/<uf>/ +
+/lojas/<uf>/<cidade>/ por scripts/gerar-paginas-lojas.py; #lojas da home com
+busca/filtro UF; /professores/ agrupado por UF com fonte na ficha.
+Pesquisa bruta em ~/workspace/portal-lojas-prof-expansao/ (mesclar.py).
+Regenerar: gerar-paginas-lojas.py + gerar-paginas-conteudo.py + gerar-sitemap.py.
+Sitemap: 3.095 URLs.
