@@ -400,34 +400,44 @@ def gerar_resultados(resultados):
 def gerar_professores(professores):
     mig, mig_s = migalhas([("Início", "/"), ("Professores e escolinhas", None)])
     if professores:
-        cards = '<div class="grade grade-3">'
+        from collections import defaultdict
+        por_uf = defaultdict(list)
         for p in professores:
-            contato = ""
-            if p.get("contato"):
-                contato = f'<p class="btn-centro"><a class="btn" href="{esc(p["contato"])}" target="_blank" rel="noopener">Falar com o professor ›</a></p>'
-            cards += f"""<article class="card"><div class="card-corpo">
+            por_uf[p.get("uf") or "BR"].append(p)
+        cards = ""
+        for uf in sorted(por_uf):
+            lista = por_uf[uf]
+            cards += f'<h2 class="titulo-secao">Professores e escolinhas — {esc(uf)} ({len(lista)})</h2><div class="grade grade-3">'
+            for p in lista:
+                contato = ""
+                if p.get("contato"):
+                    contato = f'<p class="btn-centro"><a class="btn" href="{esc(p["contato"])}" target="_blank" rel="noopener">Falar com o professor ›</a></p>'
+                fonte = ""
+                if p.get("sourceUrl"):
+                    fonte = f'<p class="resumo"><a href="{esc(p["sourceUrl"])}" target="_blank" rel="noopener">Fonte da ficha</a></p>'
+                cards += f"""<article class="card"><div class="card-corpo">
 <span class="badge">Professor de skate</span>
 <h3>{esc(p['nome'])}</h3>
 <p class="cidade">📍 {esc(p.get('cidade',''))}{(' · ' + esc(p['uf'])) if p.get('uf') else ''}{(' — ' + esc(p['bairro'])) if p.get('bairro') else ''}</p>
 {f'<p class="resumo">{esc(p["descricao"])}</p>' if p.get('descricao') else ''}
-{f'<p class="resumo">Idades: {esc(p["idades"])}</p>' if p.get('idades') else ''}
-{f'<p class="resumo">Níveis: {esc(p["niveis"])}</p>' if p.get('niveis') else ''}
-{contato}</div></article>"""
-        cards += "</div>"
+{f'<p class="resumo">Idades e níveis: {esc(p["idades"])}</p>' if p.get('idades') else ''}
+{contato}{fonte}</div></article>"""
+            cards += "</div>"
     else:
         cards = """<div class="caixa-alerta"><strong>A seção acabou de abrir.</strong>
 Ainda não há professor cadastrado — e a gente não inventa cadastro. Se você dá aula de skate
 ou tem escolinha, cadastra grátis e seja o primeiro da sua cidade aqui.</div>"""
     titulo = "Professores e escolinhas de skate no Brasil | Portal New Skateboards"
-    desc = ("Encontre professor e escolinha de skate na sua cidade, ou cadastre suas aulas "
-            "gratuitamente no guia do Portal New Skateboards.")
+    desc = (f"{len(professores)} professores, escolas e projetos de skate catalogados no Brasil: "
+            "aulas para crianças e adultos, cidade por cidade, com contato público de cada um.")
     schema = {"@context": "https://schema.org", "@graph": [mig_s,
               {"@type": "ItemList", "name": "Professores e escolinhas de skate",
+               "numberOfItems": len(professores),
                "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": p["nome"]}
                                    for i, p in enumerate(professores)]}]}
     corpo = f"""{mig}
 <section class="conteudo-hero"><h1>Professores e escolinhas de skate</h1>
-<p>Aprender com quem sabe encurta o caminho — e evita a queda boba que desanima. Aqui ficam os professores e escolinhas cadastrados no Portal, cidade por cidade.</p></section>
+<p>{len(professores)} professores, escolas e projetos catalogados — só cadastro real, com fonte pública na ficha. Aprender com quem sabe encurta o caminho e evita a queda boba que desanima. Confirma horários e vagas no contato de cada um.</p></section>
 {cards}
 <article class="conteudo-texto">
 <h2>Você dá aula de skate?</h2>
@@ -436,7 +446,6 @@ ou tem escolinha, cadastra grátis e seja o primeiro da sua cidade aqui.</div>""
 <p>Começa pelos <a href="/manobras/">tutoriais de manobras</a> na ordem certa, monta o skate certo no <a href="/guia-montar-skate/">guia de montagem</a> e acha uma <a href="/pistas/">pista perto de você</a> pra treinar.</p>
 </article>"""
     gravar("/professores/", cabecalho(titulo, desc, BASE + "/professores/", schema, "professores") + corpo + rodape())
-
 
 def main():
     manobras = json.loads((RAIZ / "data/manobras.json").read_text(encoding="utf-8"))

@@ -72,7 +72,7 @@ function cardLoja(l){
   <h3 class="loja-nome"><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.name)}</a></h3><div class="accent" style="background:${esc(accent)}"></div>
   ${l.tagline?`<p class="tagline">“${esc(l.tagline)}”</p>`:''}${l.specialty?`<p class="resumo">${esc(l.specialty)}</p>`:''}
   ${l.base?`<p class="data">📍 ${esc(l.base)}</p>`:''}
-  <p class="btn-centro"><a class="btn" href="${esc(l.url)}" target="_blank" rel="noopener">🛍 Ir para a loja</a></p></div></article>`;
+  <p class="btn-centro"><a class="btn" href="${esc(l.url)}" target="_blank" rel="noopener">🛍 Ir para a loja</a>${l.instagram&&l.instagram!==l.url?` <a class="btn btn-outline" href="${esc(l.instagram)}" target="_blank" rel="noopener">Instagram</a>`:''}</p></div></article>`;
 }
 function cardAnuncio(l){
   const accent=!l.accent||l.accent.toLowerCase()==='#fff'||l.accent.toLowerCase()==='#ffffff'?'var(--navy)':l.accent;
@@ -239,9 +239,17 @@ async function paginaEventos(params){const d=await carregar();
  ${lista.length?listaEventos(lista):'<p class="centro">Nenhum evento confirmado nessa categoria por enquanto.</p>'}
  ${passados.length?`${titulo('Já rolou')}${listaEventos(passados.slice(0,6))}`:''}
  <div class="caixa-fonte centro"><h3>Organiza um campeonato ou encontro?</h3><p>Divulga seu evento no Portal e lota a pista.</p><a class="btn" href="#anuncie">Anunciar evento grátis</a></div>`}
-async function paginaLojas(){const d=await carregar();return `${titulo('Onde comprar skate','Lojas especializadas, com link direto para o site oficial de cada uma')}
-<div class="grade grade-3">${d.lojas.map(cardLoja).join('')}</div>
-<div class="caixa-fonte centro"><h3>Antes de comprar, monta certo</h3><p>Vê o guia de como montar seu skate antes de fechar o carrinho.</p><a class="btn" href="#guia">Ver o guia</a></div>`}
+async function paginaLojas(params){const d=await carregar();params=params||new URLSearchParams();
+ const q=params.get('q')||'',uf=params.get('uf')||'';
+ const filtradas=d.lojas.filter(l=>(!uf||l.uf===uf)&&(!q||norm([l.name,l.cidade,l.uf,l.base,l.specialty].join(' ')).includes(norm(q))));
+ const contagem=u=>d.lojas.filter(l=>l.uf===u).length;
+ return `${titulo('Onde comprar skate','Lojas de skate de todo o Brasil, cidade por cidade, com link direto para o site ou Instagram oficial de cada uma')}
+ <div class="chips"><a class="chip ${!uf?'ativa':''}" href="#lojas">Brasil todo</a>${UFS.filter(u=>contagem(u)).map(u=>`<a class="chip ${uf===u?'ativa':''}" href="#lojas?uf=${u}">${NOMES_UF[u]} <span class="uf">${u}</span></a>`).join('')}</div>
+ <form class="filtros" id="form-lojas"><input name="q" value="${esc(q)}" placeholder="Buscar por loja, cidade ou bairro" aria-label="Buscar loja">
+ <select name="uf" aria-label="Estado"><option value="">Todos os estados</option>${UFS.filter(u=>contagem(u)).map(u=>`<option value="${u}" ${uf===u?'selected':''}>${NOMES_UF[u]} (${u}) — ${contagem(u)}</option>`).join('')}</select></form>
+ <p class="centro contador">${filtradas.length} lojas de skate encontradas</p>
+ ${filtradas.length?`<div class="grade grade-3">${filtradas.map(cardLoja).join('')}</div>`:'<p class="centro">Nenhuma loja encontrada com esses filtros. Tenta outra cidade ou estado — ou cadastra a loja da sua cidade no Anuncie.</p>'}
+ <div class="caixa-fonte centro"><h3>Antes de comprar, monta certo</h3><p>Vê o guia de como montar seu skate antes de fechar o carrinho.</p><a class="btn" href="#guia">Ver o guia</a> <a class="btn btn-outline" href="/lojas/">Lojas por cidade ›</a></div>`}
 function paginaGuia(){
   const cards=[['1 · Shape — a alma do skate','É a tábua onde você pisa. Para street, os tamanhos mais usados vão de 8.0" a 8.5": shape menor gira mais fácil nas manobras técnicas; maior dá mais estabilidade para corrimão, gap e bowl. Maple canadense é o mais resistente e com melhor pop; marfim nacional é o custo-benefício de quem está começando. Criança e iniciante de pé pequeno: 7.5" a 7.75" facilita muito o aprendizado.'],
   ['2 · Truck — o eixo que vira','O truck precisa ter a mesma largura do shape: shape 8.0" pede truck 139mm (5.25"); 8.25" pede 144–149mm; 8.5" pede 149–159mm. Truck low deixa o skate mais perto do chão e o pop mais rápido; high dá espaço para roda maior sem travar (wheel bite). Não economize aqui: truck bom dura anos e atravessa vários shapes.'],
@@ -350,7 +358,7 @@ async function paginaAnuncie(){
   ${titulo('Por que vale a pena')}
   <div class="grade grade-2 anuncie-texto">${beneficios.map(b=>`<article class="card"><div class="card-corpo"><h3>${esc(b[0])}</h3><p class="resumo">${esc(b[1])}</p></div></article>`).join('')}</div>
   <section id="guia-anuncios">${titulo('Guia de anúncios','Negócios e projetos da cena já publicados no Portal — o seu pode ser o próximo')}
-  <div class="grade grade-3">${d.lojas.map(cardAnuncio).join('')}</div></section>
+  <div class="grade grade-3">${d.lojas.slice(0,6).map(cardAnuncio).join('')}</div></section>
   <article class="card" id="form-anuncio-card"><div class="card-corpo"><h3>Cadastre seu anúncio — grátis no lançamento</h3>
   <p class="resumo">Preenche aí: cai direto na nossa equipe, a gente revisa e publica no guia. Sem custo nesta fase e sem compromisso.</p>
   <form class="form" id="form-anuncio" action="https://formsubmit.co/2dcecad32812f257c5c5c2d5255005e1" method="POST">
@@ -425,7 +433,7 @@ async function render(){
   try{
     if(rota.startsWith('noticia/')){montarNav('noticias');app.innerHTML=await paginaMateria(rota.split('/')[1]);}
     else{
-      const pagina={inicio:paginaInicio,pistas:()=>paginaPistas(params),noticias:paginaNoticias,eventos:()=>paginaEventos(params),lojas:paginaLojas,guia:paginaGuia,videos:paginaVideos,envie:paginaEnvie,'envie-enviado':paginaEnvieEnviado,anuncie:paginaAnuncie,'anuncie-enviado':paginaAnuncieEnviado,contato:paginaContato}[rota]||paginaInicio;
+      const pagina={inicio:paginaInicio,pistas:()=>paginaPistas(params),noticias:paginaNoticias,eventos:()=>paginaEventos(params),lojas:()=>paginaLojas(params),guia:paginaGuia,videos:paginaVideos,envie:paginaEnvie,'envie-enviado':paginaEnvieEnviado,anuncie:paginaAnuncie,'anuncie-enviado':paginaAnuncieEnviado,contato:paginaContato}[rota]||paginaInicio;
       montarNav(rota==='envie-enviado'?'envie':rota==='anuncie-enviado'?'anuncie':ABAS.some(a=>a[0]===rota)?rota:'inicio');
       const seo=SEO[rota]||SEO.inicio; document.title=seo[0];
       document.querySelector('meta[name=description]').content=seo[1];
@@ -443,6 +451,10 @@ function ligarFormularios(){
   if(fp) fp.addEventListener('change',()=>{const f=new FormData(fp);const p=new URLSearchParams();
     ['q','uf','tipo'].forEach(k=>{if(f.get(k))p.set(k,f.get(k))});
     location.hash='#pistas'+(p.toString()?'?'+p:'');});
+  const fl=document.getElementById('form-lojas');
+  if(fl) fl.addEventListener('change',()=>{const f=new FormData(fl);const p=new URLSearchParams();
+    ['q','uf'].forEach(k=>{if(f.get(k))p.set(k,f.get(k))});
+    location.hash='#lojas'+(p.toString()?'?'+p:'');});
   const mais=document.getElementById('btn-mais-noticias');
   if(mais) mais.addEventListener('click',async()=>{noticiasVisiveis+=12;document.getElementById('app').innerHTML=await paginaNoticias();ligarFormularios();});
   const atu=document.getElementById('btn-atualizar');
