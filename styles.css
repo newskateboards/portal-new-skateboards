@@ -554,3 +554,21 @@ img{max-width:100%;height:auto}
   .nav.menu-recolhivel .nav-pagina{display:none}
   .nav.menu-recolhivel.aberta .nav-pagina{display:grid}
 }
+
+/* ===== cabeçalho preto + logo sem retângulo (Marcos, 01/01/2027) =====
+   Fundo preto no lugar do azul com opacidade; mosaico só como textura
+   bem sutil sob o preto. O retângulo atrás do logo vinha da sombra
+   borrada (drop-shadow) recortada pelo overflow:hidden do contêiner:
+   sem sombra e sem recorte, o logo transparente assenta direto. */
+.topo{background:#000}
+.topo::before{background:linear-gradient(180deg,rgba(0,0,0,.9) 0%,rgba(0,0,0,.84) 55%,rgba(0,0,0,.94) 100%),
+  url("assets/cabecalho-mosaico.webp") center 42%/cover no-repeat;
+  filter:blur(6px) saturate(.5)}
+.logo-brilho{overflow:visible}
+.topo .logo{filter:none;background:transparent}
+@media(hover:hover) and (pointer:fine){
+  .topo .logo-wrap:hover .logo{filter:brightness(1.07)}
+}
+.nav{background:#000;border-top:1px solid rgba(255,255,255,.14)}
+.topo .social-topo a,.topo .idioma-btn,.topo .live-topo{background:rgba(255,255,255,.08)}
+.topo .idioma-btn.ativo{background:var(--yellow)}
