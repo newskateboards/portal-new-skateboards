@@ -137,6 +137,12 @@ def main():
         gravar(url, cabecalho(f"{n['title']} | Portal New Skateboards", desc,
                               BASE + url, schema, "noticias") + corpo + rodape())
     print(f"noticias: índice + {len(noticias)} matérias indexáveis")
+    # Feed RSS acompanha as notícias (agregadores: Flipboard, MGN360).
+    _spec_feed = importlib.util.spec_from_file_location(
+        "feed", RAIZ / "scripts" / "gerar-feed.py")
+    _feed = importlib.util.module_from_spec(_spec_feed)
+    _spec_feed.loader.exec_module(_feed)
+    _feed.gerar()
 
 
 if __name__ == "__main__":

@@ -81,6 +81,10 @@ def otimizar(s):
         extras.append(f'<meta name="twitter:description" content="{desc}">')
     if 'name="twitter:image"' not in s:
         extras.append(f'<meta name="twitter:image" content="{og_img}">')
+    if 'application/rss+xml' not in s:
+        extras.append('<link rel="alternate" type="application/rss+xml" '
+                      'title="Portal New Skateboards — Notícias de skate" '
+                      f'href="{BASE}/feed.xml">')
     if 'rel="manifest"' not in s:
         extras.append('<link rel="manifest" href="/manifest.webmanifest">')
     if 'rel="apple-touch-icon"' not in s:

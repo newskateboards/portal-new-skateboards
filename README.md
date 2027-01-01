@@ -387,6 +387,15 @@ SEO profundo (31/12/2026, Marcos: "varredura profunda, máximo de SEO"):
   relacionadas). Home linka direto pra página; rota hash antiga segue viva.
   ROTINA HORÁRIA: depois de adicionar notícia, rodar também
   `python3 scripts/gerar-paginas-noticias.py` antes do sitemap/push.
+- Feed RSS (01/01/2027, divulgação em agregadores): `feed.xml` na raiz
+  (https://portalnewskate.com.br/feed.xml), gerado por
+  `scripts/gerar-feed.py` a partir de `data/noticias.json` — 50 notícias
+  mais recentes, título/link canônico/data de entrada/descrição 300+
+  caracteres/autor/categoria/imagem (media:content + enclosure) e corpo
+  completo. `gerar-paginas-noticias.py` chama o gerador do feed ao final,
+  então a rotina horária mantém o RSS atualizado sozinha. Link
+  `rel="alternate"` no head (index, template `cabecalho` e
+  `otimizar-seo.py`, que espalha pras demais páginas no próximo sitemap).
 - Guias perenes: `scripts/gerar-paginas-guias-seo.py` gera
   /melhores-pistas-de-skate-do-brasil/ + /melhores-pistas/<uf>/ (27),
   /skate-para-iniciantes/, /quanto-custa-montar-um-skate/,

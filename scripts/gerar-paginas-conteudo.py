@@ -31,6 +31,7 @@ def cabecalho(titulo, descricao, canonical, schema, ativa=""):
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#0f1e3f">
 <link rel="canonical" href="{esc(canonical)}">
+<link rel="alternate" type="application/rss+xml" title="Portal New Skateboards — Notícias de skate" href="{BASE}/feed.xml">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Portal New Skateboards">
