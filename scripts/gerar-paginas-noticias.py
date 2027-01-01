@@ -33,6 +33,36 @@ def slug(s):
     return re.sub(r"[^a-z0-9]+", "-", s).strip("-")[:80].strip("-") or "noticia"
 
 
+def sem_acento(s):
+    s = unicodedata.normalize("NFD", str(s or ""))
+    return "".join(c for c in s if not unicodedata.combining(c)).lower()
+
+
+def links_relacionados(n, cidades, atletas):
+    """Links internos reais: cidade citada -> pistas da cidade; atleta citado
+    -> perfil. Só entra o que a matéria cita de verdade (nome exato)."""
+    texto = sem_acento(" ".join(str(n.get(k, "")) for k in
+                                ("title", "summary", "body")))
+    achados = []
+    for nome, url in atletas:
+        if sem_acento(nome) in texto:
+            achados.append((f"perfil de {nome}", url))
+        if len(achados) >= 3:
+            break
+    locais = []
+    for nome, uf, url in cidades:
+        if len(nome) >= 5 and sem_acento(nome) in texto:
+            locais.append((f"pistas de skate em {nome}/{uf}", url))
+        if len(locais) >= 3:
+            break
+    itens = achados + locais
+    if not itens:
+        return ""
+    links = " · ".join(f'<a href="{esc(u)}">{esc(t)}</a>' for t, u in itens)
+    return (f'<article class="conteudo-texto"><h2>Relacionado no Portal</h2>'
+            f"<p>{links}</p></article>")
+
+
 def url_noticia(n):
     return f"/noticias/{slug(n['title'])}-{n['id']}/"
 
@@ -58,6 +88,29 @@ def main():
     noticias = json.loads((RAIZ / "data/noticias.json").read_text(encoding="utf-8"))
     noticias.sort(key=lambda n: (str(n.get("addedAt") or n.get("publishedAt") or ""),
                                  int(n.get("id") or 0)), reverse=True)
+    pistas = json.loads((RAIZ / "data/pistas.json").read_text(encoding="utf-8"))
+    cidades_vistas = {}
+    for p in pistas:
+        chave = (p.get("city", ""), p.get("uf", ""))
+        if chave[0] and chave[1] and chave not in cidades_vistas:
+            cidades_vistas[chave] = (f"/pistas/{chave[1].lower()}/"
+                                     f"{slug(chave[0])}/")
+    # Cidades maiores primeiro: nome genérico curto não rouba o link.
+    contagem = {}
+    for p in pistas:
+        contagem[(p.get("city", ""), p.get("uf", ""))] = \
+            contagem.get((p.get("city", ""), p.get("uf", "")), 0) + 1
+    cidades = sorted(((c, uf, u) for (c, uf), u in cidades_vistas.items()),
+                     key=lambda x: -contagem.get((x[0], x[1]), 0))
+    atletas = []
+    try:
+        dados_atletas = json.loads(
+            (RAIZ / "data/atletas.json").read_text(encoding="utf-8"))
+        atletas = [(a["nome"], f"/atletas/{a['slug']}/")
+                   for a in dados_atletas.get("atletas", [])
+                   if a.get("nome") and a.get("slug")]
+    except Exception:
+        atletas = []
     if (RAIZ / "noticias").exists():
         shutil.rmtree(RAIZ / "noticias")
 
@@ -132,6 +185,7 @@ def main():
 <section><h2 class="titulo-secao">Leia também</h2>
 <div class="grade grade-3">{''.join(card(x) for x in relacionadas)}</div></section>
 {nav}
+{links_relacionados(n, cidades, atletas)}
 <article class="conteudo-texto"><p>Ache uma <a href="/pistas/">pista de skate na sua cidade</a>, veja os <a href="/#eventos">próximos eventos</a> e aprenda uma manobra nova nos <a href="/manobras/">tutoriais do Portal</a>.</p></article>"""
         desc = (n.get("summary", "") or n["title"])[:300]
         gravar(url, cabecalho(f"{n['title']} | Portal New Skateboards", desc,
