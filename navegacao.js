@@ -16,8 +16,28 @@
     var btn = grupo.querySelector('.nav-grupo-btn');
     if (btn) btn.setAttribute('aria-expanded', 'true');
   }
+  /* Link "Ver tudo" no topo de cada submenu: um toque no item abre o
+     submenu; "Ver tudo" leva direto à página da seção. Injetado aqui
+     para valer em todas as páginas sem regenerar o site inteiro. */
+  var SECOES = {
+    pistas: ['Ver tudo em Pistas', '/pistas/'],
+    eventos: ['Ver tudo em Eventos', '/eventos/'],
+    aprenda: ['Ver tudo em Aprenda', '/manobras/'],
+    lojas: ['Ver tudo em Lojas', '/lojas/']
+  };
+  function verTudo(grupo) {
+    var sub = grupo.querySelector('.nav-sub');
+    var secao = SECOES[grupo.dataset.navGrupo];
+    if (!sub || !secao || sub.querySelector('.nav-ver-tudo')) return;
+    var a = document.createElement('a');
+    a.className = 'nav-ver-tudo';
+    a.href = secao[1];
+    a.textContent = secao[0] + ' →';
+    sub.insertBefore(a, sub.firstChild);
+  }
   function ligar() {
     grupos().forEach(function (grupo) {
+      verTudo(grupo);
       if (grupo.dataset.navLigado) return;
       grupo.dataset.navLigado = '1';
       var btn = grupo.querySelector('.nav-grupo-btn');
@@ -32,7 +52,10 @@
       grupo.addEventListener('mouseleave', function () {
         if (window.matchMedia('(min-width: 768px)').matches) fechar(grupo);
       });
-      grupo.addEventListener('focusin', function () { abrir(grupo); });
+      /* Foco NÃO abre o submenu: no toque, o focusin disparava antes do
+         click, abria, e o click em seguida fechava — exigia 2 toques
+         (bug reportado pelo Marcos, 01/01/2027). Quem usa teclado abre
+         com Enter/Espaço no botão (dispara click), padrão de disclosure. */
       grupo.addEventListener('focusout', function (ev) {
         if (!grupo.contains(ev.relatedTarget)) fechar(grupo);
       });
