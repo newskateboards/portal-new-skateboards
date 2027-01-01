@@ -114,28 +114,56 @@ def main():
     if (RAIZ / "noticias").exists():
         shutil.rmtree(RAIZ / "noticias")
 
-    mig, mig_s = migalhas([("Início", "/"), ("Notícias de skate", None)])
+    # Paginação (fluidez 01/01/2027): 24 matérias por página em
+    # /noticias/ e /noticias/pagina/N/ — URL própria, canonical próprio e
+    # entrada automática no sitemap; nenhuma URL de matéria muda.
     cats = sorted({n.get("category", "") for n in noticias if n.get("category")})
-    schema = {"@context": "https://schema.org", "@graph": [mig_s,
-              {"@type": "CollectionPage", "name": "Notícias de skate",
-               "url": BASE + "/noticias/", "inLanguage": "pt-BR"},
-              {"@type": "ItemList", "name": "Notícias de skate do Portal New Skateboards",
-               "numberOfItems": len(noticias),
-               "itemListElement": [{"@type": "ListItem", "position": i + 1,
-                                    "name": n["title"], "url": BASE + url_noticia(n)}
-                                   for i, n in enumerate(noticias)]}]}
-    corpo = f"""{mig}
+    por_pagina = 24
+    total_paginas = max(1, -(-len(noticias) // por_pagina))
+
+    def url_pagina(p):
+        return "/noticias/" if p == 1 else f"/noticias/pagina/{p}/"
+
+    for pagina in range(1, total_paginas + 1):
+        fatia = noticias[(pagina - 1) * por_pagina:pagina * por_pagina]
+        mig, mig_s = migalhas([("Início", "/"), ("Notícias de skate", None)])
+        schema = {"@context": "https://schema.org", "@graph": [mig_s,
+                  {"@type": "CollectionPage", "name": "Notícias de skate",
+                   "url": BASE + url_pagina(pagina), "inLanguage": "pt-BR"},
+                  {"@type": "ItemList", "name": "Notícias de skate do Portal New Skateboards",
+                   "numberOfItems": len(fatia),
+                   "itemListElement": [{"@type": "ListItem",
+                                        "position": (pagina - 1) * por_pagina + i + 1,
+                                        "name": n["title"], "url": BASE + url_noticia(n)}
+                                       for i, n in enumerate(fatia)]}]}
+        nav_paginas = ""
+        if total_paginas > 1:
+            botoes = []
+            if pagina > 1:
+                botoes.append(f'<a class="btn btn-branco" href="{url_pagina(pagina - 1)}" rel="prev">‹ Mais novas</a>')
+            botoes.append(f'<span class="data">Página {pagina} de {total_paginas}</span>')
+            if pagina < total_paginas:
+                botoes.append(f'<a class="btn" href="{url_pagina(pagina + 1)}" rel="next">Matérias mais antigas ›</a>')
+            nav_paginas = f'<nav class="centro" aria-label="Páginas de notícias">{" ".join(botoes)}</nav>'
+        rotulo_pagina = f" Página {pagina} de {total_paginas}." if pagina > 1 else ""
+        corpo = f"""{mig}
 <section class="conteudo-hero"><h1>Notícias de skate</h1>
-<p>Skate brasileiro e mundial atualizado de hora em hora: campeonatos, pistas novas, atletas e cultura — só notícia de verdade, com foto real e fonte. {len(noticias)} matérias no arquivo, da mais nova pra mais antiga.</p></section>
+<p>Skate brasileiro e mundial atualizado de hora em hora: campeonatos, pistas novas, atletas e cultura — só notícia de verdade, com foto real e fonte. {len(noticias)} matérias no arquivo, da mais nova pra mais antiga.{rotulo_pagina}</p></section>
 <p>{' · '.join(esc(c) for c in cats)}</p>
-<div class="grade grade-3">{''.join(card(n) for n in noticias)}</div>
+<div class="grade grade-3">{''.join(card(n) for n in fatia)}</div>
+{nav_paginas}
 <article class="conteudo-texto"><h2>Continue no Portal</h2>
 <p>Veja os <a href="/resultados/">resultados de campeonatos</a>, o <a href="/#eventos">calendário de eventos e transmissões ao vivo</a>, os <a href="/atletas/">perfis dos atletas brasileiros</a> e ache uma <a href="/pistas/">pista de skate na sua cidade</a>.</p></article>"""
-    titulo = "Notícias de skate brasileiro e mundial | Portal New Skateboards"
-    desc = (f"Notícias de skate atualizadas de hora em hora: SLS, STU, CBSk, pistas novas e atletas. "
-            f"{len(noticias)} matérias com foto real, fonte e crédito.")
-    gravar("/noticias/", cabecalho(titulo, desc, BASE + "/noticias/", schema, "noticias")
-           + corpo + rodape())
+        titulo = "Notícias de skate brasileiro e mundial | Portal New Skateboards"
+        if pagina > 1:
+            titulo = f"Notícias de skate — página {pagina} | Portal New Skateboards"
+        desc = (f"Notícias de skate atualizadas de hora em hora: SLS, STU, CBSk, pistas novas e atletas. "
+                f"{len(noticias)} matérias com foto real, fonte e crédito.")
+        if pagina > 1:
+            desc += f" Página {pagina} de {total_paginas} do arquivo."
+        gravar(url_pagina(pagina),
+               cabecalho(titulo, desc, BASE + url_pagina(pagina), schema, "noticias")
+               + corpo + rodape())
 
     for i, n in enumerate(noticias):
         url = url_noticia(n)
@@ -197,6 +225,12 @@ def main():
     _feed = importlib.util.module_from_spec(_spec_feed)
     _spec_feed.loader.exec_module(_feed)
     _feed.gerar()
+    # Home leve acompanha as notícias (data/home.json, fluidez 01/01/2027).
+    _spec_home = importlib.util.spec_from_file_location(
+        "home", RAIZ / "scripts" / "gerar-home.py")
+    _home = importlib.util.module_from_spec(_spec_home)
+    _spec_home.loader.exec_module(_home)
+    _home.gerar()
 
 
 if __name__ == "__main__":

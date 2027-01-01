@@ -354,6 +354,8 @@ details{max-width:48rem;margin:.6rem auto}
 .live-linha .badge-live{font-size:.72rem;padding:.12rem .55rem}
 
 /* ===== seletor de idioma PT/ES/EN ===== */
+/* reserva o espaço do seletor antes do i18n preguiçoso montar (sem pulo) */
+.idiomas-slot{min-height:1.6rem;display:flex;align-items:center}
 .idiomas{display:flex;gap:.35rem;align-items:center}
 .idioma-btn{background:transparent;border:1px solid #ffffff55;color:#fff;border-radius:999px;
   padding:.32rem .62rem;font:inherit;font-size:.78rem;font-weight:800;cursor:pointer;line-height:1}

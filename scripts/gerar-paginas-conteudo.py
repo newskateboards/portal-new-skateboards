@@ -145,58 +145,127 @@ def gerar_manobras(manobras):
     por_slug = {m["slug"]: m for m in manobras}
     niveis = ["Iniciante", "Intermediário", "Avançado"]
     ordem_nivel = {n: i for i, n in enumerate(niveis)}
-    mig, mig_s = migalhas([("Início", "/"), ("Manobras", None)])
     total = len(manobras)
-    nav_cat = "".join(
-        f'<a class="btn btn-outline" href="#{ancora}">{esc(nome)} ({sum(1 for m in manobras if m.get("categoria") == nome)})</a> '
-        for nome, ancora, _ in CATEGORIAS)
-    secoes = ""
+    # Paginação (fluidez 01/01/2027): 36 tutoriais por página em /manobras/
+    # e /manobras/pagina/N/, na mesma ordem (categoria, nível). Âncoras de
+    # categoria continuam existindo na página onde a categoria começa; a
+    # busca baixa data/manobras.json só quando alguém digita nela.
+    ordenadas = []
     for nome_cat, ancora, desc_cat in CATEGORIAS:
         da_cat = sorted((m for m in manobras if m.get("categoria") == nome_cat),
                         key=lambda m: ordem_nivel.get(m.get("nivel"), 9))
-        if not da_cat:
-            continue
-        secoes += (f'<section class="secao-manobras" id="{ancora}"><h2>{esc(nome_cat)}</h2>'
-                   f'<p>{esc(desc_cat)}</p><div class="grade grade-3">')
-        for m in da_cat:
-            busca = f"{m['nome']} {m.get('nomeEn','')} {m['nivel']} {nome_cat}".lower()
-            secoes += f"""<article class="card card-manobra" data-busca="{esc(busca)}"><div class="card-corpo">
+        ordenadas += [(m, nome_cat, ancora, desc_cat) for m in da_cat]
+    por_pagina = 36
+    total_paginas = max(1, -(-len(ordenadas) // por_pagina))
+
+    def url_pagina(p):
+        return "/manobras/" if p == 1 else f"/manobras/pagina/{p}/"
+
+    inicio_categoria = {}
+    for idx, (_, nome_cat, ancora, _) in enumerate(ordenadas):
+        inicio_categoria.setdefault(nome_cat, (idx // por_pagina + 1, ancora))
+    nav_cat = "".join(
+        f'<a class="btn btn-outline" href="{url_pagina(inicio_categoria[nome][0])}#{ancora}">{esc(nome)} ({sum(1 for m in manobras if m.get("categoria") == nome)})</a> '
+        for nome, ancora, _ in CATEGORIAS if nome in inicio_categoria)
+
+    def card_manobra(m, nome_cat):
+        busca = f"{m['nome']} {m.get('nomeEn','')} {m['nivel']} {nome_cat}".lower()
+        return f"""<article class="card card-manobra" data-busca="{esc(busca)}"><div class="card-corpo">
 <span class="badge">{esc(m['nivel'])}</span>
 <h3><a href="/manobras/{esc(m['slug'])}/">Como fazer {esc(m['nome'])}</a></h3>
 <p class="resumo">{esc(m['resumo'])}</p>
 <p class="btn-centro"><a class="btn" href="/manobras/{esc(m['slug'])}/">Aprender {esc(m['nome'])} ›</a></p>
 </div></article>"""
-        secoes += "</div></section>"
-    titulo = "Como fazer manobras de skate — tutoriais passo a passo | Portal New Skateboards"
-    desc = (f"{total} tutoriais de manobras de skate passo a passo: flatground, flips, "
-            "grinds, slides, transição, bowl, escada, corrimão, freestyle e longboard, "
-            "do iniciante ao avançado, com erros comuns e treino seguro.")
-    schema = {"@context": "https://schema.org", "@graph": [mig_s,
-              {"@type": "ItemList", "name": "Tutoriais de manobras de skate",
-               "numberOfItems": total,
-               "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": m["nome"],
-                                    "url": f"{BASE}/manobras/{m['slug']}/"}
-                                   for i, m in enumerate(manobras)]}]}
-    corpo = f"""{mig}
+
+    for pagina in range(1, total_paginas + 1):
+        fatia = ordenadas[(pagina - 1) * por_pagina:pagina * por_pagina]
+        mig, mig_s = migalhas([("Início", "/"), ("Manobras", None)])
+        secoes = ""
+        cat_atual = None
+        for m, nome_cat, ancora, desc_cat in fatia:
+            if nome_cat != cat_atual:
+                if cat_atual is not None:
+                    secoes += "</div></section>"
+                primeira = inicio_categoria[nome_cat][0] == pagina
+                id_ancora = f' id="{ancora}"' if primeira else ""
+                rotulo = nome_cat if primeira else f"{nome_cat} (continuação)"
+                secoes += (f'<section class="secao-manobras"{id_ancora}><h2>{esc(rotulo)}</h2>'
+                           f'<p>{esc(desc_cat)}</p><div class="grade grade-3">')
+                cat_atual = nome_cat
+            secoes += card_manobra(m, nome_cat)
+        if cat_atual is not None:
+            secoes += "</div></section>"
+        titulo = "Como fazer manobras de skate — tutoriais passo a passo | Portal New Skateboards"
+        if pagina > 1:
+            titulo = f"Manobras de skate — página {pagina} | Portal New Skateboards"
+        desc = (f"{total} tutoriais de manobras de skate passo a passo: flatground, flips, "
+                "grinds, slides, transição, bowl, escada, corrimão, freestyle e longboard, "
+                "do iniciante ao avançado, com erros comuns e treino seguro.")
+        if pagina > 1:
+            desc += f" Página {pagina} de {total_paginas} do catálogo."
+        schema = {"@context": "https://schema.org", "@graph": [mig_s,
+                  {"@type": "ItemList", "name": "Tutoriais de manobras de skate",
+                   "numberOfItems": len(fatia),
+                   "itemListElement": [{"@type": "ListItem",
+                                        "position": (pagina - 1) * por_pagina + i + 1,
+                                        "name": m["nome"],
+                                        "url": f"{BASE}/manobras/{m['slug']}/"}
+                                       for i, (m, _, _, _) in enumerate(fatia)]}]}
+        nav_paginas = ""
+        if total_paginas > 1:
+            botoes = []
+            if pagina > 1:
+                botoes.append(f'<a class="btn btn-branco" href="{url_pagina(pagina - 1)}" rel="prev">‹ Página anterior</a>')
+            botoes.append(f'<span class="data">Página {pagina} de {total_paginas}</span>')
+            if pagina < total_paginas:
+                botoes.append(f'<a class="btn" href="{url_pagina(pagina + 1)}" rel="next">Mais manobras ›</a>')
+            nav_paginas = f'<nav class="centro" aria-label="Páginas de manobras">{" ".join(botoes)}</nav>'
+        corpo = f"""{mig}
 <section class="conteudo-hero"><h1>Como fazer manobras de skate</h1>
 <p>{total} tutoriais passo a passo, organizados por categoria e nível: do primeiro empurrão ao invert, com os erros que travam todo mundo e como treinar sem se machucar à toa.</p>
 <p>Regra da casa: manobra nova se aprende em progressão — parado, andando devagar, depois na velocidade. E capacete em transição não é vergonha, é inteligência.</p>
 <p style="margin:1rem 0"><input id="busca-manobra" type="search" placeholder="Buscar manobra: kickflip, grind, bowl…" aria-label="Buscar manobra" style="width:100%;max-width:34rem;padding:.85rem 1rem;border-radius:999px;border:3px solid var(--yellow);font:inherit;font-weight:700"></p>
 <p id="busca-resultado" aria-live="polite"></p>
 <p>{nav_cat}</p></section>
-{secoes}
+<div id="busca-grade" class="grade grade-3" hidden></div>
+<div id="listagem-manobras">{secoes}
+{nav_paginas}</div>
 <p id="busca-vazia" class="caixa-alerta" hidden>Nenhuma manobra com esse nome ainda. Tenta “ollie”, “grind” ou “air” — ou manda a sugestão pelo <a href="/#contato">contato</a>.</p>
 <script>
 (function(){{var campo=document.getElementById('busca-manobra');if(!campo)return;
-function norm(t){{return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}}
-campo.addEventListener('input',function(){{var q=norm(campo.value.trim());var vis=0;
-document.querySelectorAll('.card-manobra').forEach(function(c){{var ok=!q||norm(c.dataset.busca).indexOf(q)>-1;c.style.display=ok?'':'none';if(ok)vis++;}});
-document.querySelectorAll('.secao-manobras').forEach(function(sec){{var algum=[].some.call(sec.querySelectorAll('.card-manobra'),function(c){{return c.style.display!=='none';}});sec.style.display=algum?'':'none';}});
-document.getElementById('busca-vazia').hidden=vis>0;
-document.getElementById('busca-resultado').textContent=q?vis+' manobra(s) encontrada(s)':'';}});}})();
+var grade=document.getElementById('busca-grade'),listagem=document.getElementById('listagem-manobras'),dados=null,carregando=false;
+function norm(t){{return String(t||'').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'');}}
+function esc(t){{return String(t||'').replace(/[&<>"']/g,function(c){{return {{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}}[c];}});}}
+function mostrar(q){{
+  if(!q){{grade.hidden=true;grade.innerHTML='';listagem.hidden=false;
+    document.getElementById('busca-vazia').hidden=true;
+    document.getElementById('busca-resultado').textContent='';return;}}
+  var achadas=dados.filter(function(m){{return norm(m.nome+' '+(m.nomeEn||'')+' '+m.nivel+' '+m.categoria).indexOf(q)>-1;}});
+  grade.innerHTML=achadas.map(function(m){{return '<article class="card card-manobra"><div class="card-corpo">'
+    +'<span class="badge">'+esc(m.nivel)+'</span>'
+    +'<h3><a href="/manobras/'+esc(m.slug)+'/">Como fazer '+esc(m.nome)+'</a></h3>'
+    +'<p class="resumo">'+esc(m.resumo)+'</p>'
+    +'<p class="btn-centro"><a class="btn" href="/manobras/'+esc(m.slug)+'/">Aprender '+esc(m.nome)+' ›</a></p>'
+    +'</div></article>';}}).join('');
+  grade.hidden=false;listagem.hidden=true;
+  document.getElementById('busca-vazia').hidden=achadas.length>0;
+  document.getElementById('busca-resultado').textContent=achadas.length+' manobra(s) encontrada(s)';
+}}
+campo.addEventListener('input',function(){{var q=norm(campo.value.trim());
+  if(!q){{mostrar('');return;}}
+  if(dados){{mostrar(q);return;}}
+  if(carregando)return;carregando=true;
+  document.getElementById('busca-resultado').textContent='Buscando…';
+  fetch('/data/manobras.json').then(function(r){{return r.json();}}).then(function(d){{
+    dados=Array.isArray(d)?d:(d.manobras||[]);carregando=false;mostrar(norm(campo.value.trim()));
+  }}).catch(function(){{carregando=false;
+    document.getElementById('busca-resultado').textContent='Não consegui buscar agora. Tenta de novo.';}});
+}});}})();
 </script>
 {faixa_envie()}"""
-    gravar("/manobras/", cabecalho(titulo, desc, BASE + "/manobras/", schema, "manobras") + corpo + rodape())
+        gravar(url_pagina(pagina),
+               cabecalho(titulo, desc, BASE + url_pagina(pagina), schema, "manobras")
+               + corpo + rodape())
 
     ancora_cat = {nome: ancora for nome, ancora, _ in CATEGORIAS}
     for m in manobras:

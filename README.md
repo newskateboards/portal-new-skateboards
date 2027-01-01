@@ -396,6 +396,14 @@ SEO profundo (31/12/2026, Marcos: "varredura profunda, máximo de SEO"):
   então a rotina horária mantém o RSS atualizado sozinha. Link
   `rel="alternate"` no head (index, template `cabecalho` e
   `otimizar-seo.py`, que espalha pras demais páginas no próximo sitemap).
+- Fluidez (01/01/2027): a home baixa só `data/home.json` (gerado por
+  `scripts/gerar-home.py`, chamado no fim do gerar-paginas-noticias.py —
+  conferir que home.json entrou no commit da rotina) em vez das bases
+  completas; cada seção do app.js baixa só a sua base; i18n.js/live-topo
+  entram no tempo ocioso na home (ES/EN salvo carrega na hora).
+  Listagens paginadas: /noticias/ 24/página (+ /noticias/pagina/N/) e
+  /manobras/ 36/página (+ /manobras/pagina/N/), busca de manobra baixa
+  data/manobras.json só ao digitar. URLs de matéria/manobra intactas.
 - Guias perenes: `scripts/gerar-paginas-guias-seo.py` gera
   /melhores-pistas-de-skate-do-brasil/ + /melhores-pistas/<uf>/ (27),
   /skate-para-iniciantes/, /quanto-custa-montar-um-skate/,

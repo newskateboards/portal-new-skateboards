@@ -12,19 +12,24 @@ anuncie:['Anuncie no Portal | Cadastro gratuito — Portal New Skateboards','Loj
 contato:['Contato | Portal New Skateboards','Fale com a equipe do Portal New Skateboards e siga @newskateboards nas redes sociais.']};
 const UFS=['AC','AL','AP','AM','BA','CE','DF','ES','GO','MA','MT','MS','MG','PA','PB','PR','PE','PI','RJ','RN','RS','RO','RR','SC','SP','SE','TO'];
 const NOMES_UF={AC:'Acre',AL:'Alagoas',AP:'Amapá',AM:'Amazonas',BA:'Bahia',CE:'Ceará',DF:'Distrito Federal',ES:'Espírito Santo',GO:'Goiás',MA:'Maranhão',MT:'Mato Grosso',MS:'Mato Grosso do Sul',MG:'Minas Gerais',PA:'Pará',PB:'Paraíba',PR:'Paraná',PE:'Pernambuco',PI:'Piauí',RJ:'Rio de Janeiro',RN:'Rio Grande do Norte',RS:'Rio Grande do Sul',RO:'Rondônia',RR:'Roraima',SC:'Santa Catarina',SP:'São Paulo',SE:'Sergipe',TO:'Tocantins'};
-let DADOS=null, noticiasVisiveis=13;
+let DADOS={}, noticiasVisiveis=13;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-async function carregar(){
-  if(DADOS) return DADOS;
-  // notícias: no-cache revalida com o servidor (ETag) — navegador nunca mostra
-  // arquivo velho; as demais bases seguem no cache normal (performance).
-  const [noticias,pistas,lojas,eventos]=await Promise.all([
-    fetch('data/noticias.json',{cache:'no-cache'}).then(r=>r.json()),
-    ...['data/pistas.json','data/lojas.json','data/eventos.json'].map(u=>fetch(u).then(r=>r.json()))]);
-  // ordem = entrada no Portal (addedAt), não data da fonte (publishedAt)
-  noticias.sort((a,b)=>String(b.addedAt||b.publishedAt||'').localeCompare(String(a.addedAt||a.publishedAt||''))||b.id-a.id);
-  DADOS={noticias,pistas,lojas,eventos}; return DADOS;
+/* Fluidez (01/01/2027): cada página baixa só a base que usa. A home usa o
+   data/home.json leve (9 notícias, destaques, 4 lojas, próximos eventos);
+   pistas/lojas/notícias completas só entram quando a seção é aberta. */
+async function carregar(...nomes){
+  const faltam=nomes.filter(n=>!DADOS[n]);
+  await Promise.all(faltam.map(async nome=>{
+    // notícias/home: no-cache revalida com o servidor (ETag) — navegador
+    // nunca mostra arquivo velho; as demais bases seguem no cache normal.
+    const fresco=(nome==='noticias'||nome==='home')?{cache:'no-cache'}:undefined;
+    DADOS[nome]=await fetch(`data/${nome}.json`,fresco).then(r=>r.json());
+    if(nome==='noticias')
+      // ordem = entrada no Portal (addedAt), não data da fonte (publishedAt)
+      DADOS.noticias.sort((a,b)=>String(b.addedAt||b.publishedAt||'').localeCompare(String(a.addedAt||a.publishedAt||''))||b.id-a.id);
+  }));
+  return DADOS;
 }
 function titulo(t,sub){return `<div class="titulo-secao"><h2>${esc(t)}</h2><div class="regua"></div>${sub?`<p>${esc(sub)}</p>`:''}</div>`}
 // Notícia de portal usa FOTO REAL do assunto/local/modalidade (Marcos 30/12:
@@ -121,8 +126,8 @@ function linhaLive(e){const l=e.live;if(!l)return '';
 function listaEventos(eventos){return `<div class="lista">${eventos.map(e=>`<div class="lista-item"><span class="evento-data">📅 ${esc(dataEvento(e))}</span><div><strong>${e.slug?`<a href="/eventos/${esc(e.slug)}/">${esc(e.title)}</a>`:esc(e.title)}</strong> <span class="badge badge-evento">${esc(e.category||'Evento')}</span><div class="resumo">📍 ${esc(e.place)} · ${esc(e.city)}${e.uf?' · '+esc(e.uf):''}</div>${e.note?`<div class="resumo">${esc(e.note)}</div>`:''}${linhaLive(e)}${e.sourceUrl?`<div class="credito">Fonte: <a href="${esc(e.sourceUrl)}" target="_blank" rel="noopener">${esc(e.sourceName||'organização')}</a></div>`:''}</div></div>`).join('')}</div>`}
 
 async function paginaInicio(){
-  const d=await carregar();
-  const destaques=d.pistas.filter(p=>p.highlight).slice(0,6);
+  const d=(await carregar('home')).home;
+  const destaques=d.pistas;
   return `<section class="hero"><div class="hero-inner"><h1>Pistas de skate em todo o Brasil</h1>
   <p>Notícias de skate todo dia e 1.766 pistas catalogadas em 791 cidades dos 27 estados. Acha a pista da sua cidade e vai andar.</p>
   <form class="busca" id="form-busca"><input name="q" placeholder="O que você está procurando?" aria-label="Buscar pista">
@@ -152,7 +157,7 @@ async function paginaInicio(){
   <article class="card"><div class="card-corpo"><span class="badge">Aulas</span><h3><a href="/professores/">Professores e escolinhas</a></h3><p class="resumo">Aprende com quem sabe na sua cidade — ou cadastra suas aulas grátis.</p><p class="btn-centro"><a class="btn" href="/professores/">Ver professores ›</a></p></div></article>
   <article class="card"><div class="card-corpo"><span class="badge">Pódios</span><h3><a href="/resultados/">Resultados de campeonatos</a></h3><p class="resumo">Pódios confirmados de SLS, STU, Mundial e Tampa Pro, com fonte oficial.</p><p class="btn-centro"><a class="btn" href="/resultados/">Ver resultados ›</a></p></div></article>
   </div>
-  <section class="faixa"><img class="personagem-faixa" src="assets/personagem-videos.webp" alt="Juiz da New Skateboards espantado julgando uma queda">
+  <section class="faixa"><img class="personagem-faixa" loading="lazy" decoding="async" src="assets/personagem-videos.webp" alt="Juiz da New Skateboards espantado julgando uma queda">
   <div><h2>Vídeos de skate todo dia</h2><p>O juiz julga as quedas pela dor e as decisões mais questionáveis do skate, todos os dias nas redes da New.</p>
   <p class="faixa-botoes"><a class="btn btn-amarelo" href="#videos">▶ Assistir agora</a>
   <a class="btn btn-outline" href="#envie">🛹 Envie sua manobra</a>
@@ -162,7 +167,7 @@ async function paginaInicio(){
   <a class="btn btn-outline" href="https://www.youtube.com/@newskateboards" target="_blank" rel="noopener">YouTube</a></p></div></section>`;
 }
 async function paginaNoticias(){
-  const d=await carregar(); const visiveis=d.noticias.slice(0,noticiasVisiveis);
+  const d=await carregar('noticias'); const visiveis=d.noticias.slice(0,noticiasVisiveis);
   return `${titulo('Notícias de skate','Arquivo completo do Portal: as matérias novas entram no topo e as antigas continuam aqui')}
   <p class="aviso-idioma centro">As notícias são publicadas em português, a língua da cena brasileira. A interface do Portal está no seu idioma.</p>
   <p class="centro"><button class="btn" id="btn-atualizar">↻ Atualizar notícias</button> <span class="data">Atualizado de hora em hora · ${d.noticias.length} matérias no arquivo</span></p>
@@ -172,7 +177,7 @@ async function paginaNoticias(){
   :`<p class="centro data">Você viu o arquivo inteiro: ${d.noticias.length} matérias</p>`}`;
 }
 async function paginaMateria(id){
-  const d=await carregar(); const n=d.noticias.find(x=>x.id===Number(id));
+  const d=await carregar('noticias'); const n=d.noticias.find(x=>x.id===Number(id));
   if(!n) return `${titulo('Matéria não encontrada')}<p class="centro"><a class="btn" href="#noticias">Voltar para as notícias</a></p>`;
   document.title=n.title+' | Portal New Skateboards';
   const rel=d.noticias.filter(x=>x.id!==n.id).slice(0,3);
@@ -190,7 +195,7 @@ async function paginaMateria(id){
   ${titulo('Mais notícias de skate')}<div class="grade grade-3">${rel.map(x=>cardNoticia(x)).join('')}</div>`;
 }
 async function paginaPistas(params){
-  const d=await carregar();
+  const d=await carregar('pistas');
   const q=params.get('q')||'', uf=params.get('uf')||'', tipo=params.get('tipo')||'';
   const fotoPista=params.get('foto')==='1', nomeFoto=params.get('nome')||'', cidadeFoto=params.get('cidade')||'', ufFoto=params.get('ufpista')||'';
   const tipos=[...new Set(d.pistas.map(p=>p.type))].sort();
@@ -222,7 +227,7 @@ async function paginaPistas(params){
   <label class="check-autorizacao"><input type="checkbox" name="autorizacao_foto" value="Autorizo o Portal New Skateboards a publicar a foto enviada, com crédito ao meu nome/@" required> Autorizo o Portal a publicar a foto que eu enviar, com crédito ao meu nome/@. A foto é minha ou tenho direito de enviá-la. *</label>
   <button class="btn" type="submit">${fotoPista?'Enviar foto da pista':'Cadastrar pista'}</button><p id="cadastro-msg" role="status"></p></form></div></div></section>`;
 }
-async function paginaEventos(params){const d=await carregar();
+async function paginaEventos(params){const d=await carregar('eventos');
  const futuros=eventosFuturos(d.eventos),passados=eventosPassados(d.eventos);
  const cats=[...new Set(futuros.map(e=>e.category).filter(Boolean))];
  const cat=params&&params.get('cat')||'';
@@ -240,7 +245,7 @@ async function paginaEventos(params){const d=await carregar();
  ${lista.length?listaEventos(lista):'<p class="centro">Nenhum evento confirmado nessa categoria por enquanto.</p>'}
  ${passados.length?`${titulo('Já rolou')}${listaEventos(passados.slice(0,6))}`:''}
  <div class="caixa-fonte centro"><h3>Organiza um campeonato ou encontro?</h3><p>Divulga seu evento no Portal e lota a pista.</p><a class="btn" href="#anuncie">Anunciar evento grátis</a></div>`}
-async function paginaLojas(params){const d=await carregar();params=params||new URLSearchParams();
+async function paginaLojas(params){const d=await carregar('lojas');params=params||new URLSearchParams();
  const q=params.get('q')||'',uf=params.get('uf')||'';
  const filtradas=d.lojas.filter(l=>(!uf||l.uf===uf)&&(!q||norm([l.name,l.cidade,l.uf,l.base,l.specialty].join(' ')).includes(norm(q))));
  const contagem=u=>d.lojas.filter(l=>l.uf===u).length;
@@ -329,7 +334,7 @@ function paginaEnvieEnviado(){
   <p><a class="btn" href="#videos">Ver os vídeos da New</a> <a class="btn btn-branco" href="#envie">Enviar outro vídeo</a></p></div>`;
 }
 async function paginaAnuncie(){
-  const d=await carregar();
+  const d=await carregar('lojas');
   const quem=[['🛍️ Lojas de skate','Skateshop física ou online que quer ser achada por quem procura onde comprar skate na cidade.'],
   ['🛹 Pistas e skateparks','Pista pública, particular ou indoor: entra no guia e no mapa para a galera chegar até você.'],
   ['❤️ Projetos sociais','Escolinha, ONG e projeto que usa o skate para mudar a vida da molecada.'],
@@ -459,7 +464,7 @@ function ligarFormularios(){
   const mais=document.getElementById('btn-mais-noticias');
   if(mais) mais.addEventListener('click',async()=>{noticiasVisiveis+=12;document.getElementById('app').innerHTML=await paginaNoticias();ligarFormularios();});
   const atu=document.getElementById('btn-atualizar');
-  if(atu) atu.addEventListener('click',async()=>{atu.textContent='↻ Atualizando…';DADOS=null;document.getElementById('app').innerHTML=await paginaNoticias();ligarFormularios();});
+  if(atu) atu.addEventListener('click',async()=>{atu.textContent='↻ Atualizando…';delete DADOS.noticias;document.getElementById('app').innerHTML=await paginaNoticias();ligarFormularios();});
   const contato=document.getElementById('form-contato');
   if(contato) contato.addEventListener('submit',e=>{e.preventDefault();const f=new FormData(contato);
     const corpo=encodeURIComponent(`Nome: ${f.get('nome')}\nE-mail: ${f.get('email')}\n\n${f.get('mensagem')}`);
