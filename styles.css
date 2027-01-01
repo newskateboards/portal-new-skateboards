@@ -528,3 +528,29 @@ img{max-width:100%;height:auto}
 
 /* fotos de atletas (31/12/2026): rosto no enquadramento do card */
 .card .foto-atleta{object-position:center 22%}
+
+/* ===== polimento visual (01/01/2027): cabeçalho compacto no celular,
+   menu recolhido nas páginas internas, mosaico sem emendas, data pt-BR ===== */
+/* data: "Sexta-feira, 1 de janeiro de 2027" (só a 1ª letra maiúscula) */
+.topo-data{text-transform:none}
+.topo-data::first-letter{text-transform:uppercase}
+/* mosaico sob véu uniforme + leve desfoque: some a emenda entre fotos,
+   identidade e logo transparente intactos */
+.topo{isolation:isolate;background:var(--navy)}
+.topo::before{content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(180deg,rgba(15,30,63,.9) 0%,rgba(15,30,63,.84) 55%,rgba(15,30,63,.93) 100%),
+  url("assets/cabecalho-mosaico.webp") center 42%/cover no-repeat;
+  filter:blur(6px) saturate(.75);transform:scale(1.04)}
+@media(max-width:767px){
+  /* cabeçalho compacto: conteúdo aparece sem rolar meia tela */
+  .topo-inner{padding:.35rem 3rem .15rem}
+  .topo .logo{width:min(54vw,215px)}
+  .logo-sub{font-size:.54rem;letter-spacing:.15em;padding:.18rem 0 .3rem}
+  .topo-acoes-mobile,.topo-acoes-pagina{padding:.1rem 0 .4rem}
+  .idioma-btn,.live-topo{padding:.26rem .55rem;font-size:.72rem}
+  .nav-mobile{padding:.55rem 1rem}
+  /* páginas internas: menu atrás do hambúrguer (classe posta pelo
+     navegacao.js; sem JS o menu continua visível) */
+  .nav.menu-recolhivel .nav-pagina{display:none}
+  .nav.menu-recolhivel.aberta .nav-pagina{display:grid}
+}

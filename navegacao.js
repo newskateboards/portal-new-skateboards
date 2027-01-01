@@ -44,10 +44,40 @@
   document.addEventListener('click', function (ev) {
     if (!ev.target.closest('.nav-grupo')) grupos().forEach(fechar);
   });
+  /* Páginas internas: menu recolhido atrás do hambúrguer no celular,
+     igual à home. A classe menu-recolhivel só entra com JS rodando,
+     então sem JS o menu continua visível. */
+  function ligarMenuPagina() {
+    var nav = document.querySelector('.nav .nav-pagina');
+    if (!nav) return;
+    var barra = nav.closest('.nav');
+    if (!barra || barra.dataset.menuPaginaLigado) return;
+    barra.dataset.menuPaginaLigado = '1';
+    barra.classList.add('menu-recolhivel');
+    var btn = document.getElementById('btn-menu');
+    if (!btn) {
+      btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'hamburguer';
+      btn.id = 'btn-menu';
+      btn.setAttribute('aria-label', 'Abrir menu');
+      btn.setAttribute('aria-expanded', 'false');
+      btn.innerHTML = '<span class="barra amarela"></span>' +
+        '<span class="barra vermelha"></span><span class="barra azul"></span>';
+      var topo = document.querySelector('.topo-inner');
+      if (topo) topo.appendChild(btn);
+    }
+    btn.addEventListener('click', function () {
+      var aberta = barra.classList.toggle('aberta');
+      btn.setAttribute('aria-expanded', aberta ? 'true' : 'false');
+      btn.setAttribute('aria-label', aberta ? 'Fechar menu' : 'Abrir menu');
+    });
+  }
+  function ligarTudo() { ligar(); ligarMenuPagina(); }
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', ligar);
+    document.addEventListener('DOMContentLoaded', ligarTudo);
   } else {
-    ligar();
+    ligarTudo();
   }
   /* Home troca o menu a cada rota: observa e religa os grupos novos. */
   new MutationObserver(ligar).observe(document.documentElement, {
