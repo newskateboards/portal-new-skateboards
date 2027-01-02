@@ -606,3 +606,64 @@ img{max-width:100%;height:auto}
 /* links de texto pretos e sublinhados (não dependem de cor pra serem links) */
 .artigo a,.conteudo-texto a,.caixa-fonte a{color:#000;font-weight:700;text-decoration:underline;text-underline-offset:2px}
 ::selection{background:var(--yellow);color:#000}
+
+/* ===== cabeçalho + hero estilo diretório (Marcos, 02/01/2027) =====
+   Espírito do Central do Skate (cabeçalho limpo, hero com foto de fundo
+   e barra de busca de pistas em destaque), sem copiar arte/foto/texto:
+   identidade New — preto, logo real transparente, amarelo/vermelho.
+   Foto de fundo: pista real já existente no repo (assets/hero-skatepark.jpg). */
+/* cabeçalho limpo: preto sólido, sem textura de mosaico */
+.topo{background:#000}
+.topo::before{display:none}
+.topo-inner{padding:.45rem 1rem .2rem}
+.topo .logo{width:min(64vw,300px)}
+@media(max-width:767px){
+  .topo-inner{padding:.3rem 3rem .1rem}
+  .topo .logo{width:min(50vw,200px)}
+}
+.nav{background:#000}
+/* hero em largura total com foto real de pista ao fundo */
+.hero{margin:-1.5rem calc(50% - 50vw) 2rem;min-height:520px;height:auto;
+  display:flex;align-items:center;padding:3.2rem 1rem 3.6rem;border-bottom:8px solid var(--yellow);
+  background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.35) 45%,rgba(0,0,0,.78) 100%),
+  url('assets/hero-skatepark.jpg') center 62%/cover no-repeat}
+.hero-inner{width:100%;max-width:64rem;margin:0 auto;text-align:center}
+.hero h1{font-family:'Archivo Black',Archivo,sans-serif;text-transform:uppercase;
+  font-size:clamp(2rem,6vw,3.6rem);line-height:1.05;margin:0 0 .7rem;
+  text-shadow:0 3px 18px rgba(0,0,0,.65)}
+.hero p{font-weight:700;font-size:clamp(1rem,2.4vw,1.2rem);color:#fff;max-width:46rem;
+  margin:0 auto;text-shadow:0 2px 12px rgba(0,0,0,.7)}
+/* barra de busca em destaque: cartão branco arredondado, botão amarelo */
+.hero .busca{max-width:58rem;margin:1.8rem auto 0;background:#fff;border-radius:16px;
+  padding:.55rem;box-shadow:0 18px 44px rgba(0,0,0,.45);display:grid;gap:.55rem;text-align:left}
+.hero .busca input,.hero .busca select{border:0;border-radius:10px;height:52px;
+  background:#f2f2f2;padding:0 1rem;font-weight:600;color:#111;width:100%}
+.hero .busca input:focus,.hero .busca select:focus{outline:3px solid var(--yellow);outline-offset:0}
+.hero .busca .btn-pesquisar{background:var(--yellow);color:#000;font-weight:900;
+  border-radius:10px;height:52px;padding:0 1.8rem;font-size:1.02rem;white-space:nowrap}
+.hero .busca .btn-pesquisar:hover{filter:brightness(1.06)}
+@media(min-width:860px){
+  .hero .busca{grid-template-columns:1.5fr 1fr 1fr auto;border-radius:999px;padding:.45rem}
+  .hero .busca input,.hero .busca select{background:transparent;border-radius:999px}
+  .hero .busca select{border-left:1px solid #e3e3e3;border-radius:0}
+  .hero .busca .btn-pesquisar{border-radius:999px}
+}
+@media(max-width:767px){
+  .hero{margin:-1.5rem calc(50% - 50vw) 1.6rem;min-height:0;padding:2.4rem 1rem 2.6rem;
+    background-position:center 58%}
+  .hero .busca{margin-top:1.3rem}
+}
+
+/* páginas internas: cabeçalho enxuto no mesmo espírito (02/01/2027) —
+   barra preta limpa, logo menor, ações à direita; menu de um toque intacto */
+.topo-inner-pagina{grid-template-columns:1fr auto;align-items:center;padding:.4rem 1rem .25rem}
+.topo-inner-pagina .logo-wrap{justify-self:start;text-align:left}
+.topo-inner-pagina .logo{width:min(52vw,230px);margin:0}
+.topo-inner-pagina .logo-sub{font-size:.55rem;letter-spacing:.22em;padding:.15rem 0 .35rem}
+.topo-inner-pagina .topo-acoes-pagina{justify-self:end;padding:0}
+@media(max-width:767px){
+  .topo-inner-pagina{grid-template-columns:1fr;padding:.3rem 3rem .1rem}
+  .topo-inner-pagina .logo-wrap{justify-self:center;text-align:center}
+  .topo-inner-pagina .logo{width:min(46vw,185px);margin:0 auto}
+  .topo-inner-pagina .topo-acoes-pagina{justify-self:center;padding:.05rem 0 .35rem}
+}
