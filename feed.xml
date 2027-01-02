@@ -11,13 +11,35 @@
 <description>Notícias de skate brasileiro e mundial atualizadas de hora em hora: campeonatos, pistas novas, atletas e cultura — só notícia de verdade, com foto real, fonte e crédito.</description>
 <language>pt-BR</language>
 <copyright>© New Skateboards</copyright>
-<lastBuildDate>Sat, 02 Jan 2027 05:07:05 -0300</lastBuildDate>
+<lastBuildDate>Sat, 02 Jan 2027 06:05:47 -0300</lastBuildDate>
 <ttl>60</ttl>
 <image>
 <url>https://portalnewskate.com.br/assets/logo-new.jpg</url>
 <title>Portal New Skateboards — Notícias de skate</title>
 <link>https://portalnewskate.com.br/noticias/</link>
 </image>
+<item>
+<title>Kivu Riders fazem 1 ano: cerca de 40 jovens de Goma e Bukavu transformam skate em rede de apoio no Congo</title>
+<link>https://portalnewskate.com.br/noticias/kivu-riders-fazem-1-ano-cerca-de-40-jovens-de-goma-e-bukavu-transformam-skate-em-139/</link>
+<guid isPermaLink="true">https://portalnewskate.com.br/noticias/kivu-riders-fazem-1-ano-cerca-de-40-jovens-de-goma-e-bukavu-transformam-skate-em-139/</guid>
+<pubDate>Sat, 02 Jan 2027 06:05:47 -0300</pubDate>
+<dc:creator>Portal New Skateboards</dc:creator>
+<category>Cena</category>
+<description>Entre Goma e Bukavu, no leste da República Democrática do Congo, cerca de 40 skatistas e praticantes de patinete completam o primeiro ano dos Kivu Riders. O grupo nasceu em janeiro de 2026, dá aulas aos domingos de manhã e agora procura um lugar fixo para andar — de preferência, a primeira pista da região.</description>
+<media:content url="https://portalnewskate.com.br/assets/news/kivu-riders-goma.jpg" medium="image" type="image/jpeg"/>
+<media:thumbnail url="https://portalnewskate.com.br/assets/news/kivu-riders-goma.jpg"/>
+<enclosure url="https://portalnewskate.com.br/assets/news/kivu-riders-goma.jpg" length="130772" type="image/jpeg"/>
+<content:encoded><![CDATA[<p><img src="https://portalnewskate.com.br/assets/news/kivu-riders-goma.jpg" alt="Kivu Riders fazem 1 ano: cerca de 40 jovens de Goma e Bukavu transformam skate em rede de apoio no Congo"></p>
+<p><em>Os Kivu Riders reunidos com skates e patinetes (foto: RFI, via Shango)</em></p>
+<p><strong>Entre Goma e Bukavu, no leste da República Democrática do Congo, cerca de 40 skatistas e praticantes de patinete completam o primeiro ano dos Kivu Riders. O grupo nasceu em janeiro de 2026, dá aulas aos domingos de manhã e agora procura um lugar fixo para andar — de preferência, a primeira pista da região.</strong></p>
+<p>Numa região marcada pela guerra, um grupo de jovens encontrou no skate uma família nova. É assim que a RFI descreve os Kivu Riders, crew de cerca de 40 skatistas e praticantes de patinete espalhados entre Goma e Bukavu, no leste da República Democrática do Congo, que neste começo de janeiro completa um ano de existência.</p>
+<p>Um dos fundadores é Deogratias Mutaka, de 20 anos, que trabalha em bicos durante a semana e anda de skate pelas ruas de Goma no fim de semana. Ele começou aos 8 anos, sem saber direito como se fazia, numa cidade onde a cultura do skate quase não existe. Depois de pegar emprestado um penny de um amigo, passou semanas procurando um shape próprio nas lojinhas de Goma, até achar um por 30 dólares.</p>
+<p>Inspirado por nomes como Tony Hawk e Rodney Mullen, Deogratias foi treinando as manobras no asfalto da cidade. No caminho, conheceu Rodolphe Rouyer, francês de 30 anos que anda de patinete e trabalha numa ONG de preservação da vida selvagem na região. Em janeiro de 2026, os dois e outro amigo resolveram formalizar a brincadeira e criaram os Kivu Riders.</p>
+<p>Desde então, o grupo posta as sessões nas ruas de Goma e Bukavu, com o lago Kivu ao fundo, e reúne uma multidão curiosa a cada saída: vendedores, mototaxistas e moradores param para olhar e alguns pedem para tentar. As aulas acontecem aos domingos de manhã, e parte do material vem da Europa, doado por parceiros como a skate shop Véga, em Paris, que recebe equipamentos usados de quem quer ajudar.</p>
+<p>Mas o crew não é só manobra. Segundo Deogratias, a ideia é se ajudar: apoiar quem tem dificuldade para falar ou escrever em francês, visitar a família de quem está doente e criar uma rede de solidariedade entre jovens com histórias de vida muito diferentes, numa das regiões mais afetadas pela crise humanitária do país, como lembra o escritório da ONU para assuntos humanitários.</p>
+<p>O próximo passo é virar clube oficial, com responsabilidades divididas, como um time de futebol ou basquete. Enquanto esperam uma nova remessa de material, os Kivu Riders procuram um ponto fixo para se reunir — um lugar que possa virar, quem sabe, o primeiro skatepark da região. Como resume Deogratias, andar de skate traz alegria e faz as pessoas se encontrarem.</p>
+<p>Fonte: <a href="https://www.shango.media/rfi-rdc-dans-les-kivu-une-nouvelle-forme-de-solidarite-sorganise-autour-du-skate-et-de-la-trottinette-12200544">RFI (via Shango)</a></p>]]></content:encoded>
+</item>
 <item>
 <title>Skate brasileiro fecha 2026 no top 5 mundial: Gui Khury em 3º no park, Rayssa nos dois rankings e Kalani Konig em 5º</title>
 <link>https://portalnewskate.com.br/noticias/skate-brasileiro-fecha-2026-no-top-5-mundial-gui-khury-em-3-no-park-rayssa-nos-d-138/</link>
@@ -1057,27 +1079,6 @@
 <p>A iniciativa prevê, no total, 40 complexos esportivos em diferentes regiões do Pará. Nesta primeira etapa, 20 municípios estão sendo contemplados, com investimentos superiores a R$ 40 milhões, segundo o governo estadual.</p>
 <p>Para a cena local, cada praça nova significa uma pista pública a mais perto de casa, principalmente fora da capital. É nesses espaços que muita gente dá as primeiras remadas e que novos talentos começam a aparecer.</p>
 <p>Fonte: <a href="https://thap.com.br/noticia/37714/governo-do-para-entrega-duas-novas-pracas-esportivas-nesta-terca-feira-29-em-garrafao-do-norte-e-outeiro">thap.com.br</a></p>]]></content:encoded>
-</item>
-<item>
-<title>SLS divulga as 10 menções honrosas do Trick of the Year 2026</title>
-<link>https://portalnewskate.com.br/noticias/sls-divulga-as-10-mencoes-honrosas-do-trick-of-the-year-2026-89/</link>
-<guid isPermaLink="true">https://portalnewskate.com.br/noticias/sls-divulga-as-10-mencoes-honrosas-do-trick-of-the-year-2026-89/</guid>
-<pubDate>Tue, 29 Dec 2026 19:05:48 -0300</pubDate>
-<dc:creator>Portal New Skateboards</dc:creator>
-<category>Cena</category>
-<description>A Street League Skateboarding anunciou os dez skatistas que receberam menção honrosa no Trick of the Year 2026. A lista reúne nomes como Jamie Foy, Mark Suciu e Diego Todd, enquanto o vencedor geral ainda será revelado. A Street League Skateboarding, a SLS, divulgou as dez menções honrosas do Trick of the Year 2026, a premiação que reconhece as manobras mais marcantes do ano no skate street. Na primeira metade da lista aparecem Danny Leon, June Saito, Jake Hayes, Jeremy Leabres e John Di Lorenzo. São cinco nomes de gerações e estilos diferentes, reunidos pelo impacto das manobras que…</description>
-<media:content url="https://portalnewskate.com.br/assets/news/noticia-89.jpg" medium="image" type="image/jpeg"/>
-<media:thumbnail url="https://portalnewskate.com.br/assets/news/noticia-89.jpg"/>
-<enclosure url="https://portalnewskate.com.br/assets/news/noticia-89.jpg" length="21534" type="image/jpeg"/>
-<content:encoded><![CDATA[<p><img src="https://portalnewskate.com.br/assets/news/noticia-89.jpg" alt="SLS divulga as 10 menções honrosas do Trick of the Year 2026"></p>
-<p><em>José Ángel Izquierdo (Jaicano)</em></p>
-<p><strong>A Street League Skateboarding anunciou os dez skatistas que receberam menção honrosa no Trick of the Year 2026. A lista reúne nomes como Jamie Foy, Mark Suciu e Diego Todd, enquanto o vencedor geral ainda será revelado.</strong></p>
-<p>A Street League Skateboarding, a SLS, divulgou as dez menções honrosas do Trick of the Year 2026, a premiação que reconhece as manobras mais marcantes do ano no skate street.</p>
-<p>Na primeira metade da lista aparecem Danny Leon, June Saito, Jake Hayes, Jeremy Leabres e John Di Lorenzo. São cinco nomes de gerações e estilos diferentes, reunidos pelo impacto das manobras que apresentaram ao longo da temporada.</p>
-<p>A segunda metade traz Tom Karangelov, Jamie Foy, Mark Suciu, Daiki Hoshino e Diego Todd. Com isso, a SLS fecha o grupo de dez skatistas homenageados nesta edição da premiação.</p>
-<p>O Trick of the Year 2026 é apresentado pela RAM, e o vencedor geral recebe uma Ram 1500 Big Horn. A liga informou que os próximos resultados da premiação ainda serão divulgados.</p>
-<p>A lista de menções honrosas mostra como a disputa pela manobra do ano ficou aberta em 2026, com espaço para nomes consagrados e para a nova geração. O Portal acompanha o anúncio do vencedor.</p>
-<p>Fonte: <a href="https://www.streetleague.com/post/2026-sls-trick-of-the-year-honorable-mentions">streetleague.com</a></p>]]></content:encoded>
 </item>
 </channel>
 </rss>
