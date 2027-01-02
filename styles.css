@@ -884,3 +884,20 @@ body.pagina-interna-bloco main>.migalhas{display:none}
     margin-left:auto;margin-right:auto}
   .atalhos{max-width:60rem;margin-left:auto;margin-right:auto}
 }
+
+/* ===== melhorias 02/01/2027: WhatsApp, avaliação, redes, cidade ===== */
+.btn-whats{background:#128c4a;color:#fff}.btn-whats:hover{background:#0e733d}
+.botoes-pista{flex-wrap:wrap}
+.avaliacao-pista{background:#111;color:#fff;border-radius:12px;padding:1.2rem;margin:1.5rem 0}
+.avaliacao-pista h2{color:#fff;margin-top:0}
+.avaliacao-pista .estrelas{display:flex;gap:.3rem;margin:.6rem 0}
+.avaliacao-pista .estrela{background:none;border:0;font-size:2rem;line-height:1;color:#555;cursor:pointer;padding:.1rem}
+.avaliacao-pista .estrela.ativa{color:#f5c400}
+.avaliacao-pista textarea,.avaliacao-pista input[type=text]{width:100%;box-sizing:border-box;border-radius:8px;border:1px solid #444;background:#1c1c1c;color:#fff;padding:.7rem;margin:.3rem 0 .8rem}
+.avaliacao-pista label{display:block;font-weight:700}
+.avaliacao-pista .nota-moderacao{color:#ccc;font-size:.92rem}
+.redes-ponte{margin:.8rem 0 0}
+.redes-ponte a{color:inherit;font-weight:800}
+.cidade-extra{background:#f4f4f4;border-radius:12px;padding:1rem 1.2rem;margin:1.2rem 0}
+.cidade-extra h2{margin-top:.2rem}
+.cidade-extra ul{margin:.4rem 0 1rem;padding-left:1.2rem}

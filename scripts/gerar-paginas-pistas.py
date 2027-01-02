@@ -124,7 +124,7 @@ def cabecalho(titulo, descricao, canonical, og_image, schema):
 <link rel="icon" href="/assets/logo-new.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&amp;family=Archivo+Black&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=44">
+<link rel="stylesheet" href="/styles.css?v=45">
 <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
 <meta name="google-site-verification" content="09ca1oaDYEJrpvtFphW7DEXhVUInBxbfDHOAOJkxnKs">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-TZRVVEYLMP"></script>
@@ -168,6 +168,7 @@ def rodape():
 <script src="/navegacao.js?v=9"></script>
 <script src="/live-topo.js?v=1"></script>
 <script src="/tempo.js?v=1"></script>
+<script src="/avaliacao.js?v=1" defer></script>
 </body>
 </html>
 """
@@ -203,11 +204,18 @@ def card(p):
 def faixa_chamada():
     return """<section class="faixa faixa-pista"><img src="/assets/personagem-envie.webp" alt="Juiz da New Skateboards convidando a enviar sua manobra" class="personagem-faixa">
 <div><h2>Andou nessa pista?</h2><p>Filma sua manobra ou sua queda e manda pra New: os melhores vídeos entram nas páginas da New Skateboards marcando você. E se você tem loja, projeto ou é professor de skate, cadastra grátis no guia do Portal.</p>
-<p class="faixa-botoes"><a class="btn btn-amarelo" href="/#envie">Envie sua manobra</a> <a class="btn btn-outline" href="/#anuncie">Anuncie grátis</a></p></div></section>"""
+<p class="faixa-botoes"><a class="btn btn-amarelo" href="/#envie">Envie sua manobra</a> <a class="btn btn-outline" href="/#anuncie">Anuncie grátis</a></p>
+<p class="redes-ponte">Segue a New todo dia: <a href="https://www.tiktok.com/@newskateboards" target="_blank" rel="noopener">TikTok</a> · <a href="https://facebook.com/newskateboards" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.youtube.com/@newskateboards" target="_blank" rel="noopener">YouTube</a> · <a href="https://www.instagram.com/newskateboards" target="_blank" rel="noopener">Instagram</a> — vídeos de skate todos os dias, e o Portal te mostra onde andar.</p></div></section>"""
 
 
 def main():
     pistas = json.loads((RAIZ / "data/pistas.json").read_text(encoding="utf-8"))
+    lojas = json.loads((RAIZ / "data/lojas.json").read_text(encoding="utf-8"))
+    professores = json.loads((RAIZ / "data/professores.json").read_text(encoding="utf-8"))
+    if isinstance(professores, dict): professores = professores.get("professores", [])
+    if isinstance(lojas, dict): lojas = lojas.get("lojas", [])
+    eventos = json.loads((RAIZ / "data/eventos.json").read_text(encoding="utf-8"))
+    if isinstance(eventos, dict): eventos = eventos.get("eventos", [])
     # URLs estáveis com desambiguação determinística
     cidades = {}
     for p in pistas:
@@ -357,11 +365,32 @@ def main():
         guia = (f'<p class="resumo-cidade"><strong>Guia da cidade:</strong> '
                 f'<a href="/onde-andar-de-skate/{uf_slug}/{cid_slug}/">onde andar de skate em {esc(cidade)} — ranking, bairros e rolê noturno</a>.</p>'
                 if len(lista) >= 3 or (cidade, uf) in capitais else "")
+        lojas_cidade = [l for l in lojas if l.get("cidade") == cidade and l.get("uf") == uf]
+        prof_cidade = [x for x in professores if x.get("cidade") == cidade and x.get("uf") == uf]
+        eventos_cidade = [e for e in eventos if e.get("city") == cidade and e.get("uf") == uf]
+        partes_extra = []
+        if lojas_cidade:
+            partes_extra.append("<h3>Lojas de skate em " + esc(cidade) + "</h3><ul>" + "".join(
+                f'<li><a href="/lojas/{uf_slug}/{cid_slug}/">{esc(l["name"])}</a>'
+                + (f' — {esc(l["endereco"])}' if l.get("endereco") else "") + "</li>"
+                for l in lojas_cidade[:12]) + "</ul>")
+        if prof_cidade:
+            partes_extra.append("<h3>Escolas e professores em " + esc(cidade) + "</h3><ul>" + "".join(
+                f'<li><a href="/professores/">{esc(x["nome"])}</a>'
+                + (f' — {esc(x["bairro"])}' if x.get("bairro") else "") + "</li>"
+                for x in prof_cidade[:12]) + "</ul>")
+        if eventos_cidade:
+            partes_extra.append("<h3>Eventos em " + esc(cidade) + "</h3><ul>" + "".join(
+                f'<li><a href="/eventos/{esc(e.get("slug",""))}/">{esc(e["title"])}</a>'
+                + (f' — {esc(e["place"])}' if e.get("place") else "") + "</li>"
+                for e in eventos_cidade[:12]) + "</ul>")
+        bloco_extra = ('<section class="cidade-extra"><h2>A cena do skate em ' + esc(cidade) + "</h2>"
+                       + "".join(partes_extra) + "</section>") if partes_extra else ""
         corpo = f"""{mig}
 <div class="titulo-secao"><h1>Pistas de skate em {esc(cidade)} ({uf})</h1><div class="regua"></div>
 <p>{plural(len(lista), 'pista catalogada', 'pistas catalogadas')} em {esc(cidade)}{'' if cidade == nome_uf else ', ' + esc(nome_uf)}</p></div>
 <p>{esc(abertura)} Clica numa pista para ver endereço, mapa e como chegar. Conhece uma pista de {esc(cidade)} que não está aqui? <a href="/#pistas">Cadastra ela no mapa</a> e fortalece a cena local.</p>
-{bloco_resumo}{guia}
+{bloco_resumo}{guia}{bloco_extra}
 <p class="resumo-cidade"><strong>Na cena de {esc(cidade)}/{uf}:</strong> <a href="/lojas/{uf_slug}/">lojas de skate em {esc(nome_uf)}</a> · <a href="/melhores-pistas/{uf_slug}/">melhores pistas de {esc(nome_uf)}</a> · <a href="/professores/">professores e escolinhas</a> · <a href="/skate-para-iniciantes/">skate para iniciantes</a>.</p>
 <div class="grade grade-3">{''.join(card(p) for p in lista)}</div>
 <h2>Perguntas frequentes sobre skate em {esc(cidade)}</h2>
@@ -391,7 +420,7 @@ def main():
                 cred = esc(p["photoCredit"])
                 if p.get("photoCreditUrl"):
                     cred = f'<a href="{esc(p["photoCreditUrl"])}" target="_blank" rel="noopener">{cred}</a>'
-                credito = f'<p class="credito">Foto: {cred}</p>'
+                credito = f'<p class="credito">Foto: {cred} · É sua foto e quer remoção? <a href="/#contato">Fala com a gente</a>.</p>'
             endereco_schema = {"@type": "PostalAddress", "addressLocality": cidade,
                                "addressRegion": uf, "addressCountry": "BR"}
             if p.get("address"):
@@ -563,6 +592,28 @@ def main():
             if p.get("lat") is not None and p.get("lon") is not None:
                 bloco_tempo = (f'<section class="tempo-pista" data-tempo-pista data-lat="{p["lat"]}" '
                                f'data-lon="{p["lon"]}" data-titulo="Tempo no rolê" hidden></section>')
+            whats_texto = quote_plus(f"Olha essa pista de skate: {nome} — {cidade}/{uf}. {BASE}{p['url']}")
+            bloco_avaliacao = f"""<section class="avaliacao-pista" data-avaliacao-pista>
+<h2>Avalie a {esc(nome)}</h2>
+<p>Já andou aqui? Dá sua nota e conta como é o rolê — piso, iluminação, movimento.</p>
+<div class="estrelas" role="group" aria-label="Nota de 1 a 5 estrelas">
+{''.join(f'<button type="button" class="estrela" data-nota="{n}" aria-label="{n} estrela{"s" if n>1 else ""}" aria-pressed="false">★</button>' for n in range(1,6))}
+</div>
+<p class="avaliacao-msg" role="status"></p>
+<form action="https://formsubmit.co/2dcecad32812f257c5c5c2d5255005e1" method="POST">
+<input type="hidden" name="_subject" value="[Portal] Avaliação de pista — {esc(nome)} ({esc(cidade)}/{uf})">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_next" value="{BASE}{p['url']}">
+<input type="text" name="_honey" class="campo-oculto" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+<input type="hidden" name="pista" value="{esc(nome)} — {esc(cidade)}/{uf}">
+<input type="hidden" name="url" value="{BASE}{p['url']}">
+<input type="hidden" name="nota" value="">
+<label>Seu nome ou @ (opcional)<input type="text" name="nome" maxlength="60" placeholder="Ex.: @seuinstagram"></label>
+<label>Seu comentário<textarea name="comentario" rows="3" maxlength="600" required placeholder="Como é andar nessa pista?"></textarea></label>
+<p class="nota-moderacao">Seu comentário passa por revisão da equipe antes de aparecer no Portal — nada é publicado automaticamente.</p>
+<button class="btn btn-amarelo" type="submit">Enviar avaliação</button>
+</form></section>"""
             corpo = f"""{mig}
 <article>
 <div class="titulo-secao"><h1>{esc(nome)}</h1><div class="regua"></div>
@@ -575,10 +626,12 @@ def main():
 <p class="botoes-pista botoes-pagina">
 <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query={consulta}">Abrir no mapa</a>
 <a class="btn btn-branco" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination={consulta}">Como chegar</a>
+<a class="btn btn-whats" target="_blank" rel="noopener" href="https://wa.me/?text={whats_texto}">Compartilhar no WhatsApp</a>
 </p>
 <div class="mapa-pista"><iframe title="Mapa: {esc(nome)}, {esc(cidade)}/{uf}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q={consulta}&amp;output=embed"></iframe></div>
 <p class="centro">Informação errada ou pista nova na cidade? <a href="/#pistas">Corrige ou cadastra pelo mapa de pistas</a>.</p>
 {bloco_tempo}
+{bloco_avaliacao}
 {bloco_faq}
 {credito_osm}
 </article>
