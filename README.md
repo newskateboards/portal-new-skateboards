@@ -11,7 +11,7 @@ e busca `#pistas?q=&uf=SP&tipo=Bowl`.
 ## Estrutura
 
 - `index.html` — SEO (title/description/OG/JSON-LD Organization+WebSite+FAQPage), conteúdo sem-JS
-- `styles.css` / `app.js` — visual navy `#0f1e3f`, amarelo `#f5c400`, Archivo/Archivo Black
+- `styles.css` / `app.js` — visual preto `#000`, amarelo `#f5c400`, Archivo/Archivo Black
 - `i18n.js` — seletor de idioma PT/ES/EN (ver seção abaixo)
 - `data/noticias.json` — arquivo de notícias (acumula, mais nova primeiro, antigas nunca apagadas)
 - `data/pistas.json` — 1.766 pistas / 791 cidades / 27 estados (31/12/2026)

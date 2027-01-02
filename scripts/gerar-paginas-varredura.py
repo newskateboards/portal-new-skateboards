@@ -47,11 +47,11 @@ def pagina(rel, titulo, desc, h1, intro, corpo, faq):
 
 FERRAMENTAS_JS = """
 <style>
-.ferr{background:#0f1e3f;color:#fff;border-radius:14px;padding:18px;margin:18px 0}
+.ferr{background:#000;color:#fff;border-radius:14px;padding:18px;margin:18px 0}
 .ferr h2{color:#f5c400;margin-top:0}
 .ferr label{display:block;margin:10px 0 4px;font-weight:700}
 .ferr select,.ferr input{width:100%;padding:12px;border-radius:10px;border:0;font-size:16px;box-sizing:border-box}
-.ferr .resultado{background:#fff;color:#0f1e3f;border-radius:10px;padding:14px;margin-top:14px;font-size:17px}
+.ferr .resultado{background:#fff;color:#000;border-radius:10px;padding:14px;margin-top:14px;font-size:17px}
 .ferr .resultado strong{color:#b8860b}
 .ferr .check{display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.08);border-radius:10px;padding:12px;margin:8px 0;cursor:pointer}
 .ferr .check input{width:22px;height:22px;flex:none}

@@ -2,7 +2,7 @@
 """Gera assets/logo-transparente.webp a partir do logo real do Marcos.
 
 O arquivo original (~/workspace/user/files/120091_1_xh07.png, JPEG 720x720)
-tem fundo azul-marinho sólido (#0f1e3f, o navy da identidade). Para o logo
+tem fundo azul-marinho sólido (#000, o navy da identidade). Para o logo
 assentar direto sobre o mosaico do cabeçalho, sem retângulo/placa, este
 script remove só o fundo:
 
