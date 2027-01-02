@@ -11,13 +11,35 @@
 <description>Notícias de skate brasileiro e mundial atualizadas de hora em hora: campeonatos, pistas novas, atletas e cultura — só notícia de verdade, com foto real, fonte e crédito.</description>
 <language>pt-BR</language>
 <copyright>© New Skateboards</copyright>
-<lastBuildDate>Fri, 01 Jan 2027 22:07:35 -0300</lastBuildDate>
+<lastBuildDate>Fri, 01 Jan 2027 23:06:36 -0300</lastBuildDate>
 <ttl>60</ttl>
 <image>
 <url>https://portalnewskate.com.br/assets/logo-new.jpg</url>
 <title>Portal New Skateboards — Notícias de skate</title>
 <link>https://portalnewskate.com.br/noticias/</link>
 </image>
+<item>
+<title>Robô humanoide aprende ollie, manual e kickflip sem enxergar o skate — e o vídeo é real</title>
+<link>https://portalnewskate.com.br/noticias/robo-humanoide-aprende-ollie-manual-e-kickflip-sem-enxergar-o-skate-e-o-video-e-132/</link>
+<guid isPermaLink="true">https://portalnewskate.com.br/noticias/robo-humanoide-aprende-ollie-manual-e-kickflip-sem-enxergar-o-skate-e-o-video-e-132/</guid>
+<pubDate>Fri, 01 Jan 2027 23:06:36 -0300</pubDate>
+<dc:creator>Portal New Skateboards</dc:creator>
+<category>Cena</category>
+<description>Pesquisadores do DFKI, na Alemanha, ensinaram um robô humanoide Unitree G1 a subir no skate, andar de manual, mandar ollie, shove-it e kickflip sem usar câmera nem sensor de toque. Ele sente onde o shape está só pelo movimento das próprias juntas — e a equipe faz questão de avisar: a filmagem é de verdade, não é vídeo gerado por IA.</description>
+<media:content url="https://portalnewskate.com.br/assets/news/robo-humanoide-skatista-cego-dfki.jpg" medium="image" type="image/jpeg"/>
+<media:thumbnail url="https://portalnewskate.com.br/assets/news/robo-humanoide-skatista-cego-dfki.jpg"/>
+<enclosure url="https://portalnewskate.com.br/assets/news/robo-humanoide-skatista-cego-dfki.jpg" length="212119" type="image/jpeg"/>
+<content:encoded><![CDATA[<p><img src="https://portalnewskate.com.br/assets/news/robo-humanoide-skatista-cego-dfki.jpg" alt="Robô humanoide aprende ollie, manual e kickflip sem enxergar o skate — e o vídeo é real"></p>
+<p><em>Frames do artigo 'The Blind Skateboarder' (DFKI/TU Darmstadt), via TechEBlog — o Unitree G1 executando o ollie (acima) e o manual (abaixo) só pelo contato dos pés com o shape</em></p>
+<p><strong>Pesquisadores do DFKI, na Alemanha, ensinaram um robô humanoide Unitree G1 a subir no skate, andar de manual, mandar ollie, shove-it e kickflip sem usar câmera nem sensor de toque. Ele sente onde o shape está só pelo movimento das próprias juntas — e a equipe faz questão de avisar: a filmagem é de verdade, não é vídeo gerado por IA.</strong></p>
+<p>Um robô de duas pernas subindo num skate, achando a base com os pés, equilibrando nas rodinhas de trás e ainda mandando ollie, shove-it e kickflip. Parece aqueles vídeos falsos que inundaram as redes em 2026, mas o projeto 'The Blind Skateboarder' (o skatista cego), do centro de pesquisa alemão DFKI, em Darmstadt, é real — e, segundo a equipe, é a primeira vez que um robô humanoide executa manobras de skate de verdade.</p>
+<p>O truque está justamente no que o robô não usa. Ele ignora a câmera da cabeça e não tem sensor de toque nem de força nos pés. Só usa o que qualquer robô comum já traz de fábrica: os sensores de ângulo das juntas e um sensor de equilíbrio. Quando o pé encosta no shape, a perna não chega exatamente onde o comando mandou — e é essa diferençazinha, somada em várias tentativas, que conta para o robô onde o skate está e para que lado ele está virado.</p>
+<p>Na prática, ele tateia igual a quem está aprendendo de olho fechado: dá dois ou três toquinhos com o pé, balança o shape para frente e para trás para sentir a direção das rodas e só então sobe com a base certa. O pesquisador Aditya Bhatt, que lidera o trabalho no departamento comandado pelo professor Jan Peters, considera esse ato de subir no skate a habilidade mais importante do projeto — mais até que as manobras — porque é ali que o robô prova que consegue 'enxergar' um objeto solto só pelo contato.</p>
+<p>Cada manobra foi treinada primeiro numa simulação de computador e depois passada para o robô de verdade, quase sem ajuste. Subir no shape, o manual e o shove-it levaram poucas horas de treino numa placa de vídeo comum; o kickflip, de oito a doze horas. As habilidades rodaram num Unitree G1 e numa variante dele, e um ex-integrante da equipe, hoje professor na Universidade Tongji, repetiu o feito em outro robô humanoide em Xangai. O filme do projeto foi gravado em novembro de 2026 na pista coberta do Rollbrett e.V., em Karlsruhe.</p>
+<p>Nem tudo está resolvido: o robô ainda não sabe fazer curva enquanto anda, e no kickflip ele até pega o shape de volta com os dois pés, mas não sai andando estável depois da aterrissagem — na simulação isso já funciona, no mundo real ainda é o problema em aberto. O trabalho saiu como pré-publicação científica, ganhou prêmio de melhor pôster na conferência IROS 2026 e ainda vai ser submetido a uma revista.</p>
+<p>E por que skate, entre tantas coisas? Para Bhatt, o shape é o objeto mais difícil de controlar que ainda dá para simular bem no computador — se o robô aprende a lidar com ele, aprende a lidar com gaveta, prateleira e qualquer lugar onde a câmera não enxerga. Quem ajudou a desenhar os movimentos foi João Carvalho, pesquisador do DFKI e skatista. Ou seja: por trás do primeiro robô que manda kickflip, tinha um skatista de verdade ensinando a base.</p>
+<p>Fonte: <a href="https://www.dfki.de/en/web/news/the-blind-skateboarder">DFKI (Centro Alemão de Pesquisa em Inteligência Artificial)</a></p>]]></content:encoded>
+</item>
 <item>
 <title>DIY World Tour começa no Brasil: Uspot recebe a abertura dia 23 e Entulho entra na rota dia 30</title>
 <link>https://portalnewskate.com.br/noticias/diy-world-tour-comeca-no-brasil-uspot-recebe-a-abertura-dia-23-e-entulho-entra-n-131/</link>
@@ -1054,27 +1076,6 @@
 <p>Nas outras categorias, os títulos da Iniciante ficaram com os catarinenses Maverick Gonçalves e Luiza Campos de Palma. Na Mirim, os campeões foram o paulista Pedro Betcher e a paranaense Betina Baroni Martins, que venceu competindo em casa.</p>
 <p>A programação na capital paranaense contou ainda com o Brasileiro Master, vencido por Cipriano Cesar, e com o Brasileiro de Paraskate, que teve Rogerio Bento como campeão no masculino e Jai Abrantes como representante no feminino. O conjunto de disputas mostrou a amplitude do park nacional, da base ao master, passando pelo paraskate.</p>
 <p>Fonte: <a href="https://skatevalebrasil.com.br/brasileiro-amador-de-park-define-campeoes-nacionais-com-100-skatistas-em-curitiba-pr/">skatevalebrasil.com.br</a></p>]]></content:encoded>
-</item>
-<item>
-<title>Marcos da Silva e Eloiza Alves lideram Brasileiro Amador de Street em Barueri</title>
-<link>https://portalnewskate.com.br/noticias/marcos-da-silva-e-eloiza-alves-lideram-brasileiro-amador-de-street-em-barueri-79/</link>
-<guid isPermaLink="true">https://portalnewskate.com.br/noticias/marcos-da-silva-e-eloiza-alves-lideram-brasileiro-amador-de-street-em-barueri-79/</guid>
-<pubDate>Fri, 18 Dec 2026 12:19:00 -0300</pubDate>
-<dc:creator>Portal New Skateboards</dc:creator>
-<category>Campeonato</category>
-<description>O Campeonato Brasileiro Amador de Street de 2026 reuniu mais de 160 skatistas no Parque da Juventude, em Barueri, e definiu os campeões das categorias Amador, Iniciante e Mirim. Marcos da Silva e Eloiza Alves, ambos de Florianópolis, ficaram com os títulos principais. Barueri foi o palco da decisão do Campeonato Brasileiro Amador de Street de 2026. Mais de 160 skatistas de várias regiões do país disputaram as finais no Parque da Juventude, em um domingo, dia 13, nas categorias Amador, Iniciante e Mirim, no masculino e no feminino. Na categoria Amador masculina, o título ficou com Marcos da…</description>
-<media:content url="https://portalnewskate.com.br/assets/news/noticia-79.jpg" medium="image" type="image/jpeg"/>
-<media:thumbnail url="https://portalnewskate.com.br/assets/news/noticia-79.jpg"/>
-<enclosure url="https://portalnewskate.com.br/assets/news/noticia-79.jpg" length="73486" type="image/jpeg"/>
-<content:encoded><![CDATA[<p><img src="https://portalnewskate.com.br/assets/news/noticia-79.jpg" alt="Marcos da Silva e Eloiza Alves lideram Brasileiro Amador de Street em Barueri"></p>
-<p><em>skatevalebrasil.com.br</em></p>
-<p><strong>O Campeonato Brasileiro Amador de Street de 2026 reuniu mais de 160 skatistas no Parque da Juventude, em Barueri, e definiu os campeões das categorias Amador, Iniciante e Mirim. Marcos da Silva e Eloiza Alves, ambos de Florianópolis, ficaram com os títulos principais.</strong></p>
-<p>Barueri foi o palco da decisão do Campeonato Brasileiro Amador de Street de 2026. Mais de 160 skatistas de várias regiões do país disputaram as finais no Parque da Juventude, em um domingo, dia 13, nas categorias Amador, Iniciante e Mirim, no masculino e no feminino.</p>
-<p>Na categoria Amador masculina, o título ficou com Marcos da Silva, de Florianópolis, que somou 144,19 pontos entre a melhor volta e a melhor manobra, com 71,16 na segunda apresentação e 73,03 na segunda manobra. Daniel Bastos, de Maricá, foi o segundo colocado, com 141,18, e Erus Peres, também de Florianópolis, completou o pódio com 141,01, em uma final decidida por margens pequenas.</p>
-<p>Entre as mulheres, Eloiza Alves, igualmente de Florianópolis, conquistou o título amador com 156,89 pontos, impulsionada por 73,14 na primeira volta e 83,75 na terceira manobra. Manuh Rezende, de Niterói, ficou em segundo lugar, com 152,68, e Carol Suzaki, de Indaiatuba, foi a terceira, com 132,43.</p>
-<p>Nas demais categorias, os títulos da Iniciante ficaram com o goiano Davi Martins e a paulista Maria Júlia Dobrstain. Na Mirim, venceram o paulista Miguel da Silva e a catarinense Paola Moreira, fechando a lista de campeões nacionais da temporada.</p>
-<p>A programação em Barueri incluiu ainda as disputas do Brasileiro Master e do Brasileiro de Paraskate Amador, ampliando o encontro para diferentes gerações e perfis de praticantes. Com campeões vindos de Santa Catarina, Goiás e São Paulo, o evento reforçou o alcance nacional da base do street brasileiro.</p>
-<p>Fonte: <a href="https://skatevalebrasil.com.br/brasileiro-amador-de-street-forma-podios-nacionais-com-mais-de-160-skatistas-em-barueri-sp/">skatevalebrasil.com.br</a></p>]]></content:encoded>
 </item>
 </channel>
 </rss>
