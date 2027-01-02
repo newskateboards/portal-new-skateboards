@@ -849,3 +849,18 @@ body.pagina-interna-bloco .busca-topo-pagina{margin-left:auto;margin-right:auto}
 body.pagina-interna-bloco .topo-acoes-linha{justify-content:center;
   padding-bottom:1.9rem}
 body.pagina-interna-bloco .busca-topo-pagina{width:calc(100% - 2.5rem)}
+
+/* ===== correção ao vivo do cabeçalho (Marcos, 02/01/2027) =====
+   A foto original tinha parede escura no topo e chão claro embaixo;
+   mesmo com véu uniforme, atrás do logo virava faixa preta/divisão.
+   O recorte v2 começa abaixo da parede: pernas+skate e chão aparecem
+   também atrás do logo, no mesmo tom do restante do bloco. */
+.topo{background:linear-gradient(rgba(0,0,0,.76),rgba(0,0,0,.76)),
+  url('assets/cabecalho-pernas-v2.jpg') 68% 42%/cover no-repeat}
+@media(max-width:767px){
+  .topo{background-position:center,72% 42%}
+}
+/* Internas: o título já está grande/centralizado no bloco do
+   cabeçalho; não repetir o H1/caixa logo abaixo (ex.: /pistas/). */
+body.pagina-interna-bloco main .titulo-secao{display:none}
+body.pagina-interna-bloco main>.migalhas{display:none}

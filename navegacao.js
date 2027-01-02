@@ -214,7 +214,13 @@
     var titulo = h1 ? h1.textContent.trim() :
       document.title.split('|')[0].trim();
     if (!titulo) return;
-    var caminho = ['Início', titulo];
+    var secoes = {noticias: 'Notícias de skate', pistas: 'Pistas de skate',
+      eventos: 'Eventos', lojas: 'Lojas de skate', manobras: 'Manobras',
+      escolas: 'Escolas de skate', professores: 'Professores',
+      atletas: 'Atletas', ferramentas: 'Ferramentas',
+      'plano-de-treino': 'Plano de treino', sobre: 'Sobre'};
+    var seg = location.pathname.split('/').filter(Boolean)[0] || '';
+    var caminho = ['Início', secoes[seg] || titulo];
     var mig = document.querySelector('.migalhas');
     if (mig) {
       var itens = Array.prototype.map.call(
