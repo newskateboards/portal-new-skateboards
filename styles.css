@@ -703,12 +703,12 @@ body.rota-inicio .topo-hero-texto{display:block}
 .busca-topo-pagina{margin:.7rem 1rem 1rem max(1rem,calc(50% - 35rem))}
 .busca-topo-pagina input{height:44px;font-size:.98rem}
 .topo .nav{background:#000}
-.atalhos{display:grid;grid-template-columns:repeat(4,1fr);gap:.7rem;margin:.2rem 0 1.8rem}
+.atalhos{display:grid;grid-template-columns:repeat(5,1fr);gap:.7rem;margin:.2rem 0 1.8rem}
 .atalho{background:#f4f4f4;border-radius:16px;padding:1.1rem .4rem .9rem;text-align:center;
   color:#111;font-weight:800;font-size:.92rem;display:grid;justify-items:center;gap:.55rem}
 .atalho svg{width:34px;height:34px;fill:#111}
 .atalho:hover{background:#ffe97a}
-@media(max-width:560px){.atalhos{gap:.45rem}.atalho{font-size:.8rem;padding:.85rem .2rem .7rem;border-radius:13px}.atalho svg{width:28px;height:28px}}
+@media(max-width:560px){.atalhos{gap:.45rem}.atalho{font-size:.72rem;padding:.85rem .1rem .7rem;border-radius:13px}.atalho svg{width:28px;height:28px}}
 @media(max-width:767px){
   .topo-inner-pagina{grid-template-columns:1fr;padding:.7rem 4.2rem .1rem 1rem}
   .topo-inner-pagina .logo-wrap{justify-self:start;text-align:left}

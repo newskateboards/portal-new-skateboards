@@ -133,6 +133,7 @@ async function paginaInicio(){
   <a class="atalho" href="/escolas-de-skate/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 1 8l11 5 9-4.1V15h2V8L12 3zM5 11.6V16c0 1.7 3.1 3 7 3s7-1.3 7-3v-4.4l-7 3.2-7-3.2z"/></svg><span>Escolas</span></a>
   <a class="atalho" href="#lojas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4L2 10h20L20 4zM4 12v8h16v-8a3.5 3.5 0 0 1-6 0 3.5 3.5 0 0 1-4 0 3.5 3.5 0 0 1-6 0zm4 6v-4h8v4H8z"/></svg><span>Lojas</span></a>
   <a class="atalho" href="/noticias/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zM8 18H5v-2h3v2zm0-4H5v-2h3v2zm0-4H5V8h3v2zm11 8h-8v-2h8v2zm0-4h-8v-2h8v2zm0-4h-8V8h8v2z"/></svg><span>Notícias</span></a>
+  <a class="atalho" href="/eventos/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3h-1V1h-2v2H8V1H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm0 16H5V9h14v10zM7 11h3v3H7v-3zm5 0h3v3h-3v-3z"/></svg><span>Eventos</span></a>
   </nav>
   ${faixaLive(d.eventos)}
   ${titulo('Notícias de skate','As matérias mais recentes do arquivo do Portal')}
