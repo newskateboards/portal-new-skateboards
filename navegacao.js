@@ -85,8 +85,8 @@
       btn.id = 'btn-menu';
       btn.setAttribute('aria-label', 'Abrir menu');
       btn.setAttribute('aria-expanded', 'false');
-      btn.innerHTML = '<span class="barra amarela"></span>' +
-        '<span class="barra vermelha"></span><span class="barra azul"></span>';
+      btn.innerHTML = '<span class="barra"></span>' +
+        '<span class="barra"></span><span class="barra"></span>';
       var topo = document.querySelector('.topo-inner');
       if (topo) topo.appendChild(btn);
     }

@@ -596,8 +596,12 @@ img{max-width:100%;height:auto}
    cores do logo real ficam. Cinzas neutros no lugar dos azulados claros
    para manter contraste e leitura. */
 :root{--navy:#000;--blue:#000;--bg:#f2f2f2;--dim:#4d4d4d;--border:#dedede}
-/* barra preta do hambúrguer visível sobre o cabeçalho preto */
-.hamburguer{background:rgba(255,255,255,.92);border-radius:8px}
+/* botão de menu do celular: discreto sobre o cabeçalho preto —
+   fundo transparente, borda sutil, três linhas brancas limpas,
+   área de toque confortável (Marcos, 02/01/2027) */
+.hamburguer{background:transparent;border:1px solid rgba(255,255,255,.28);border-radius:10px;width:44px;height:44px;padding:0;place-content:center;justify-items:center;gap:5px;-webkit-tap-highlight-color:transparent}
+.hamburguer .barra{background:#fff;width:22px;height:3px;border-radius:2px}
+.hamburguer:active{background:rgba(255,255,255,.1)}
 .hamburguer:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
 /* links de texto pretos e sublinhados (não dependem de cor pra serem links) */
 .artigo a,.conteudo-texto a,.caixa-fonte a{color:#000;font-weight:700;text-decoration:underline;text-underline-offset:2px}
