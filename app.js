@@ -451,9 +451,14 @@ async function render(){
 }
 function ligarFormularios(){
   const busca=document.getElementById('form-busca');
-  if(busca&&!busca.dataset.ligado){busca.dataset.ligado='1';busca.addEventListener('submit',e=>{e.preventDefault();const f=new FormData(busca);
-    const p=new URLSearchParams();['q','uf','tipo'].forEach(k=>{if(f.get(k))p.set(k,f.get(k))});
-    location.hash='#pistas'+(p.toString()?'?'+p:'');});}
+  if(busca&&!busca.dataset.ligado){busca.dataset.ligado='1';
+    const irBuscar=()=>{const f=new FormData(busca);
+      const p=new URLSearchParams();['q','uf','tipo'].forEach(k=>{if(f.get(k))p.set(k,f.get(k))});
+      location.hash='#pistas'+(p.toString()?'?'+p:'');};
+    busca.addEventListener('submit',e=>{e.preventDefault();irBuscar();});
+    const campo=busca.querySelector('input[name=q]');let timerBusca=null;
+    if(campo)campo.addEventListener('input',()=>{clearTimeout(timerBusca);
+      if(campo.value.trim().length>=3)timerBusca=setTimeout(irBuscar,900);});}
   const fp=document.getElementById('form-pistas');
   if(fp) fp.addEventListener('change',()=>{const f=new FormData(fp);const p=new URLSearchParams();
     ['q','uf','tipo'].forEach(k=>{if(f.get(k))p.set(k,f.get(k))});
@@ -504,6 +509,6 @@ function ligarFormularios(){
 document.getElementById('btn-menu').addEventListener('click',e=>{
   const nav=document.getElementById('nav');const aberta=nav.classList.toggle('aberta');
   e.currentTarget.setAttribute('aria-expanded',aberta);});
-document.getElementById('data-hoje').textContent=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const _dataHoje=document.getElementById('data-hoje');if(_dataHoje)_dataHoje.textContent=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 document.getElementById('ano').textContent=new Date().getFullYear();
 window.addEventListener('hashchange',render); render();

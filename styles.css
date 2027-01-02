@@ -745,3 +745,67 @@ body.rota-inicio .topo-hero-texto{display:block}
   .topo-inner-pagina .logo{width:min(38vw,135px)}
   .topo-inner-pagina .topo-acoes-pagina{padding:.5rem 0 0}
 }
+
+/* ===== cabeçalho igual à referência (Marcos, 02/01/2027) =====
+   Tudo junto, sem divisão: logo pequeno, hambúrguer, título, subtítulo
+   e busca no mesmo bloco sobre a foto discreta de pernas+skate.
+   Sem selos AO VIVO/idiomas no topo (foram pro rodapé), sem caixinha
+   no hambúrguer, sem botão amarelo na busca. O menu abre DENTRO/sobre
+   esse bloco, sem faixa separada — em qualquer tamanho de tela. */
+.topo{position:relative}
+.topo-inner,.topo-inner-pagina{grid-template-columns:1fr auto;align-items:start;
+  max-width:72rem;margin:0 auto;padding:1.1rem 1.25rem 0}
+.topo .logo,.topo-inner-pagina .logo{width:96px;height:auto;margin:0}
+.topo-data,.topo-lado,.social-topo,.topo-acoes,.topo-acoes-mobile,
+.topo-acoes-pagina,.logo-sub{display:none!important}
+.hamburguer{display:grid!important;position:absolute;top:.9rem;right:1.1rem;
+  background:transparent;border:0;border-radius:0;width:44px;height:44px;
+  padding:0;place-content:center;justify-items:center;gap:6px;z-index:40;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;filter:none}
+.hamburguer .barra{background:#fff;width:27px;height:3px;border-radius:2px}
+.hamburguer:active{background:transparent}
+.hamburguer:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.topo-hero{max-width:72rem;margin:0 auto;padding:3rem 1.25rem 3.6rem;text-align:left}
+body:not(.rota-inicio) .topo-hero{padding:1.2rem 1.25rem 1.6rem}
+.topo-hero-texto{display:none}
+body.rota-inicio .topo-hero-texto{display:block}
+.topo-hero h1{font-family:Archivo,sans-serif;font-weight:600;text-transform:uppercase;
+  letter-spacing:.015em;font-size:clamp(2rem,7.5vw,3.4rem);line-height:1.22;
+  margin:0 0 1rem;max-width:16ch;text-shadow:0 2px 14px rgba(0,0,0,.55)}
+.topo-hero p{font-weight:400;font-size:clamp(1.05rem,3vw,1.3rem);line-height:1.45;
+  color:#fff;max-width:30rem;margin:0 0 1.9rem;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.busca-topo{display:block;background:#fff;border-radius:8px;padding:0;gap:0;
+  max-width:44rem;box-shadow:0 14px 36px rgba(0,0,0,.4)}
+.busca-topo input{width:100%;height:64px;border:0;background:transparent;
+  padding:0 1.2rem;font-size:1.05rem;font-weight:400;color:#222;border-radius:8px}
+.busca-topo input::placeholder{color:#8a8a8a}
+.busca-topo input:focus{outline:3px solid var(--yellow);outline-offset:0}
+.btn-pesquisar-topo{display:none!important}
+.busca-topo-pagina{margin:1.1rem 1.25rem 1.7rem;max-width:44rem}
+@media(min-width:72rem){.busca-topo-pagina{margin-left:calc(50% - 34.75rem)}}
+.busca-topo-pagina input{height:56px;font-size:1rem}
+/* menu dentro/sobre o bloco do cabeçalho, sem faixa separada */
+.topo .nav{position:absolute;left:0;right:0;top:4.4rem;z-index:35;display:none;
+  background:rgba(0,0,0,.9);backdrop-filter:blur(8px);border:0;
+  padding:.6rem 1.25rem 1.3rem;max-height:calc(100dvh - 4.4rem);overflow:auto}
+.topo .nav.aberta{display:block}
+.topo .nav-mobile{display:none!important}
+.topo .nav-inner,.topo .nav-pagina{display:grid!important;grid-template-columns:1fr 1fr;
+  gap:.5rem;max-width:72rem;margin:0 auto;padding:0}
+@media(min-width:768px){.topo .nav-inner,.topo .nav-pagina{grid-template-columns:repeat(4,1fr)}}
+.topo .nav-item,.topo .nav-grupo-btn{background:rgba(255,255,255,.1);border-radius:6px;
+  min-height:48px;display:flex;align-items:center;justify-content:center;width:100%}
+.topo .nav-grupo{display:grid;grid-column:1/-1}
+@media(min-width:768px){.topo .nav-grupo{grid-column:auto}}
+.topo .nav-sub{position:static;transform:none;opacity:1;visibility:visible;
+  box-shadow:none;min-width:0;display:none;border-top:0;
+  background:rgba(255,255,255,.06);border-radius:0 0 6px 6px}
+.topo .nav-grupo.aberto .nav-sub{display:grid;transform:none}
+.topo .nav-grupo:hover .nav-sub,.topo .nav-grupo:focus-within .nav-sub{transform:none}
+.topo .nav-grupo:not(.aberto):hover .nav-sub,
+.topo .nav-grupo:not(.aberto):focus-within .nav-sub{display:none}
+.topo .nav-sub a{white-space:normal;text-align:left;padding:.65rem .8rem}
+/* AO VIVO + idiomas agora no rodapé */
+.rodape-acoes{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;
+  max-width:72rem;margin:1.2rem auto 0;padding:0 1rem}
+.rodape .idiomas-slot{display:flex}

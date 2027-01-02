@@ -107,17 +107,57 @@
     form.className = 'busca-topo busca-topo-pagina';
     form.setAttribute('role', 'search');
     form.setAttribute('aria-label', 'Buscar pistas de skate');
-    form.innerHTML = '<input name="q" placeholder="Digite sua cidade ou o nome da pista…" aria-label="Cidade ou pista">' +
-      '<button class="btn-pesquisar-topo" type="submit" aria-label="Pesquisar">🔍<span> Pesquisar</span></button>';
+    form.innerHTML = '<input name="q" placeholder="Digite sua cidade ou o nome da pista…" aria-label="Cidade ou pista">';
     var nav = topo.querySelector('.nav');
     if (nav) topo.insertBefore(form, nav); else topo.appendChild(form);
-    form.addEventListener('submit', function (ev) {
-      ev.preventDefault();
-      var q = form.querySelector('input[name=q]').value.trim();
+    var campo = form.querySelector('input[name=q]');
+    var timerBusca = null;
+    function irBuscar() {
+      var q = campo.value.trim();
       location.href = '/#pistas' + (q ? '?q=' + encodeURIComponent(q) : '');
+    }
+    form.addEventListener('submit', function (ev) { ev.preventDefault(); irBuscar(); });
+    campo.addEventListener('input', function () {
+      clearTimeout(timerBusca);
+      if (campo.value.trim().length >= 3) timerBusca = setTimeout(irBuscar, 900);
     });
   }
-  function ligarTudo() { ligar(); ligarMenuPagina(); ligarBuscaTopo(); }
+  /* AO VIVO e idiomas saíram do cabeçalho (referência do Marcos):
+   vivem no rodapé, injetados aqui para valer em todas as páginas. */
+  function ligarRodapeAcoes() {
+    var rodape = document.querySelector('footer.rodape');
+    if (!rodape || rodape.querySelector('.rodape-acoes')) return;
+    var div = document.createElement('div');
+    div.className = 'rodape-acoes';
+    div.innerHTML = '<div class="live-slot"></div>' +
+      '<div class="idiomas-slot idiomas-rodape"></div>';
+    rodape.appendChild(div);
+    var slot = div.querySelector('.idiomas-slot');
+    var atual = 'pt';
+    try {
+      atual = new URLSearchParams(location.search).get('lang') ||
+        localStorage.getItem('portal-lang') || 'pt';
+    } catch (e) {}
+    slot.dataset.montado = '1';
+    slot.classList.add('idiomas');
+    slot.setAttribute('role', 'group');
+    slot.setAttribute('aria-label', 'Idioma');
+    slot.innerHTML = [['pt','🇧🇷','PT','Português'],['es','🇪🇸','ES','Español'],
+      ['en','🇺🇸','EN','English']].map(function (i) {
+        return '<button type="button" class="idioma-btn' +
+          (i[0] === atual ? ' ativo' : '') + '" data-lang="' + i[0] +
+          '" aria-pressed="' + (i[0] === atual) + '" aria-label="' + i[3] +
+          '" title="' + i[3] + '"><span aria-hidden="true">' + i[1] +
+          '</span> ' + i[2] + '</button>';
+      }).join('');
+    slot.querySelectorAll('.idioma-btn').forEach(function (b) {
+      b.addEventListener('click', function () {
+        try { localStorage.setItem('portal-lang', b.dataset.lang); } catch (e) {}
+        location.reload();
+      });
+    });
+  }
+  function ligarTudo() { ligar(); ligarMenuPagina(); ligarBuscaTopo(); ligarRodapeAcoes(); }
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', ligarTudo);
   } else {
