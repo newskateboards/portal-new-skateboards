@@ -11,13 +11,34 @@
 <description>Notícias de skate brasileiro e mundial atualizadas de hora em hora: campeonatos, pistas novas, atletas e cultura — só notícia de verdade, com foto real, fonte e crédito.</description>
 <language>pt-BR</language>
 <copyright>© New Skateboards</copyright>
-<lastBuildDate>Sat, 02 Jan 2027 10:07:26 -0300</lastBuildDate>
+<lastBuildDate>Sat, 02 Jan 2027 11:08:04 -0300</lastBuildDate>
 <ttl>60</ttl>
 <image>
 <url>https://portalnewskate.com.br/assets/logo-new.jpg</url>
 <title>Portal New Skateboards — Notícias de skate</title>
 <link>https://portalnewskate.com.br/noticias/</link>
 </image>
+<item>
+<title>Torres prepara a pista da Praça Pinheiro Machado para o campeonato de janeiro e avança no projeto de uma pista nova</title>
+<link>https://portalnewskate.com.br/noticias/torres-prepara-a-pista-da-praca-pinheiro-machado-para-o-campeonato-de-janeiro-e-144/</link>
+<guid isPermaLink="true">https://portalnewskate.com.br/noticias/torres-prepara-a-pista-da-praca-pinheiro-machado-para-o-campeonato-de-janeiro-e-144/</guid>
+<pubDate>Sat, 02 Jan 2027 11:08:04 -0300</pubDate>
+<dc:creator>Portal New Skateboards</dc:creator>
+<category>Pistas</category>
+<description>A Prefeitura de Torres, no Litoral Norte gaúcho, confirmou melhorias imediatas na pista de skate atual para receber o Campeonato de Skate em janeiro de 2027, no auge da temporada de verão. Ao mesmo tempo, a cidade alinhou com a União Torrense de Skate as adequações do projeto de uma pista nova, pensada para receber grandes competições.</description>
+<media:content url="https://portalnewskate.com.br/assets/news/torres-praca-pinheiro-machado-campeonato-janeiro.jpg" medium="image" type="image/jpeg"/>
+<media:thumbnail url="https://portalnewskate.com.br/assets/news/torres-praca-pinheiro-machado-campeonato-janeiro.jpg"/>
+<enclosure url="https://portalnewskate.com.br/assets/news/torres-praca-pinheiro-machado-campeonato-janeiro.jpg" length="69428" type="image/jpeg"/>
+<content:encoded><![CDATA[<p><img src="https://portalnewskate.com.br/assets/news/torres-praca-pinheiro-machado-campeonato-janeiro.jpg" alt="Torres prepara a pista da Praça Pinheiro Machado para o campeonato de janeiro e avança no projeto de uma pista nova"></p>
+<p><em>Foto: Jornal do Mar (jornaldomar.com.br) — pista de skate da Praça Pinheiro Machado, em Torres (RS), de frente para o mar (foto de arquivo)</em></p>
+<p><strong>A Prefeitura de Torres, no Litoral Norte gaúcho, confirmou melhorias imediatas na pista de skate atual para receber o Campeonato de Skate em janeiro de 2027, no auge da temporada de verão. Ao mesmo tempo, a cidade alinhou com a União Torrense de Skate as adequações do projeto de uma pista nova, pensada para receber grandes competições.</strong></p>
+<p>Quem vai passar o verão em Torres, no Litoral Norte do Rio Grande do Sul, tem skate no calendário. A Prefeitura confirmou que a pista atual da cidade vai passar por manutenção e melhorias imediatas para receber o Campeonato de Skate previsto para janeiro de 2027, recebendo a comunidade local, veranistas e turistas durante toda a temporada.</p>
+<p>A decisão saiu de uma reunião realizada no dia 8 de dezembro na Prefeitura, com o secretário municipal da Cultura e do Esporte, Gilberto Thumé, o presidente da União Torrense de Skate (UTS), Pedro Santiago, e o servidor municipal e skatista Robson Silva. A presença da UTS na mesa é o ponto central: quem vive a pista no dia a dia participando do planejamento, e não só recebendo a obra pronta.</p>
+<p>A pista de hoje fica na Praça Pinheiro Machado, de frente para o mar, entre a Praia Grande e a Prainha, junto à Avenida Beira-Mar — um dos cartões-postais da cidade, com quadra de basquete ao lado. É esse espaço que será preparado para o campeonato de janeiro, enquanto o projeto maior segue em outra frente.</p>
+<p>Em paralelo, a reunião alinhou as atualizações e adequações técnicas do projeto de uma pista nova para Torres. A proposta da Prefeitura é construir uma estrutura moderna, segura e qualificada, capaz de atender os praticantes locais e de colocar a cidade no calendário de grandes competições e eventos esportivos, fortalecendo o turismo esportivo na chamada Mais Bela Praia Gaúcha.</p>
+<p>Por enquanto, a Prefeitura não divulgou data exata, horário nem categorias do campeonato de janeiro, nem prazo ou local da pista nova. O que está confirmado é o caminho em duas frentes: revitalizar já a pista que existe para o verão e, com a União Torrense de Skate junto, tirar do papel uma estrutura nova à altura da cena local. Quando a programação oficial sair, a gente atualiza aqui no Portal.</p>
+<p>Fonte: <a href="https://torres.rs.gov.br/2026/12/09/esporte-e-mais-estrutura-torres-avanca-no-projeto-da-nova-pista-de-skate-e-define-revitalizacao-do-espaco-atual-para-o-verao/">Prefeitura de Torres (torres.rs.gov.br), com localização da Praça Pinheiro Machado no Passaporte Torres</a></p>]]></content:encoded>
+</item>
 <item>
 <title>Swansea começa janeiro construindo pista nova em Gowerton e pumptrack em Gorseinon, no País de Gales</title>
 <link>https://portalnewskate.com.br/noticias/swansea-comeca-janeiro-construindo-pista-nova-em-gowerton-e-pumptrack-em-gorsein-143/</link>
@@ -1060,27 +1081,6 @@
 <p>Os elencos ainda não estão fechados: o draft segue por vir, com duas escolhas restantes nas duas primeiras rodadas para a maioria dos times. Los Santos e Lithium têm três escolhas nessas rodadas, o que dá ao time de Felipe margem maior para completar o elenco antes da estreia.</p>
 <p>Para o torcedor brasileiro, fica a torcida por uma recuperação rápida do capitão e por um Los Santos forte desde a primeira rodada, em fevereiro, na Califórnia.</p>
 <p>Fonte: <a href="https://shredder.news/psl-2027-starting-lineups/">ShreddER (shredder.news)</a></p>]]></content:encoded>
-</item>
-<item>
-<title>São Bernardo abre as férias com nova arena com pista de skate e Parque da Juventude gratuito</title>
-<link>https://portalnewskate.com.br/noticias/sao-bernardo-abre-as-ferias-com-nova-arena-com-pista-de-skate-e-parque-da-juvent-94/</link>
-<guid isPermaLink="true">https://portalnewskate.com.br/noticias/sao-bernardo-abre-as-ferias-com-nova-arena-com-pista-de-skate-e-parque-da-juvent-94/</guid>
-<pubDate>Wed, 30 Dec 2026 08:06:55 -0300</pubDate>
-<dc:creator>Portal New Skateboards</dc:creator>
-<category>Pistas</category>
-<description>São Bernardo do Campo colocou dois espaços de esportes radicais à disposição de moradores e visitantes nas férias, com entrada gratuita: o Parque da Juventude Città Di Maróstica, no Centro, e a recém-inaugurada Arena de Bike Cross, no acesso ao Terra Nova, que tem pista de skate. Atenção aos horários de Ano Novo: a arena fecha nos dias 31 de dezembro e 1º de janeiro.</description>
-<media:content url="https://portalnewskate.com.br/assets/news/noticia-94.jpg" medium="image" type="image/jpeg"/>
-<media:thumbnail url="https://portalnewskate.com.br/assets/news/noticia-94.jpg"/>
-<enclosure url="https://portalnewskate.com.br/assets/news/noticia-94.jpg" length="99025" type="image/jpeg"/>
-<content:encoded><![CDATA[<p><img src="https://portalnewskate.com.br/assets/news/noticia-94.jpg" alt="São Bernardo abre as férias com nova arena com pista de skate e Parque da Juventude gratuito"></p>
-<p><em>Divulgação/Prefeitura de São Bernardo do Campo</em></p>
-<p><strong>São Bernardo do Campo colocou dois espaços de esportes radicais à disposição de moradores e visitantes nas férias, com entrada gratuita: o Parque da Juventude Città Di Maróstica, no Centro, e a recém-inaugurada Arena de Bike Cross, no acesso ao Terra Nova, que tem pista de skate. Atenção aos horários de Ano Novo: a arena fecha nos dias 31 de dezembro e 1º de janeiro.</strong></p>
-<p>Quem está de férias em São Bernardo do Campo ganhou duas opções gratuitas para andar de skate neste fim de ano. A Prefeitura mantém abertos o Parque da Juventude Città Di Maróstica, na região central, e a nova Arena de Bike Cross, instalada no acesso ao bairro Terra Nova, às margens da Via Anchieta. Os dois espaços foram divulgados pela administração municipal como alternativas de lazer e esporte radical durante o recesso escolar.</p>
-<p>A Arena de Bike Cross é a novidade: são 2,6 mil metros quadrados com pista de pump track, pista de skate, espaço para caminhada e playground. Para usar o local, cada praticante precisa levar o próprio equipamento — skate, bike ou patins. O funcionamento normal é todos os dias, das 8h às 20h.</p>
-<p>Já o Parque da Juventude, considerado o maior complexo do tipo na América Latina e revitalizado em julho de 2026, reúne Street Park, Half Pipe, pista mirim, parede de escalada, rapel, tirolesa e áreas para patinação, basquete de rua, caminhada e playground. Ele fica na Avenida Armando Ítalo Setti, 65, no Baeta Neves, abre todos os dias das 6h às 22h, com os equipamentos esportivos funcionando de terça a domingo, das 9h às 21h.</p>
-<p>Para usar os equipamentos radicais do Parque da Juventude é obrigatório usar capacete, joelheira e cotoveleira, além de ter a carteirinha de usuário, emitida na administração do parque. Menores de idade precisam que o responsável apresente RG original, documento do menor e uma foto 3x4. A emissão acontece de terça a sexta, das 9h às 17h, e aos sábados e domingos, das 9h às 14h.</p>
-<p>No Ano Novo, os horários mudam: o Parque da Juventude funciona até as 17h no dia 31 de dezembro, fecha no dia 1º de janeiro e retoma as atividades no dia 2, às 6h. A Arena de Bike Cross não funciona nos dias 31 de dezembro e 1º de janeiro. O secretário de Esportes e Lazer, Maurício Cardozo, afirmou que a ideia é ver famílias, jovens e atletas ocupando os espaços nas férias, com energia e segurança.</p>
-<p>Fonte: <a href="https://jornalberno.com.br/materia/sao-bernardo-oferece-parque-da-juventude-e-nova-arena-de-bmx-com-entrada">Jornal Bernô</a></p>]]></content:encoded>
 </item>
 </channel>
 </rss>
