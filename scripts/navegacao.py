@@ -10,8 +10,8 @@ Home (app.js) espelha esta estrutura; não voltar para a lista longa.
 GRUPOS_ATIVOS = {
     "pistas": {"pistas"},
     "eventos": {"eventos", "resultados", "atletas", "rankings", "carreira", "organize"},
-    "aprenda": {"manobras", "guia-montar", "professores", "escolas", "historia", "modalidades", "glossario", "guia", "guias-seo"},
-    "lojas": {"lojas", "cupons", "anuncie", "midia-kit"},
+    "aprenda": {"ferramentas", "treino", "spots", "manobras", "guia-montar", "professores", "escolas", "historia", "modalidades", "glossario", "guia", "guias-seo"},
+    "lojas": {"marcas", "lojas", "cupons", "anuncie", "midia-kit"},
 }
 
 
@@ -56,7 +56,7 @@ def menu_html(ativa=""):
             ("organize", "Organize seu evento", "/organize-seu-evento/"),
         ], ativa),
         _grupo("aprenda", "Aprenda", [
-            ("manobras", "Manobras", "/manobras/"),
+            ("manobras", "Manobras", "/manobras/"), ("ferramentas", "Ferramentas do skatista", "/ferramentas/"), ("treino", "Plano de treino", "/plano-de-treino/"), ("spots", "Spots de rua", "/spots-de-rua/"),
             ("guia-montar", "Como montar seu skate", "/guia-montar-skate/"),
             ("professores", "Professores", "/professores/"),
             ("escolas", "Escolas de skate", "/escolas-de-skate/"),
@@ -66,7 +66,7 @@ def menu_html(ativa=""):
             ("guia", "Guia do Portal", "/#guia"),
         ], ativa),
         _grupo("lojas", "Lojas", [
-            ("lojas", "Onde comprar", "/#lojas"),
+            ("lojas", "Onde comprar", "/#lojas"), ("marcas", "Marcas brasileiras", "/marcas-brasileiras/"),
             ("cupons", "Cupons e ofertas", "/cupons/"),
             ("anuncie", "Anuncie no Portal", "/#anuncie"),
             ("midia-kit", "Mídia kit", "/midia-kit/"),
@@ -95,7 +95,7 @@ def rodape_html():
             ("Atletas brasileiros", "/atletas/"), ("Rankings", "/rankings/"),
             ("Carreira do atleta", "/carreira/"),
             ("História do skate", "/historia-do-skate/"),
-            ("Modalidades", "/modalidades/"), ("Glossário", "/glossario/"), ("Skate feminino", "/skate-feminino/"), ("Skate infantil", "/skate-infantil/"), ("Longboard", "/longboard/"), ("Melhor skate para iniciante", "/melhor-skate-para-iniciante/"), ("Peças de skate", "/pecas-de-skate/"), ("Manutenção do skate", "/manutencao-do-skate/"), ("Tênis para skate", "/tenis-para-skate/"), ("Skate elétrico", "/skate-eletrico/"),
+            ("Modalidades", "/modalidades/"), ("Glossário", "/glossario/"), ("Skate feminino", "/skate-feminino/"), ("Skate infantil", "/skate-infantil/"), ("Longboard", "/longboard/"), ("Melhor skate para iniciante", "/melhor-skate-para-iniciante/"), ("Peças de skate", "/pecas-de-skate/"), ("Manutenção do skate", "/manutencao-do-skate/"), ("Tênis para skate", "/tenis-para-skate/"), ("Skate elétrico", "/skate-eletrico/"), ("Ferramentas do skatista", "/ferramentas/"), ("Plano de treino", "/plano-de-treino/"), ("Marcas brasileiras", "/marcas-brasileiras/"), ("Spots de rua", "/spots-de-rua/"),
         ]),
         ("Participe", [
             ("Envie sua manobra", "/#envie"), ("Lojas", "/#lojas"),
