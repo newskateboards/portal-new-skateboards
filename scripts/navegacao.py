@@ -62,7 +62,7 @@ def menu_html(ativa=""):
             ("escolas", "Escolas de skate", "/escolas-de-skate/"),
             ("historia", "História do skate", "/historia-do-skate/"),
             ("modalidades", "Modalidades", "/modalidades/"),
-            ("glossario", "Glossário", "/glossario/"), ("guias-seo", "Skate para iniciantes", "/skate-para-iniciantes/"), ("guias-seo", "Melhores pistas do Brasil", "/melhores-pistas-de-skate-do-brasil/"), ("guias-seo", "Qual tamanho de skate", "/qual-tamanho-de-skate-escolher/"), ("guias-seo", "Proteção para skate", "/equipamentos-de-protecao-para-skate/"), ("guias-seo", "Melhor skate para iniciante", "/melhor-skate-para-iniciante/"), ("guias-seo", "Skate feminino", "/skate-feminino/"), ("guias-seo", "Skate infantil", "/skate-infantil/"), ("guias-seo", "Longboard", "/longboard/"), ("guias-seo", "Peças de skate", "/pecas-de-skate/"),
+            ("glossario", "Glossário", "/glossario/"), ("guias-seo", "Como andar de skate", "/como-andar-de-skate/"), ("guias-seo", "Aulas de skate", "/aulas-de-skate/"), ("guias-seo", "Skate para iniciantes", "/skate-para-iniciantes/"), ("guias-seo", "Melhores pistas do Brasil", "/melhores-pistas-de-skate-do-brasil/"), ("guias-seo", "Qual tamanho de skate", "/qual-tamanho-de-skate-escolher/"), ("guias-seo", "Proteção para skate", "/equipamentos-de-protecao-para-skate/"), ("guias-seo", "Melhor skate para iniciante", "/melhor-skate-para-iniciante/"), ("guias-seo", "Skate feminino", "/skate-feminino/"), ("guias-seo", "Skate infantil", "/skate-infantil/"), ("guias-seo", "Longboard", "/longboard/"), ("guias-seo", "Peças de skate", "/pecas-de-skate/"),
             ("guia", "Guia do Portal", "/#guia"),
         ], ativa),
         _grupo("lojas", "Lojas", [
@@ -95,7 +95,7 @@ def rodape_html():
             ("Atletas brasileiros", "/atletas/"), ("Rankings", "/rankings/"),
             ("Carreira do atleta", "/carreira/"),
             ("História do skate", "/historia-do-skate/"),
-            ("Modalidades", "/modalidades/"), ("Glossário", "/glossario/"), ("Skate feminino", "/skate-feminino/"), ("Skate infantil", "/skate-infantil/"), ("Longboard", "/longboard/"), ("Melhor skate para iniciante", "/melhor-skate-para-iniciante/"), ("Peças de skate", "/pecas-de-skate/"), ("Manutenção do skate", "/manutencao-do-skate/"), ("Tênis para skate", "/tenis-para-skate/"), ("Skate elétrico", "/skate-eletrico/"), ("Ferramentas do skatista", "/ferramentas/"), ("Plano de treino", "/plano-de-treino/"), ("Marcas brasileiras", "/marcas-brasileiras/"), ("Spots de rua", "/spots-de-rua/"),
+            ("Modalidades", "/modalidades/"), ("Glossário", "/glossario/"), ("Como andar de skate", "/como-andar-de-skate/"), ("Pista perto de mim", "/pista-de-skate-perto-de-mim/"), ("Aulas de skate", "/aulas-de-skate/"), ("Skate feminino", "/skate-feminino/"), ("Skate infantil", "/skate-infantil/"), ("Longboard", "/longboard/"), ("Melhor skate para iniciante", "/melhor-skate-para-iniciante/"), ("Peças de skate", "/pecas-de-skate/"), ("Manutenção do skate", "/manutencao-do-skate/"), ("Tênis para skate", "/tenis-para-skate/"), ("Skate elétrico", "/skate-eletrico/"), ("Ferramentas do skatista", "/ferramentas/"), ("Plano de treino", "/plano-de-treino/"), ("Marcas brasileiras", "/marcas-brasileiras/"), ("Spots de rua", "/spots-de-rua/"),
         ]),
         ("Participe", [
             ("Envie sua manobra", "/#envie"), ("Lojas", "/#lojas"),

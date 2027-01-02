@@ -232,6 +232,79 @@ def main():
           "É medida em condição ideal. Peso, subida, vento e modo rápido reduzem bastante a autonomia no uso real."),
          ("Pode andar de skate elétrico na ciclovia?",
           "Depende da regra do município. Confere a norma da sua cidade e respeita pedestre e ciclista sempre.")])
+    pagina(
+        "/como-andar-de-skate/",
+        "Como andar de skate — passo a passo para iniciantes | Portal New Skateboards",
+        "Como andar de skate do zero: descobrir sua base, subir, empurrar, virar, frear e cair sem se machucar, com progressão segura para iniciantes.",
+        "Como andar de skate: passo a passo do zero",
+        "Andar de skate se aprende em camadas: primeiro equilíbrio, depois empurrar e frear, e só então manobra. Quem pula etapa cai mais e desanima mais rápido.",
+        """<h2>1. Descubra sua base</h2>
+<p>Pé esquerdo na frente é <strong>regular</strong>; pé direito na frente é <strong>goofy</strong>. Um teste simples: peça um empurrão leve nas costas — o pé que você coloca na frente para se apoiar costuma ser o da frente no skate. Não existe base certa ou errada.</p>
+<h2>2. Suba e fique de pé</h2>
+<p>Comece em chão liso e plano, longe de carro. Coloque o pé da frente sobre os parafusos dianteiros, suba com o outro pé na parte de trás e flexione os joelhos. Olhe para onde quer ir, não para os pés. Repita subir e descer até ficar natural.</p>
+<h2>3. Empurre sem perder o equilíbrio</h2>
+<p>O pé da frente fica no skate e o de trás empurra o chão em passos curtos. Depois do empurrão, volte o pé de trás para a tábua e ande com os dois pés atravessados. Velocidade de caminhada já basta no começo.</p>
+<h2>4. Vire inclinando o corpo</h2>
+<p>Para curvas suaves, incline o peso para os dedos ou para os calcanhares e deixe os trucks responderem. Ombros e quadril acompanham a direção. Curva fechada e tic-tac vêm depois, nos <a href="/manobras/">tutoriais de manobras</a>.</p>
+<h2>5. Freie antes de acelerar</h2>
+<p>O freio básico é arrastar levemente a sola do pé de trás no chão, mantendo o peso no pé da frente. Treine parar em velocidade baixa até virar reflexo. Saber parar é o que permite andar em pista, praça e rua com segurança.</p>
+<h2>6. Aprenda a cair</h2>
+<p>Queda faz parte: dobre os joelhos, tente rolar em vez de apoiar a mão rígida e afaste o skate dos tornozelos. Capacete, joelheira e cotoveleira desde o primeiro dia — o <a href="/equipamentos-de-protecao-para-skate/">guia de proteção</a> mostra o que usar.</p>
+<h2>Progressão das primeiras semanas</h2>
+<p>Semana 1: subir, empurrar e frear. Semana 2: curvas e andar por mais tempo sem colocar o pé no chão. Depois: tic-tac, manual e a preparação para o <a href="/manobras/ollie/">ollie</a>. O <a href="/plano-de-treino/">plano de treino de 4 semanas</a> organiza essa evolução sessão a sessão.</p>
+<h2>Onde praticar</h2>
+<p>Quadra, praça e pista em horário vazio são os melhores lugares. Encontre uma <a href="/pista-de-skate-perto-de-mim/">pista de skate perto de você</a> ou uma <a href="/aulas-de-skate/">aula de skate</a> para acelerar o começo com orientação.</p>""",
+        [("Quanto tempo demora para aprender a andar de skate?",
+          "Empurrar, virar e frear com confiança costuma levar algumas semanas de prática regular. Manobra vem depois dessa base."),
+         ("Qual pé fica na frente no skate?",
+          "Depende da sua base: esquerdo na frente é regular, direito na frente é goofy. As duas são normais."),
+         ("Preciso saber ollie para andar de skate?",
+          "Não. Primeiro vem andar, empurrar, virar e frear. O ollie é a primeira manobra depois dessa base.")])
+
+    pagina(
+        "/pista-de-skate-perto-de-mim/",
+        "Pista de skate perto de mim — encontre por cidade | Portal New Skateboards",
+        "Procurando pista de skate perto de você? Busque por cidade entre 1.766 pistas catalogadas em 791 cidades dos 27 estados, com endereço e rota.",
+        "Pista de skate perto de mim",
+        "Digite sua cidade na busca do topo ou navegue pelo mapa do Portal: são 1.766 pistas catalogadas em 791 cidades dos 27 estados, cada uma com página própria.",
+        """<h2>Como encontrar a pista mais perto</h2>
+<p>Use a busca de cidade no cabeçalho desta página ou abra <a href="/pistas/">pistas de skate por cidade e estado</a>. Na ficha de cada pista você encontra endereço quando confirmado, tipo de estrutura, foto quando disponível, botão de rota para chegar e compartilhamento no WhatsApp para mandar para a crew.</p>
+<h2>Não achou sua cidade?</h2>
+<p>Confira também os <a href="/onde-andar-de-skate/">guias de onde andar por cidade</a> e as <a href="/melhores-pistas-de-skate-do-brasil/">melhores pistas do Brasil por estado</a>. Se a pista do seu bairro ainda não está no mapa, cadastre pelo Portal e ajude a cena da sua cidade a aparecer.</p>
+<h2>Qual pista escolher para começar?</h2>
+<p>Iniciante rende mais em área plana, bowl raso ou mini ramp baixa, em horário vazio. Street com escada e corrimão é para depois. Antes de ir, confira o <a href="/como-andar-de-skate/">passo a passo de como andar</a> e leve proteção.</p>
+<h2>Além da pista</h2>
+<p>Na mesma cidade costuma ter <a href="/lojas/">loja de skate</a>, <a href="/escolas-de-skate/">escola</a> e <a href="/eventos/">evento</a>. As páginas de cidade do Portal juntam tudo isso para você montar o rolê completo.</p>""",
+        [("Como acho uma pista de skate perto de mim?",
+          "Digite sua cidade na busca do Portal ou navegue por estado em pistas de skate por cidade. Cada ficha tem endereço e rota quando confirmados."),
+         ("Quantas pistas o Portal cataloga?",
+          "São 1.766 pistas em 791 cidades dos 27 estados, com novas fichas entrando conforme são confirmadas."),
+         ("Posso cadastrar a pista do meu bairro?",
+          "Sim. Se ela ainda não está no mapa, o cadastro pelo Portal ajuda outros skatistas da sua cidade a encontrá-la.")])
+
+    pagina(
+        "/aulas-de-skate/",
+        "Aulas de skate — escolas, professores e como escolher | Portal New Skateboards",
+        "Aulas de skate para crianças e adultos: como escolher escola ou professor, o que esperar da primeira aula, equipamento e onde encontrar na sua cidade.",
+        "Aulas de skate: como escolher e onde fazer",
+        "Aula acelera o começo e ensina a cair certo. O segredo é escolher professor ou escola que trabalhe com a sua idade e o seu nível — não só o preço.",
+        """<h2>Escola ou professor particular?</h2>
+<p><strong>Escola/escolinha</strong> tem turma, estrutura e convivência — ótima para criança e para quem quer andar junto. <strong>Professor particular</strong> ajusta cada sessão ao seu objetivo, do primeiro empurrão ao ollie. O Portal lista os dois: <a href="/escolas-de-skate/">escolas de skate por cidade</a> e <a href="/professores/">professores e escolinhas</a>.</p>
+<h2>O que perguntar antes de fechar</h2>
+<p>Turma separada por idade e nível? Capacete e proteção são obrigatórios e emprestados para quem não tem? O skate é emprestado na aula experimental? Onde é a aula — pista, quadra ou praça? Professor que responde isso com clareza costuma ser professor sério.</p>
+<h2>Primeira aula: o que esperar</h2>
+<p>Base, subir e descer, empurrar, frear e cair com segurança. Manobra na primeira aula é exceção, não regra — desconfie de promessa de ollie em um dia. A progressão natural está em <a href="/como-andar-de-skate/">como andar de skate</a> e no <a href="/plano-de-treino/">plano de treino</a>.</p>
+<h2>Preciso ter skate próprio?</h2>
+<p>Para a aula experimental, muitas escolas emprestam. Para continuar, skate próprio no tamanho certo muda tudo: veja <a href="/melhor-skate-para-iniciante/">o melhor skate para iniciante</a> e, para criança, o guia de <a href="/skate-infantil/">skate infantil</a>.</p>
+<h2>Onde fazer aula</h2>
+<p>Busque sua cidade em <a href="/escolas-de-skate/">escolas de skate</a> e <a href="/professores/">professores</a>. Se não houver aula perto, comece pelo <a href="/skate-para-iniciantes/">guia para iniciantes</a> numa <a href="/pista-de-skate-perto-de-mim/">pista perto de você</a>, em horário vazio e com proteção.</p>""",
+        [("Aula de skate é só para criança?",
+          "Não. Adulto iniciante aprende mais rápido e com menos queda feia com orientação. Turma boa separa por idade e nível."),
+         ("Preciso ter skate para fazer aula?",
+          "Na aula experimental muitas escolas emprestam skate e proteção. Pergunte antes de fechar."),
+         ("Em quanto tempo aprendo com aula?",
+          "Base, empurrar e frear costumam sair nas primeiras semanas. O ritmo depende da frequência de treino entre as aulas.")])
+
     print("guias de termos gerados")
 
 
