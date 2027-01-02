@@ -809,3 +809,21 @@ body.rota-inicio .topo-hero-texto{display:block}
 .rodape-acoes{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;
   max-width:72rem;margin:1.2rem auto 0;padding:0 1rem}
 .rodape .idiomas-slot{display:flex}
+
+/* ===== ajuste fino do cabeçalho (Marcos, 02/01/2027) =====
+   Véu preto CONTÍNUO e uniforme: mesma opacidade do topo (logo) até
+   a busca, sem faixa mais escura parecendo divisão. Redes, AO VIVO e
+   idiomas de volta dentro do mesmo bloco, linha discreta sob a busca. */
+.topo{background:linear-gradient(rgba(0,0,0,.86),rgba(0,0,0,.86)),
+  url('assets/cabecalho-pernas.jpg') 68% 38%/cover no-repeat}
+@media(max-width:767px){
+  .topo{background-position:center,72% 30%}
+}
+.topo-acoes-linha{display:flex;align-items:center;gap:.9rem;flex-wrap:wrap;
+  max-width:72rem;margin:0 auto;padding:0 1.25rem 1.6rem}
+body.rota-inicio .topo-acoes-linha{margin-top:-2.2rem}
+.topo-sociais{display:inline-flex;gap:.85rem;align-items:center}
+.topo-sociais a{display:inline-flex;color:#fff;opacity:.92}
+.topo-sociais a:hover{opacity:1}
+.topo-sociais svg{width:19px;height:19px;fill:currentColor;display:block}
+.topo-acoes-linha .idiomas-slot{min-height:0}
