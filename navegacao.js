@@ -205,33 +205,100 @@
 
   /* Páginas internas (referência do Marcos, 02/01/2027): cabeçalho-bloco
      com título da página grande centralizado e caminho Início → Seção,
-     foto das pernas discreta atrás, tudo no mesmo bloco sem divisão. */
+     foto das pernas discreta atrás, tudo no mesmo bloco sem divisão.
+     Vale para as páginas estáticas E para as rotas internas da home
+     (#envie, #anuncie, #noticias…), que trocam sem recarregar — por isso
+     a função roda de novo a cada troca de rota/conteúdo e atualiza o
+     título em vez de montar uma vez só. */
+  var ROTAS_SPA = {
+    noticias: ['Notícias de skate', 'Notícias de skate'],
+    pistas: ['Mapa de pistas de skate do Brasil', 'Pistas de skate'],
+    eventos: ['Campeonatos e eventos de skate', 'Eventos de skate'],
+    lojas: ['Onde comprar skate', 'Lojas de skate'],
+    guia: ['Como montar seu skate', 'Guia'],
+    videos: ['Vídeos de skate', 'Vídeos'],
+    envie: ['Envie sua manobra', 'Envie sua manobra'],
+    'envie-enviado': ['Vídeo enviado! 🛹', 'Envie sua manobra'],
+    anuncie: ['Anuncie no Portal', 'Anuncie no Portal'],
+    'anuncie-enviado': ['Cadastro recebido! 📣', 'Anuncie no Portal'],
+    contato: ['Contato', 'Contato']
+  };
   function ligarTituloPagina() {
-    if (document.body.classList.contains('rota-inicio')) return;
     var topo = document.querySelector('header.topo');
-    if (!topo || topo.querySelector('.topo-pagina-hero')) return;
-    var h1 = document.querySelector('main .conteudo-hero h1, main h1');
-    var titulo = h1 ? h1.textContent.trim() :
-      document.title.split('|')[0].trim();
-    if (!titulo) return;
-    var secoes = {noticias: 'Notícias de skate', pistas: 'Pistas de skate',
-      eventos: 'Eventos', lojas: 'Lojas de skate', manobras: 'Manobras',
-      escolas: 'Escolas de skate', professores: 'Professores',
-      atletas: 'Atletas', ferramentas: 'Ferramentas',
-      'plano-de-treino': 'Plano de treino', sobre: 'Sobre'};
-    var seg = location.pathname.split('/').filter(Boolean)[0] || '';
-    var caminho = ['Início', secoes[seg] || titulo];
-    var mig = document.querySelector('.migalhas');
-    if (mig) {
-      var itens = Array.prototype.map.call(
-        mig.querySelectorAll('li'), function (li) {
-          return li.textContent.trim();
-        }).filter(Boolean);
-      if (itens.length) caminho = itens;
-      mig.style.display = 'none';
+    if (!topo) return;
+    var existente = topo.querySelector('.topo-pagina-hero');
+    var ehHome = location.pathname === '/' ||
+      location.pathname === '/index.html';
+    var rota = (location.hash.replace(/^#/, '').split('?')[0]) || 'inicio';
+    var titulo = '', secao = '', caminho = null;
+    if (ehHome) {
+      if (rota === 'inicio' || !ROTAS_SPA[rota] &&
+          rota.indexOf('noticia/') !== 0) {
+        if (existente) existente.remove();
+        document.body.classList.remove('pagina-interna-bloco');
+        document.querySelectorAll('.titulo-duplicado').forEach(
+          function (el) { el.classList.remove('titulo-duplicado'); });
+        return;
+      }
+      if (rota.indexOf('noticia/') === 0) {
+        var h1Artigo = document.querySelector('main .artigo h1');
+        titulo = h1Artigo ? h1Artigo.textContent.trim() : 'Notícias de skate';
+        secao = 'Notícias de skate';
+      } else {
+        titulo = ROTAS_SPA[rota][0];
+        secao = ROTAS_SPA[rota][1];
+        /* título dinâmico da rota (ex.: pistas por estado) */
+        var primeiro = document.querySelector('main .titulo-secao h2');
+        if (primeiro && primeiro.textContent.trim()) {
+          titulo = primeiro.textContent.trim();
+        }
+      }
+      caminho = ['Início', secao];
+    } else {
+      var h1 = document.querySelector('main .conteudo-hero h1, main h1');
+      titulo = h1 ? h1.textContent.trim() :
+        document.title.split('|')[0].trim();
+      if (!titulo) return;
+      var secoes = {noticias: 'Notícias de skate', pistas: 'Pistas de skate',
+        eventos: 'Eventos de skate', lojas: 'Lojas de skate',
+        manobras: 'Manobras', 'escolas-de-skate': 'Escolas de skate',
+        professores: 'Professores', atletas: 'Atletas',
+        ferramentas: 'Ferramentas do skatista',
+        'plano-de-treino': 'Plano de treino', sobre: 'Sobre'};
+      var seg = location.pathname.split('/').filter(Boolean)[0] || '';
+      caminho = ['Início', secoes[seg] || titulo];
+      var mig = document.querySelector('.migalhas');
+      if (mig) {
+        var itens = Array.prototype.map.call(
+          mig.querySelectorAll('li'), function (li) {
+            return li.textContent.trim();
+          }).filter(Boolean);
+        if (itens.length) caminho = itens;
+        mig.style.display = 'none';
+      }
     }
+    /* esconde só o título duplicado no conteúdo (o primeiro), sem
+       apagar os títulos das subseções da página */
+    var dup = document.querySelector(
+      'main .titulo-secao, main .conteudo-hero h1');
+    document.querySelectorAll('.titulo-duplicado').forEach(function (el) {
+      el.classList.remove('titulo-duplicado');
+    });
+    if (dup && dup.classList.contains('titulo-secao')) {
+      var dupTitulo = dup.querySelector('h2');
+      if (!dupTitulo || dupTitulo.textContent.trim() === titulo ||
+          ehHome) dup.classList.add('titulo-duplicado');
+    }
+    if (existente && existente.dataset.titulo === titulo &&
+        existente.dataset.caminho === caminho.join('>')) {
+      document.body.classList.add('pagina-interna-bloco');
+      return;
+    }
+    if (existente) existente.remove();
     var div = document.createElement('div');
     div.className = 'topo-pagina-hero';
+    div.dataset.titulo = titulo;
+    div.dataset.caminho = caminho.join('>');
     var h = document.createElement('p');
     h.className = 'topo-pagina-titulo';
     h.setAttribute('aria-hidden', 'true');
@@ -261,9 +328,11 @@
     });
     div.appendChild(h);
     div.appendChild(nav2);
+    var hero = topo.querySelector('.topo-hero');
     var busca = topo.querySelector('.busca-topo');
     var navEl = topo.querySelector('.nav');
-    if (busca) topo.insertBefore(div, busca);
+    if (hero) topo.insertBefore(div, hero);
+    else if (busca) topo.insertBefore(div, busca);
     else if (navEl) topo.insertBefore(div, navEl);
     else topo.appendChild(div);
     document.body.classList.add('pagina-interna-bloco');
@@ -278,4 +347,18 @@
   new MutationObserver(ligar).observe(document.documentElement, {
     childList: true, subtree: true
   });
+  /* Rotas internas da home (#envie, #anuncie, #noticias…) trocam o
+     conteúdo sem recarregar: o título do cabeçalho acompanha a rota. */
+  var timerTitulo = null;
+  function agendarTitulo() {
+    clearTimeout(timerTitulo);
+    timerTitulo = setTimeout(ligarTituloPagina, 60);
+  }
+  window.addEventListener('hashchange', agendarTitulo);
+  var mainEl = document.querySelector('main');
+  if (mainEl) {
+    new MutationObserver(agendarTitulo).observe(mainEl, {
+      childList: true, subtree: false
+    });
+  }
 })();

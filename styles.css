@@ -862,5 +862,9 @@ body.pagina-interna-bloco .busca-topo-pagina{width:calc(100% - 2.5rem)}
 }
 /* Internas: o título já está grande/centralizado no bloco do
    cabeçalho; não repetir o H1/caixa logo abaixo (ex.: /pistas/). */
-body.pagina-interna-bloco main .titulo-secao{display:none}
+body.pagina-interna-bloco main .titulo-duplicado h2,
+body.pagina-interna-bloco main .titulo-duplicado .regua{display:none}
+body.pagina-interna-bloco main .titulo-duplicado{margin-top:.6rem}
+body.pagina-interna-bloco main .titulo-duplicado p{color:#333;
+  font-weight:500;max-width:52rem}
 body.pagina-interna-bloco main>.migalhas{display:none}
