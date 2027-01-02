@@ -726,3 +726,22 @@ body.rota-inicio .topo-hero-texto{display:block}
 @media(max-width:767px){
   .topo{background-position:center,72% 30%}
 }
+
+/* ===== cabeçalho unificado (Marcos, 02/01/2027) =====
+   Uma coisa só, igual à referência: foto pernas+skate discreta sob véu
+   preto contínuo, logo PEQUENO sem frase embaixo, hambúrguer à direita,
+   título, subtítulo e busca no mesmo bloco — sem faixa/linha dividindo
+   o logo da busca e sem faixa separada de INÍCIO/redes (redes no rodapé). */
+.logo-sub{display:none!important}
+.topo .logo{width:min(36vw,140px)}
+.topo-inner{padding:.85rem 1rem 0}
+.topo-acoes-mobile{padding:.55rem 0 0;justify-content:flex-start}
+.topo-hero{padding:1.35rem 1rem 2.1rem}
+.topo .nav{background:transparent;border-top:0;position:static}
+.nav-mobile{display:none!important}
+@media(max-width:767px){
+  .topo .logo{width:min(38vw,135px)}
+  .topo-inner-pagina{padding:.75rem 4.2rem 0 1rem}
+  .topo-inner-pagina .logo{width:min(38vw,135px)}
+  .topo-inner-pagina .topo-acoes-pagina{padding:.5rem 0 0}
+}
