@@ -868,3 +868,19 @@ body.pagina-interna-bloco main .titulo-duplicado{margin-top:.6rem}
 body.pagina-interna-bloco main .titulo-duplicado p{color:#333;
   font-weight:500;max-width:52rem}
 body.pagina-interna-bloco main>.migalhas{display:none}
+
+/* ===== desktop centralizado (Marcos, 02/01/2027) =====
+   No modo PC o conteúdo do cabeçalho fica numa coluna centralizada
+   no meio da tela, como a referência — título à esquerda dentro da
+   coluna, busca ocupando a coluna, atalhos alinhados a ela.
+   Celular intacto. */
+@media(min-width:768px){
+  .topo-inner,.topo-inner-pagina,.topo-hero,.topo-acoes-linha,
+  .topo-pagina-hero,.topo .nav-inner,.topo .nav-pagina{
+    max-width:60rem;margin-left:auto;margin-right:auto}
+  .hamburguer{right:max(1.1rem,calc(50% - 28.75rem))}
+  .busca-topo{max-width:none}
+  .busca-topo-pagina{width:calc(100% - 2.5rem);max-width:57.5rem;
+    margin-left:auto;margin-right:auto}
+  .atalhos{max-width:60rem;margin-left:auto;margin-right:auto}
+}
