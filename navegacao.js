@@ -202,7 +202,67 @@
       '<span class="live-ponto" aria-hidden="true"></span>AO VIVO</a>';
     if (window.PortalLiveTopo) window.PortalLiveTopo.atualizar();
   }
-  function ligarTudo() { ligar(); ligarMenuPagina(); ligarBuscaTopo(); ligarAcoesTopo(); ligarRodapeAcoes(); }
+
+  /* Páginas internas (referência do Marcos, 02/01/2027): cabeçalho-bloco
+     com título da página grande centralizado e caminho Início → Seção,
+     foto das pernas discreta atrás, tudo no mesmo bloco sem divisão. */
+  function ligarTituloPagina() {
+    if (document.body.classList.contains('rota-inicio')) return;
+    var topo = document.querySelector('header.topo');
+    if (!topo || topo.querySelector('.topo-pagina-hero')) return;
+    var h1 = document.querySelector('main .conteudo-hero h1, main h1');
+    var titulo = h1 ? h1.textContent.trim() :
+      document.title.split('|')[0].trim();
+    if (!titulo) return;
+    var caminho = ['Início', titulo];
+    var mig = document.querySelector('.migalhas');
+    if (mig) {
+      var itens = Array.prototype.map.call(
+        mig.querySelectorAll('li'), function (li) {
+          return li.textContent.trim();
+        }).filter(Boolean);
+      if (itens.length) caminho = itens;
+      mig.style.display = 'none';
+    }
+    var div = document.createElement('div');
+    div.className = 'topo-pagina-hero';
+    var h = document.createElement('p');
+    h.className = 'topo-pagina-titulo';
+    h.setAttribute('aria-hidden', 'true');
+    h.textContent = titulo;
+    var nav2 = document.createElement('nav');
+    nav2.className = 'topo-pagina-caminho';
+    nav2.setAttribute('aria-label', 'Você está aqui');
+    caminho.forEach(function (item, i) {
+      if (i) {
+        var seta = document.createElement('span');
+        seta.className = 'caminho-seta';
+        seta.setAttribute('aria-hidden', 'true');
+        seta.textContent = '→';
+        nav2.appendChild(seta);
+      }
+      if (i === 0) {
+        var a = document.createElement('a');
+        a.href = '/';
+        a.textContent = item;
+        nav2.appendChild(a);
+      } else {
+        var s = document.createElement('span');
+        if (i === caminho.length - 1) s.setAttribute('aria-current', 'page');
+        s.textContent = item;
+        nav2.appendChild(s);
+      }
+    });
+    div.appendChild(h);
+    div.appendChild(nav2);
+    var busca = topo.querySelector('.busca-topo');
+    var navEl = topo.querySelector('.nav');
+    if (busca) topo.insertBefore(div, busca);
+    else if (navEl) topo.insertBefore(div, navEl);
+    else topo.appendChild(div);
+    document.body.classList.add('pagina-interna-bloco');
+  }
+  function ligarTudo() { ligar(); ligarMenuPagina(); ligarBuscaTopo(); ligarTituloPagina(); ligarAcoesTopo(); ligarRodapeAcoes(); }
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', ligarTudo);
   } else {

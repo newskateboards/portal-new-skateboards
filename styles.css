@@ -827,3 +827,25 @@ body.rota-inicio .topo-acoes-linha{margin-top:-2.2rem}
 .topo-sociais a:hover{opacity:1}
 .topo-sociais svg{width:19px;height:19px;fill:currentColor;display:block}
 .topo-acoes-linha .idiomas-slot{min-height:0}
+
+/* Páginas internas: título grande centralizado no bloco do cabeçalho
+   + caminho Início → Seção (referência do Marcos, 02/01/2027). */
+.topo-pagina-hero{max-width:72rem;margin:0 auto;padding:2.6rem 1.25rem .4rem;
+  text-align:center}
+.topo-pagina-titulo{font-family:Archivo,sans-serif;font-weight:500;
+  font-size:clamp(1.9rem,6.5vw,3.1rem);line-height:1.18;color:#fff;margin:0;
+  text-shadow:0 2px 14px rgba(0,0,0,.55)}
+.topo-pagina-caminho{display:flex;justify-content:center;align-items:center;
+  gap:.6rem;flex-wrap:wrap;margin-top:1.1rem;color:#ffffffd9;font-size:1rem}
+.topo-pagina-caminho a{color:#fff}
+.topo-pagina-caminho .caminho-seta{opacity:.75}
+/* o hero de conteúdo vira só a descrição de abertura, sem caixa preta
+   duplicando o título do cabeçalho */
+body.pagina-interna-bloco .conteudo-hero{background:transparent;color:#111;
+  border-bottom:0;border-radius:0;padding:.4rem 0 .2rem;margin:.6rem 0 1rem}
+body.pagina-interna-bloco .conteudo-hero h1{display:none}
+body.pagina-interna-bloco .conteudo-hero p{color:#333;font-weight:500}
+body.pagina-interna-bloco .busca-topo-pagina{margin-left:auto;margin-right:auto}
+body.pagina-interna-bloco .topo-acoes-linha{justify-content:center;
+  padding-bottom:1.9rem}
+body.pagina-interna-bloco .busca-topo-pagina{width:calc(100% - 2.5rem)}
