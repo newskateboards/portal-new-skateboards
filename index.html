@@ -23,7 +23,7 @@
 <link rel="icon" href="assets/logo-new.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&family=Archivo+Black&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=34">
+<link rel="stylesheet" href="styles.css?v=35">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"Organization","name":"New Skateboards","url":"https://portalnewskate.com.br/","logo":"assets/logo-new.jpg","foundingDate":"2026","founder":{"@type":"Person","name":"Marcos Rodrigues de Lima"},"sameAs":["https://facebook.com/newskateboards","https://www.tiktok.com/@newskateboards","https://www.youtube.com/@newskateboards","https://www.instagram.com/newskateboards"]},
@@ -42,7 +42,7 @@
 <link rel="apple-touch-icon" href="/assets/icone-180.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 </head>
-<body>
+<body class="rota-inicio">
 <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 <header class="topo">
   <div class="topo-inner">
@@ -63,6 +63,16 @@
     <button class="hamburguer" id="btn-menu" aria-label="Abrir menu" aria-expanded="false">
       <span class="barra"></span><span class="barra"></span><span class="barra"></span>
     </button>
+  </div>
+  <div class="topo-hero">
+    <div class="topo-hero-texto">
+      <h1>Pistas de skate em todo o Brasil</h1>
+      <p>1.766 pistas em 791 cidades dos 27 estados — acha a da sua cidade e vai andar.</p>
+    </div>
+    <form class="busca-topo" id="form-busca" role="search" aria-label="Buscar pistas de skate">
+      <input name="q" placeholder="Digite sua cidade ou o nome da pista…" aria-label="Cidade ou pista">
+      <button class="btn-pesquisar-topo" type="submit" aria-label="Pesquisar">🔍<span> Pesquisar</span></button>
+    </form>
   </div>
   <nav class="nav" id="nav" aria-label="Seções do portal"></nav>
 </header>
@@ -109,7 +119,7 @@
   ocioso(function(){carregarScript('live-topo.js?v=1');});
 })();
 </script>
-<script src="navegacao.js?v=3"></script>
-<script src="app.js?v=27"></script>
+<script src="navegacao.js?v=4"></script>
+<script src="app.js?v=28"></script>
 </body>
 </html>

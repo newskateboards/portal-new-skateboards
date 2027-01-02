@@ -667,3 +667,51 @@ img{max-width:100%;height:auto}
   .topo-inner-pagina .logo{width:min(46vw,185px);margin:0 auto}
   .topo-inner-pagina .topo-acoes-pagina{justify-self:center;padding:.05rem 0 .35rem}
 }
+
+/* Cabeçalho-hero (referência do Marcos, 02/01/2027): foto real nossa com
+   véu preto, logo pequeno à esquerda, hambúrguer à direita, título,
+   subtítulo e busca única de cidade/pista DENTRO do cabeçalho. */
+.topo{background:linear-gradient(rgba(0,0,0,.78),rgba(0,0,0,.62)),
+  url('assets/hero-skatepark.jpg') center 42%/cover no-repeat;color:#fff}
+.topo-inner{grid-template-columns:1fr auto;align-items:start;padding:.9rem 1rem .2rem}
+.topo-data{display:none}
+.topo .logo-wrap{justify-self:start;text-align:left}
+.topo .logo{width:min(42vw,170px);margin:0}
+.topo .logo-sub{font-size:.55rem;letter-spacing:.22em;text-align:left;padding:.15rem 0 0}
+.topo-lado{justify-self:end}
+.social-topo{display:none}
+.topo-acoes-mobile{display:flex;gap:.5rem;align-items:center;padding:.55rem 1rem 0}
+@media(min-width:1024px){.topo-acoes-mobile{display:none}.social-topo{display:flex}}
+.topo-hero{max-width:72rem;margin:0 auto;padding:1.6rem 1rem 2.2rem}
+.topo-hero-texto{display:none}
+body.rota-inicio .topo-hero-texto{display:block}
+.topo-hero h1{font-family:'Archivo Black',Archivo,sans-serif;text-transform:uppercase;
+  font-size:clamp(1.9rem,6vw,3.4rem);line-height:1.08;margin:0 0 .8rem;max-width:22ch;
+  text-shadow:0 3px 18px rgba(0,0,0,.65)}
+.topo-hero p{font-weight:600;font-size:clamp(1rem,2.6vw,1.2rem);color:#ffffffe8;
+  max-width:34rem;margin:0 0 1.4rem;text-shadow:0 2px 12px rgba(0,0,0,.7)}
+.busca-topo{display:flex;background:#fff;border-radius:12px;padding:.4rem;gap:.4rem;
+  max-width:44rem;box-shadow:0 16px 40px rgba(0,0,0,.45)}
+.busca-topo input{flex:1;min-width:0;border:0;background:transparent;height:52px;
+  padding:0 .9rem;font-size:1.02rem;font-weight:600;color:#111;border-radius:8px}
+.busca-topo input:focus{outline:3px solid var(--yellow);outline-offset:0}
+.btn-pesquisar-topo{background:var(--yellow);color:#000;font-weight:900;border:0;
+  border-radius:8px;padding:0 1.2rem;font-size:1rem;cursor:pointer;white-space:nowrap}
+.btn-pesquisar-topo:hover{filter:brightness(1.06)}
+@media(max-width:560px){.btn-pesquisar-topo span{display:none}.btn-pesquisar-topo{padding:0 1rem}}
+/* páginas internas: cabeçalho enxuto, busca compacta integrada */
+.busca-topo-pagina{margin:.7rem 1rem 1rem max(1rem,calc(50% - 35rem))}
+.busca-topo-pagina input{height:44px;font-size:.98rem}
+.topo .nav{background:#000}
+.atalhos{display:grid;grid-template-columns:repeat(4,1fr);gap:.7rem;margin:.2rem 0 1.8rem}
+.atalho{background:#f4f4f4;border-radius:16px;padding:1.1rem .4rem .9rem;text-align:center;
+  color:#111;font-weight:800;font-size:.92rem;display:grid;justify-items:center;gap:.55rem}
+.atalho svg{width:34px;height:34px;fill:#111}
+.atalho:hover{background:#ffe97a}
+@media(max-width:560px){.atalhos{gap:.45rem}.atalho{font-size:.8rem;padding:.85rem .2rem .7rem;border-radius:13px}.atalho svg{width:28px;height:28px}}
+@media(max-width:767px){
+  .topo-inner-pagina{grid-template-columns:1fr;padding:.7rem 4.2rem .1rem 1rem}
+  .topo-inner-pagina .logo-wrap{justify-self:start;text-align:left}
+  .topo-inner-pagina .logo{width:min(42vw,155px);margin:0}
+  .topo-inner-pagina .topo-acoes-pagina{justify-self:start;padding:.45rem 0 .1rem}
+}

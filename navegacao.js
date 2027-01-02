@@ -96,7 +96,28 @@
       btn.setAttribute('aria-label', aberta ? 'Fechar menu' : 'Abrir menu');
     });
   }
-  function ligarTudo() { ligar(); ligarMenuPagina(); }
+
+  /* Busca de pistas dentro do cabeçalho nas páginas internas
+     (referência do Marcos, 02/01/2027): campo único cidade/pista,
+     injetado aqui para valer em todas as páginas sem regenerar o site. */
+  function ligarBuscaTopo() {
+    var topo = document.querySelector('header.topo');
+    if (!topo || topo.querySelector('.busca-topo')) return;
+    var form = document.createElement('form');
+    form.className = 'busca-topo busca-topo-pagina';
+    form.setAttribute('role', 'search');
+    form.setAttribute('aria-label', 'Buscar pistas de skate');
+    form.innerHTML = '<input name="q" placeholder="Digite sua cidade ou o nome da pista…" aria-label="Cidade ou pista">' +
+      '<button class="btn-pesquisar-topo" type="submit" aria-label="Pesquisar">🔍<span> Pesquisar</span></button>';
+    var nav = topo.querySelector('.nav');
+    if (nav) topo.insertBefore(form, nav); else topo.appendChild(form);
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var q = form.querySelector('input[name=q]').value.trim();
+      location.href = '/#pistas' + (q ? '?q=' + encodeURIComponent(q) : '');
+    });
+  }
+  function ligarTudo() { ligar(); ligarMenuPagina(); ligarBuscaTopo(); }
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', ligarTudo);
   } else {

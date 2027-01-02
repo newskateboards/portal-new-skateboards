@@ -128,12 +128,12 @@ function listaEventos(eventos){return `<div class="lista">${eventos.map(e=>`<div
 async function paginaInicio(){
   const d=(await carregar('home')).home;
   const destaques=d.pistas;
-  return `<section class="hero"><div class="hero-inner"><h1>Pistas de skate em todo o Brasil</h1>
-  <p>Notícias de skate todo dia e 1.766 pistas catalogadas em 791 cidades dos 27 estados. Acha a pista da sua cidade e vai andar.</p>
-  <form class="busca" id="form-busca"><input name="q" placeholder="O que você está procurando?" aria-label="Buscar pista">
-  <select name="uf" aria-label="Localização"><option value="">Localização</option>${UFS.map(u=>`<option>${u}</option>`).join('')}</select>
-  <select name="tipo" aria-label="Categoria"><option value="">Todas categorias</option>${['Street','Bowl','Park','Vert','Indoor','DIY'].map(t=>`<option>${t}</option>`).join('')}</select>
-  <button class="btn btn-pesquisar" type="submit">🔍 Pesquisar</button></form></div></section>
+  return `<nav class="atalhos" aria-label="Atalhos do Portal">
+  <a class="atalho" href="#pistas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>Pistas</span></a>
+  <a class="atalho" href="/escolas-de-skate/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 1 8l11 5 9-4.1V15h2V8L12 3zM5 11.6V16c0 1.7 3.1 3 7 3s7-1.3 7-3v-4.4l-7 3.2-7-3.2z"/></svg><span>Escolas</span></a>
+  <a class="atalho" href="#lojas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4L2 10h20L20 4zM4 12v8h16v-8a3.5 3.5 0 0 1-6 0 3.5 3.5 0 0 1-4 0 3.5 3.5 0 0 1-6 0zm4 6v-4h8v4H8z"/></svg><span>Lojas</span></a>
+  <a class="atalho" href="/noticias/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zM8 18H5v-2h3v2zm0-4H5v-2h3v2zm0-4H5V8h3v2zm11 8h-8v-2h8v2zm0-4h-8v-2h8v2zm0-4h-8V8h8v2z"/></svg><span>Notícias</span></a>
+  </nav>
   ${faixaLive(d.eventos)}
   ${titulo('Notícias de skate','As matérias mais recentes do arquivo do Portal')}
   ${d.noticias[0]?cardNoticia(d.noticias[0],true):''}
@@ -446,13 +446,14 @@ async function render(){
       app.innerHTML=await pagina();
     }
   }catch(e){app.innerHTML='<div class="aviso">Não consegui carregar os dados do Portal agora. Recarrega a página.</div>';}
+  document.body.classList.toggle('rota-inicio',rota==='inicio');
   window.scrollTo(0,0); ligarFormularios();
 }
 function ligarFormularios(){
   const busca=document.getElementById('form-busca');
-  if(busca) busca.addEventListener('submit',e=>{e.preventDefault();const f=new FormData(busca);
+  if(busca&&!busca.dataset.ligado){busca.dataset.ligado='1';busca.addEventListener('submit',e=>{e.preventDefault();const f=new FormData(busca);
     const p=new URLSearchParams();['q','uf','tipo'].forEach(k=>{if(f.get(k))p.set(k,f.get(k))});
-    location.hash='#pistas'+(p.toString()?'?'+p:'');});
+    location.hash='#pistas'+(p.toString()?'?'+p:'');});}
   const fp=document.getElementById('form-pistas');
   if(fp) fp.addEventListener('change',()=>{const f=new FormData(fp);const p=new URLSearchParams();
     ['q','uf','tipo'].forEach(k=>{if(f.get(k))p.set(k,f.get(k))});
