@@ -715,3 +715,14 @@ body.rota-inicio .topo-hero-texto{display:block}
   .topo-inner-pagina .logo{width:min(42vw,155px);margin:0}
   .topo-inner-pagina .topo-acoes-pagina{justify-self:start;padding:.45rem 0 .1rem}
 }
+
+/* Fundo do cabeçalho (Marcos, 02/01/2027): só pernas + skate no pop,
+   discreto sob véu preto forte — aparece de leve, sem competir com
+   logo/título/busca. Foto: "Skateboard trick with legs (Ollie)",
+   Pexels via FreeRangeStock, licença CC0 (sem atribuição exigida),
+   https://freerangestock.com/photo/128600/skateboard-trick-with-legs-(ollie) */
+.topo{background:linear-gradient(180deg,rgba(0,0,0,.90) 0%,rgba(0,0,0,.82) 55%,rgba(0,0,0,.92) 100%),
+  url('assets/cabecalho-pernas.jpg') 68% 38%/cover no-repeat}
+@media(max-width:767px){
+  .topo{background-position:center,72% 30%}
+}
