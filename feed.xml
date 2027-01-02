@@ -11,13 +11,35 @@
 <description>Notícias de skate brasileiro e mundial atualizadas de hora em hora: campeonatos, pistas novas, atletas e cultura — só notícia de verdade, com foto real, fonte e crédito.</description>
 <language>pt-BR</language>
 <copyright>© New Skateboards</copyright>
-<lastBuildDate>Sat, 02 Jan 2027 08:06:02 -0300</lastBuildDate>
+<lastBuildDate>Sat, 02 Jan 2027 09:06:52 -0300</lastBuildDate>
 <ttl>60</ttl>
 <image>
 <url>https://portalnewskate.com.br/assets/logo-new.jpg</url>
 <title>Portal New Skateboards — Notícias de skate</title>
 <link>https://portalnewskate.com.br/noticias/</link>
 </image>
+<item>
+<title>Alerta para quem tem cadastro: World Skate confirma vazamento de dados na plataforma Infinity e tira o sistema do ar</title>
+<link>https://portalnewskate.com.br/noticias/alerta-para-quem-tem-cadastro-world-skate-confirma-vazamento-de-dados-na-platafo-142/</link>
+<guid isPermaLink="true">https://portalnewskate.com.br/noticias/alerta-para-quem-tem-cadastro-world-skate-confirma-vazamento-de-dados-na-platafo-142/</guid>
+<pubDate>Sat, 02 Jan 2027 09:06:52 -0300</pubDate>
+<dc:creator>Portal New Skateboards</dc:creator>
+<category>Cena</category>
+<description>A World Skate, federação internacional do skate, confirmou um ataque à sua plataforma Infinity: um invasor entrou no sistema em 20 de dezembro e baixou dados pessoais de usuários. A plataforma foi tirada do ar por precaução, e a federação pede atenção redobrada com e-mails e mensagens suspeitas em seu nome.</description>
+<media:content url="https://portalnewskate.com.br/assets/news/world-skate-infinity-vazamento-dados.jpg" medium="image" type="image/jpeg"/>
+<media:thumbnail url="https://portalnewskate.com.br/assets/news/world-skate-infinity-vazamento-dados.jpg"/>
+<enclosure url="https://portalnewskate.com.br/assets/news/world-skate-infinity-vazamento-dados.jpg" length="320176" type="image/jpeg"/>
+<content:encoded><![CDATA[<p><img src="https://portalnewskate.com.br/assets/news/world-skate-infinity-vazamento-dados.jpg" alt="Alerta para quem tem cadastro: World Skate confirma vazamento de dados na plataforma Infinity e tira o sistema do ar"></p>
+<p><em>Foto: Haruta / World Skate — Vincent Milou em ação no WST Utsunomiya, etapa do circuito mundial da federação (foto de arquivo)</em></p>
+<p><strong>A World Skate, federação internacional do skate, confirmou um ataque à sua plataforma Infinity: um invasor entrou no sistema em 20 de dezembro e baixou dados pessoais de usuários. A plataforma foi tirada do ar por precaução, e a federação pede atenção redobrada com e-mails e mensagens suspeitas em seu nome.</strong></p>
+<p>Quem tem cadastro na plataforma Infinity, da World Skate, precisa ficar de olho na caixa de entrada. Em comunicado oficial publicado em 24 de dezembro, a federação internacional do skate confirmou que o sistema sofreu um ataque cibernético sofisticado — segundo os primeiros achados técnicos, com participação de agentes automatizados de inteligência artificial — e que dados pessoais de usuários foram baixados por um terceiro sem autorização.</p>
+<p>A invasão aconteceu em 20 de dezembro de 2026 e foi percebida pela federação dois dias depois, em 22 de dezembro. A investigação ainda está em andamento e o tamanho exato do vazamento não foi fechado, mas a World Skate decidiu avisar publicamente já, por transparência e precaução, e promete novas atualizações conforme apurar mais.</p>
+<p>Pelo que foi apurado até agora, os dados que podem ter sido atingidos são principalmente de identificação e contato de usuários ativos: nome, sobrenome, gênero e e-mail, nos casos em que essas informações estavam cadastradas. A federação ainda verifica se outros dados dos perfis também vazaram, como foto de perfil, endereço postal e cópia de passaporte, além de informações em relatórios e documentos de eventos. Os dados de pagamento, segundo o comunicado, não foram atingidos: os pagamentos passam por um fornecedor externo, cujos sistemas não fizeram parte do incidente.</p>
+<p>O risco prático para o skatista é o golpe: com nome e e-mail na mão, criminosos podem mandar mensagens falsas se passando pela federação ou usando os dados da pessoa. A própria World Skate alerta para a possibilidade de comunicações fraudulentas, tentativas de phishing e outras fraudes de identidade.</p>
+<p>Como resposta, a federação tirou a plataforma Infinity do ar temporariamente, para conter o incidente, corrigir as falhas e reforçar a segurança, e está notificando as autoridades de proteção de dados. A recomendação para quem usa o sistema é direta: desconfiar de qualquer comunicação inesperada sobre a plataforma ou sobre o vazamento, não clicar em links nem abrir anexos de mensagens suspeitas e ficar atento a pedidos feitos em seu nome.</p>
+<p>Por precaução, a World Skate também orienta trocar a senha em outros serviços onde a pessoa use a mesma senha da conta Infinity — embora, até o momento, não haja evidência de que as senhas em si tenham vazado. E o recado mais importante para não cair em golpe: a federação afirma que nunca pede senha, código de verificação ou dados de pagamento por e-mail. Se chegar uma mensagem assim, é falsa.</p>
+<p>Fonte: <a href="https://www.worldskate.org/news/4008-public-announcement-world-skate-infinity-data-breach.html">World Skate (worldskate.org), comunicado oficial sobre o vazamento de dados da plataforma Infinity</a></p>]]></content:encoded>
+</item>
 <item>
 <title>Skate de graça hoje em São José dos Campos: Associação das Minas abre janeiro no Sesc, para a partir de 6 anos</title>
 <link>https://portalnewskate.com.br/noticias/skate-de-graca-hoje-em-sao-jose-dos-campos-associacao-das-minas-abre-janeiro-no-141/</link>
@@ -1057,27 +1079,6 @@
 <p>O atendimento presencial para essa confirmação acontece de 10 a 20 de janeiro, das 8h às 12h e das 14h às 18h. A previsão da prefeitura é iniciar as atividades no dia 25 de janeiro, mas o cronograma com dias e horários de cada modalidade ainda será divulgado pelo município.</p>
 <p>Além do skate, a grade de 2027 reúne lutas como boxe, judô, jiu-jitsu e capoeira, atividades de dança e ginástica e esportes coletivos como futsal, basquete, vôlei e natação. Para quem quer garantir vaga no skate, o caminho é não deixar o cadastro online para a última hora e guardar o comprovante para a etapa presencial.</p>
 <p>Fonte: <a href="https://ge.globo.com/ap/noticia/2026/12/28/glicerao-abre-inscricoes-para-modalidades-esportivas-de-2027.ghtml">ge.globo.com</a></p>]]></content:encoded>
-</item>
-<item>
-<title>Skatistas de Ribeirão Preto podem se inscrever no Bolsa Atleta 2027 a partir de 4 de janeiro</title>
-<link>https://portalnewskate.com.br/noticias/skatistas-de-ribeirao-preto-podem-se-inscrever-no-bolsa-atleta-2027-a-partir-de-92/</link>
-<guid isPermaLink="true">https://portalnewskate.com.br/noticias/skatistas-de-ribeirao-preto-podem-se-inscrever-no-bolsa-atleta-2027-a-partir-de-92/</guid>
-<pubDate>Wed, 30 Dec 2026 01:06:09 -0300</pubDate>
-<dc:creator>Portal New Skateboards</dc:creator>
-<category>Cena</category>
-<description>A Prefeitura de Ribeirão Preto abre no dia 4 de janeiro as inscrições do Programa Bolsa Atleta 2027, com prazo até 28 de fevereiro. O skate está entre as modalidades contempladas desde a ampliação do programa em 2026. Quem anda de skate em Ribeirão Preto e compete pode se preparar: a Prefeitura, por meio da Secretaria Municipal de Esportes, abre na segunda-feira, 4 de janeiro de 2027, as inscrições para o Programa Bolsa Atleta 2027. O prazo vai até 28 de fevereiro, e todo o processo é on-line, com formulário eletrônico e envio da documentação exigida. O programa paga um incentivo financeiro a…</description>
-<media:content url="https://portalnewskate.com.br/assets/news/noticia-92.jpg" medium="image" type="image/jpeg"/>
-<media:thumbnail url="https://portalnewskate.com.br/assets/news/noticia-92.jpg"/>
-<enclosure url="https://portalnewskate.com.br/assets/news/noticia-92.jpg" length="209863" type="image/jpeg"/>
-<content:encoded><![CDATA[<p><img src="https://portalnewskate.com.br/assets/news/noticia-92.jpg" alt="Skatistas de Ribeirão Preto podem se inscrever no Bolsa Atleta 2027 a partir de 4 de janeiro"></p>
-<p><em>Guilherme Sircili/CCS Prefeitura de Ribeirão Preto</em></p>
-<p><strong>A Prefeitura de Ribeirão Preto abre no dia 4 de janeiro as inscrições do Programa Bolsa Atleta 2027, com prazo até 28 de fevereiro. O skate está entre as modalidades contempladas desde a ampliação do programa em 2026.</strong></p>
-<p>Quem anda de skate em Ribeirão Preto e compete pode se preparar: a Prefeitura, por meio da Secretaria Municipal de Esportes, abre na segunda-feira, 4 de janeiro de 2027, as inscrições para o Programa Bolsa Atleta 2027. O prazo vai até 28 de fevereiro, e todo o processo é on-line, com formulário eletrônico e envio da documentação exigida.</p>
-<p>O programa paga um incentivo financeiro a atletas do município para ajudar na preparação esportiva, no desenvolvimento de talentos e na participação em competições. Para o skate, o ponto importante é que a modalidade entrou no programa na ampliação feita em 2026, quando a prefeitura aumentou os recursos, expandiu o número de modalidades e incluiu práticas não convencionais, como skate e patins, além de reforçar o atendimento a paratletas.</p>
-<p>Na edição de 2027 serão seis categorias: Internacional A, Internacional B, Nacional, Estadual, Municipal e Base. Ou seja, há espaço tanto para quem já disputa campeonato fora do país quanto para quem está começando a aparecer nas competições locais e regionais.</p>
-<p>Para se inscrever, o atleta precisa preencher o formulário e anexar documentos que comprovem os resultados esportivos obtidos em 2026, conforme os critérios de cada categoria. A comprovação tem que vir da entidade responsável pela modalidade no nível correspondente: confederação nas categorias Internacional A, Internacional B e Nacional; federação na Estadual; clube ou entidade esportiva na Municipal. Já a categoria Base segue critérios de indicação técnica.</p>
-<p>Para o skatista de Ribeirão Preto, a dica prática é já separar os comprovantes de resultado de 2026 e, se necessário, pedir a declaração à federação ou à confederação com antecedência, para não deixar a inscrição para a última hora. Incentivo municipal não resolve tudo, mas ajuda a pagar inscrição, viagem e equipamento — e é exatamente esse tipo de apoio que mantém muita gente competindo.</p>
-<p>Fonte: <a href="https://ftp.coderp.sp.gov.br/portal/noticia/prefeitura-abre-inscricoes-para-o-programa-bolsa-atleta-2027">Prefeitura de Ribeirão Preto</a></p>]]></content:encoded>
 </item>
 </channel>
 </rss>
